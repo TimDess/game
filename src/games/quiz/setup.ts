@@ -1,5 +1,6 @@
 import { allQuizItems } from "@/content";
 import type { QuizItem } from "@/content/schema";
+import type { GenerationStrategy } from "@/engine/core/generations";
 import { selectDeck, type DifficultyLevel } from "@/content/select";
 import { createRng } from "@/engine/core/rng";
 import type { Player } from "@/engine/core/types";
@@ -14,6 +15,8 @@ export interface QuizRoundInput {
   /** Décalage du premier joueur (on tourne d'une manche à l'autre). */
   startOffset?: number;
   recentIds?: ReadonlySet<string>;
+  categories?: readonly string[];
+  generation?: GenerationStrategy;
   /** Injection possible d'une autre bibliothèque (tests, packs perso plus tard). */
   pool?: readonly QuizItem[];
 }
@@ -37,6 +40,8 @@ export function createQuizRound(input: QuizRoundInput): AnswerState {
     rng,
     difficulty: input.difficulty ?? 3,
     recentIds: input.recentIds,
+    categories: input.categories,
+    generation: input.generation,
   });
   // Si la bibliothèque est trop petite, on raccourcit la manche plutôt que de répéter.
   const turns = deck.map((item, i) => ({ playerId: turnPlayers[i].id, question: prepareQuestion(item, rng) }));

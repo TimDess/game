@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
+import { loadSavedTables, type SavedTable } from "./savedTables";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Token } from "@/components/ui/Token";
@@ -11,6 +12,8 @@ import { AGE_BANDS, type AgeBandId, type Player } from "@/engine/core/types";
 interface Props {
   players: Player[];
   onChange: (players: Player[]) => void;
+  /** Charge une tablée enregistrée (joueurs et réglages). */
+  onLoadTable?: (table: SavedTable) => void;
 }
 
 /** Position des pions autour de la table (décoratif). */
@@ -19,7 +22,13 @@ function seat(i: number, n: number) {
   return { left: `calc(50% + ${Math.cos(a) * 41}% - 22px)`, top: `calc(50% + ${Math.sin(a) * 38}% - 22px)` };
 }
 
-export function SetupPlayers({ players, onChange }: Props) {
+export function SetupPlayers({ players, onChange, onLoadTable }: Props) {
+  const [saved, setSaved] = useState<SavedTable[]>([]);
+  useEffect(() => {
+    // Lecture du stockage local après montage (inconnu au pré-rendu).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSaved(loadSavedTables());
+  }, []);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<string | null>(null);
   const inputId = useId();
@@ -47,6 +56,33 @@ export function SetupPlayers({ players, onChange }: Props) {
       <h1 className="font-display text-[32px] leading-[1.04] font-extrabold tracking-[-0.035em]">
         Qui est là <span className="text-violet">ce soir</span> ?
       </h1>
+
+      {saved.length > 0 && onLoadTable && (
+        <section aria-labelledby="saved-title" className="mt-4">
+          <h2 id="saved-title" className="text-sm font-bold">
+            Tablées enregistrées
+          </h2>
+          <ul className="-mx-5 mt-2 flex gap-2 overflow-x-auto px-5 pb-1">
+            {saved.map((t) => (
+              <li key={t.id} className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => onLoadTable(t)}
+                  className="press flex min-h-12 items-center gap-2 rounded-full bg-surface py-1.5 pr-4 pl-2 text-sm font-bold shadow-soft"
+                  aria-label={`Charger la tablée ${t.name} (${t.players.length} joueurs)`}
+                >
+                  <span aria-hidden className="flex -space-x-2">
+                    {t.players.slice(0, 3).map((p) => (
+                      <Token key={p.id} avatar={p.avatar} size={26} />
+                    ))}
+                  </span>
+                  {t.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div aria-hidden className="relative mx-auto mt-4 h-44 w-full max-w-sm">
         <div className="absolute inset-x-7 inset-y-6 rounded-[50%] bg-table" />

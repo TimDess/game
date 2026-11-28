@@ -18,7 +18,10 @@ async function setup(page: Page, names: string[], options: { mode?: string; form
   await page.getByRole("button", { name: /Continuer/ }).click();
   if (options.mode) await page.getByRole("radiogroup", { name: "Mode de jeu" }).getByRole("radio", { name: new RegExp(options.mode) }).click();
   if (options.format) await page.getByRole("radiogroup", { name: "Durée" }).getByRole("radio", { name: options.format }).click();
-  if (options.timer) await page.getByRole("radiogroup", { name: "Chrono du quiz" }).getByRole("radio", { name: options.timer }).click();
+  if (options.timer) {
+    await page.getByRole("button", { name: /Thèmes, références et chrono/ }).click();
+    await page.getByRole("radiogroup", { name: "Chrono du quiz" }).getByRole("radio", { name: options.timer }).click();
+  }
   if (options.count) await page.getByRole("radiogroup", { name: "Comment on compte ?" }).getByRole("radio", { name: options.count }).click();
   await page.getByRole("button", { name: new RegExp(`C'est parti · ${names.length} joueurs`) }).click();
 }
@@ -92,11 +95,12 @@ test.describe("Partie locale sur un seul téléphone", () => {
     await page.getByRole("button", { name: /Continuer/ }).click();
 
     // Le Mix est sélectionné par défaut ; on règle le niveau et la durée.
-    await expect(page.getByRole("radio", { name: /Mix/ })).toHaveAttribute("aria-checked", "true");
+    await expect(page.getByRole("radio", { name: /^Mix/ })).toHaveAttribute("aria-checked", "true");
     const level = page.getByRole("slider", { name: "Niveau" });
     await level.fill("5");
     await expect(page.getByText("Expert").first()).toBeVisible();
     await page.getByRole("radiogroup", { name: "Durée" }).getByRole("radio", { name: "Rapide" }).click();
+    await page.getByRole("button", { name: /Thèmes, références et chrono/ }).click();
     await page.getByRole("radiogroup", { name: "Chrono du quiz" }).getByRole("radio", { name: "Sans chrono" }).click();
     await expectNoHorizontalScroll(page);
     await page.getByRole("button", { name: /C'est parti · 3 joueurs/ }).click();
@@ -237,6 +241,72 @@ test.describe("Nouveaux jeux, équipes et coopératif", () => {
     await playUntilResults(page);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("La tablée décroche");
     await expect(page.getByRole("meter", { name: /points possibles/ })).toBeVisible();
+  });
+});
+
+test.describe("Phase 3 : thèmes, générations, tablées, bibliothèque", () => {
+  test("ambiance Générations, thèmes choisis et partie lancée", async ({ page }) => {
+    await page.goto("/jouer");
+    await page.waitForLoadState("networkidle");
+    for (const [n, a] of [["Lou", "6-10"], ["Papi", "71+"], ["Maman", "41-55"]]) {
+      await addPlayer(page, n);
+      await page.getByLabel(`Génération de ${n}`).selectOption(a);
+    }
+    await page.getByRole("button", { name: /Continuer/ }).click();
+    await page.getByRole("radio", { name: /Générations/ }).click();
+    await expect(page.getByRole("radio", { name: /Générations/ })).toHaveAttribute("aria-checked", "true");
+    // L'ambiance Générations active le comptage collectif et les références croisées.
+    await expect(page.getByRole("radiogroup", { name: "Comment on compte ?" }).getByRole("radio", { name: "Tous ensemble" })).toHaveAttribute("aria-checked", "true");
+    await page.getByRole("button", { name: /Thèmes, références et chrono/ }).click();
+    await expect(page.getByRole("radiogroup", { name: "Références" }).getByRole("radio", { name: "Croisé" })).toHaveAttribute("aria-checked", "true");
+    await page.getByRole("list", { name: "Thèmes" }).getByRole("button", { name: /Musique/ }).click();
+    await page.getByRole("list", { name: "Thèmes" }).getByRole("button", { name: /Cinéma/ }).click();
+    await expect(page.getByText(/2 thèmes · Croisé/)).toBeVisible();
+    await expectNoHorizontalScroll(page);
+    await page.getByRole("radiogroup", { name: "Durée" }).getByRole("radio", { name: "Rapide" }).click();
+    await page.getByRole("button", { name: /C'est parti · 3 joueurs/ }).click();
+    await expect(page.getByText("Le hasard a choisi…")).toBeVisible();
+  });
+
+  test("une tablée enregistrée se recharge en un geste", async ({ page }) => {
+    await page.goto("/jouer");
+    await page.waitForLoadState("networkidle");
+    await addPlayer(page, "Ana");
+    await addPlayer(page, "Bob");
+    await page.getByRole("button", { name: /Continuer/ }).click();
+    await page.getByRole("radiogroup", { name: "Durée" }).getByRole("radio", { name: "Soirée" }).click();
+    await page.getByRole("button", { name: "Enregistrer cette tablée" }).click();
+    await page.getByLabel("Nom de la tablée").fill("Les potes du vendredi");
+    await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
+    await expect(page.getByText(/« Les potes du vendredi » est enregistrée/)).toBeVisible();
+
+    // Nouvelle session : la tablée est proposée et recharge joueurs et réglages.
+    await page.evaluate(() => sessionStorage.clear());
+    await page.goto("/jouer");
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("button", { name: /Charger la tablée Les potes du vendredi/ }).click();
+    await expect(page.getByRole("list", { name: "Joueurs" }).getByRole("listitem")).toHaveCount(2);
+    await page.getByRole("button", { name: /Continuer/ }).click();
+    await expect(page.getByRole("radiogroup", { name: "Durée" }).getByRole("radio", { name: "Soirée" })).toHaveAttribute("aria-checked", "true");
+
+    // Elle apparaît aussi dans les réglages, où l'on peut la supprimer.
+    await page.goto("/reglages");
+    await page.getByRole("button", { name: "Supprimer la tablée Les potes du vendredi" }).click();
+    await expect(page.getByText("Aucune tablée enregistrée.")).toBeVisible();
+  });
+
+  test("la bibliothèque filtre, signale et vérifie un import", async ({ page }) => {
+    await page.goto("/bibliotheque");
+    await page.waitForLoadState("networkidle");
+    await expect(page.getByRole("heading", { name: "Bibliothèque" })).toBeVisible();
+    await page.getByRole("group", { name: "Niveau" }).getByRole("button", { name: /Niveau 5/ }).click();
+    const first = page.getByRole("button", { name: "Signaler" }).first();
+    await first.click();
+    await expect(page.getByText("1 signalé sur cet appareil.")).toBeVisible();
+    await page.getByLabel("Pack JSON").fill("{ pas valide");
+    await page.getByRole("button", { name: "Vérifier" }).click();
+    await expect(page.getByText(/JSON illisible/)).toBeVisible();
+    await expectNoHorizontalScroll(page);
   });
 });
 

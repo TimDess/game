@@ -1,6 +1,7 @@
 import { allPerformCards } from "@/content";
 import { CATEGORIES, type CategoryId } from "@/content/categories";
 import type { PerformCard } from "@/content/schema";
+import type { GenerationStrategy } from "@/engine/core/generations";
 import { selectDeck, youngestPlayer, type DifficultyLevel } from "@/content/select";
 import { createRng } from "@/engine/core/rng";
 import type { Player } from "@/engine/core/types";
@@ -22,6 +23,8 @@ export function createFaisLeDevinerRound(input: {
   difficulty?: DifficultyLevel;
   startOffset?: number;
   recentIds?: ReadonlySet<string>;
+  categories?: readonly string[];
+  generation?: GenerationStrategy;
   pool?: readonly PerformCard[];
 }): PerformState | null {
   const rng = createRng(input.seed);
@@ -35,6 +38,8 @@ export function createFaisLeDevinerRound(input: {
     rng,
     difficulty: input.difficulty ?? 3,
     recentIds: input.recentIds,
+    categories: input.categories,
+    generation: input.generation,
   });
   if (deck.length < input.players.length) return null;
   return createPerformState({

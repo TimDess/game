@@ -1,5 +1,6 @@
 import type { DifficultyLevel } from "@/content/select";
 import { bandMinAge } from "@/engine/core/age";
+import type { GenerationStrategy } from "@/engine/core/generations";
 import { createRng } from "@/engine/core/rng";
 import type { ActionContext, GameId, Player, PlayerId, ReduceResult } from "@/engine/core/types";
 import { compatibleGames, FORMAT_ROUNDS, pickNextGame, type MixCandidate, type PartyFormat } from "@/engine/mix/compose";
@@ -21,6 +22,12 @@ export interface PartySettings {
   timerSeconds: number | null;
   /** Individuel, en équipes, ou tous ensemble contre le jeu. Absent = individuel. */
   participation?: Participation;
+  /** Thèmes choisis (absent ou vide = tous). */
+  categories?: string[];
+  /** Références générationnelles (absent = universel). */
+  generation?: GenerationStrategy;
+  /** Ambiance prédéfinie choisie dans l'assistant (affichage uniquement). */
+  preset?: "generations";
 }
 
 export interface Team {
@@ -88,7 +95,7 @@ export type PartyAction =
   | { type: "begin_round" }
   | { type: "round"; action: RoundAction }
   | { type: "next_round" }
-  | { type: "update_settings"; settings: Partial<Pick<PartySettings, "difficulty" | "timerSeconds">> }
+  | { type: "update_settings"; settings: Partial<Pick<PartySettings, "difficulty" | "timerSeconds" | "categories" | "generation">> }
   | { type: "end_party" };
 
 const CANDIDATES: MixCandidate[] = GAME_LIST.map((g) => ({
@@ -117,6 +124,8 @@ function planRound(state: Pick<PartyState, "players" | "settings" | "seed" | "hi
     size: state.settings.mode === "mix" ? ("mix" as const) : ("carte" as const),
     roundIndex,
     recentIds,
+    categories: state.settings.categories,
+    generation: state.settings.generation ?? "universal",
   };
   if (state.settings.mode !== "mix") return createRound(state.settings.mode, ctx);
   // Mix : si un jeu n'a plus de contenu disponible, on essaie les autres.

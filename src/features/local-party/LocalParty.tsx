@@ -151,7 +151,7 @@ export function LocalParty() {
 
         <main className="flex-1 pt-6">
           {step === 0 ? (
-            <SetupPlayers players={stored.players} onChange={(players) => setStored({ ...stored, players })} />
+            <SetupPlayers players={stored.players} onChange={(players) => setStored({ ...stored, players })} onLoadTable={(t) => setStored({ ...stored, players: t.players, settings: { ...DEFAULT_SETTINGS, ...t.settings } })} />
           ) : (
             <SetupSettings players={stored.players} settings={stored.settings} onChange={(settings) => setStored({ ...stored, settings })} />
           )}

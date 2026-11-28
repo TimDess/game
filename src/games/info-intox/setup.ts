@@ -1,5 +1,6 @@
 import { allStatementItems } from "@/content";
 import type { StatementItem } from "@/content/schema";
+import type { GenerationStrategy } from "@/engine/core/generations";
 import { selectDeck, youngestPlayer, type DifficultyLevel } from "@/content/select";
 import { createRng } from "@/engine/core/rng";
 import type { Player } from "@/engine/core/types";
@@ -11,6 +12,8 @@ export interface InfoIntoxRoundInput {
   seed: number;
   difficulty?: DifficultyLevel;
   recentIds?: ReadonlySet<string>;
+  categories?: readonly string[];
+  generation?: GenerationStrategy;
   pool?: readonly StatementItem[];
 }
 
@@ -24,6 +27,8 @@ export function createInfoIntoxRound(input: InfoIntoxRoundInput): TableState {
     rng,
     difficulty: input.difficulty ?? 3,
     recentIds: input.recentIds,
+    categories: input.categories,
+    generation: input.generation,
   });
   return createTableState(
     input.players,

@@ -1,4 +1,5 @@
 import type { DifficultyLevel } from "@/content/select";
+import type { GenerationStrategy } from "@/engine/core/generations";
 import type { ActionContext, GameId, Player, PlayerId, ReduceResult } from "@/engine/core/types";
 import { reduceAnswer, type AnswerAction, type AnswerState } from "@/engine/mechanics/answer/reducer";
 import { reduceTable, tableMaxScores, type TableAction, type TableState } from "@/engine/mechanics/answer/table";
@@ -42,6 +43,8 @@ export interface RoundContext {
   size: "mix" | "carte";
   roundIndex: number;
   recentIds: ReadonlySet<string>;
+  categories?: readonly string[];
+  generation?: GenerationStrategy;
 }
 
 export function createRound(gameId: GameId, ctx: RoundContext): RoundState | null {
@@ -50,7 +53,7 @@ export function createRound(gameId: GameId, ctx: RoundContext): RoundState | nul
   switch (gameId) {
     case "quiz": {
       const perPlayer = ctx.size === "carte" ? 2 : n <= 3 ? 2 : 1;
-      const state = createQuizRound({ players: ctx.players, questionsPerPlayer: perPlayer, timerSeconds: ctx.timerSeconds, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      const state = createQuizRound({ players: ctx.players, questionsPerPlayer: perPlayer, timerSeconds: ctx.timerSeconds, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
       if (state.turns.length === 0) return null;
       // Dans une partie, l'introduction de manche est gérée par la partie elle-même.
       const started = reduceAnswer(state, { type: "start" }, { now: 0 });
@@ -58,28 +61,28 @@ export function createRound(gameId: GameId, ctx: RoundContext): RoundState | nul
     }
     case "info-intox": {
       try {
-        return { gameId, state: createInfoIntoxRound({ players: ctx.players, statements: ctx.size === "carte" ? 5 : 3, seed: ctx.seed, difficulty: ctx.difficulty, recentIds: ctx.recentIds }) };
+        return { gameId, state: createInfoIntoxRound({ players: ctx.players, statements: ctx.size === "carte" ? 5 : 3, seed: ctx.seed, difficulty: ctx.difficulty, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation }) };
       } catch {
         return null;
       }
     }
     case "juste-chiffre": {
-      const state = createJusteChiffreRound({ players: ctx.players, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      const state = createJusteChiffreRound({ players: ctx.players, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
       return state ? { gameId, state } : null;
     }
     case "qui-suis-je": {
       const cards = ctx.size === "carte" ? Math.max(4, n) : Math.min(3, n);
-      const state = createQuiSuisJeRound({ players: ctx.players, cards, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      const state = createQuiSuisJeRound({ players: ctx.players, cards, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
       return state ? { gameId, state } : null;
     }
     case "fais-le-deviner": {
       const variant = PERFORM_VARIANTS[ctx.roundIndex % PERFORM_VARIANTS.length];
       const turnSeconds = ctx.timerSeconds === null ? 60 : 45;
-      const state = createFaisLeDevinerRound({ players: ctx.players, seed: ctx.seed, variant, turnSeconds, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      const state = createFaisLeDevinerRound({ players: ctx.players, seed: ctx.seed, variant, turnSeconds, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
       return state ? { gameId, state } : null;
     }
     case "imposteur": {
-      const state = createImposteurRound({ players: ctx.players, seed: ctx.seed, variant: ctx.roundIndex % 2 === 0 ? "blank" : "close", difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      const state = createImposteurRound({ players: ctx.players, seed: ctx.seed, variant: ctx.roundIndex % 2 === 0 ? "blank" : "close", difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
       return state ? { gameId, state } : null;
     }
   }

@@ -39,3 +39,18 @@ export const allEstimateItems = (): EstimateItem[] => active(STARTER_ESTIMATE_PA
 export const allRevealItems = (): RevealItem[] => active(STARTER_REVEAL_PACK.items as RevealItem[]);
 export const allPerformCards = (): PerformCard[] => active(STARTER_PERFORM_PACK.items as PerformCard[]);
 export const allImpostorPairs = (): ImpostorPair[] => active(STARTER_IMPOSTOR_PACK.items as ImpostorPair[]);
+
+/** Nombre de contenus par catégorie, tous jeux confondus (pour n'afficher que les thèmes disponibles). */
+export function contentCountByCategory(): Record<string, number> {
+  const all: { category: string }[] = [
+    ...allQuizItems(),
+    ...allStatementItems(),
+    ...allEstimateItems(),
+    ...allRevealItems(),
+    ...allPerformCards(),
+    ...allImpostorPairs(),
+  ];
+  const counts: Record<string, number> = {};
+  all.forEach((i) => (counts[i.category] = (counts[i.category] ?? 0) + 1));
+  return counts;
+}

@@ -90,3 +90,10 @@ Distribution secrète des rôles de main en main (confirmation d'identité, puis
 ## Tests
 
 66 tests unitaires (6 jeux, partie Mix simulée à 3 et 4 joueurs, compositeur, normalisation, difficulté, équipes, coopératif, contenus) et 22 tests de bout en bout (11 scénarios × 2 tailles d'écran).
+
+## Thèmes et références générationnelles (Phase 3)
+
+- **Thèmes** : les catégories choisies sont une préférence forte (pénalité de 50 pour un contenu hors thème), pas un filtre exclusif : si les thèmes choisis ne suffisent pas, on complète avec les autres plutôt que de raccourcir la manche ou de répéter.
+- **Décennies de jeunesse** (`src/engine/core/generations.ts`) : à partir de la tranche d'âge, on estime les décennies où un joueur avait environ 8 à 20 ans (année de référence 2026). Âge inconnu : aucune décennie supposée.
+- **Stratégies** : *Universel* (préférer les contenus sans époque marquée), *Équilibré* (servir à tour de rôle les décennies des générations présentes), *Croisé* (pour un joueur, préférer les décennies des autres générations de la table). Pour les contenus partagés par toute la table, la référence est le plus jeune joueur : en Croisé, les plus jeunes découvrent donc les références des aînés.
+- **Ambiance « Générations »** : Mix + références croisées + comptage « tous ensemble ».

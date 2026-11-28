@@ -1,5 +1,6 @@
 import { allRevealItems } from "@/content";
 import type { RevealItem } from "@/content/schema";
+import type { GenerationStrategy } from "@/engine/core/generations";
 import { selectDeck, youngestPlayer, type DifficultyLevel } from "@/content/select";
 import { createRng } from "@/engine/core/rng";
 import type { Player } from "@/engine/core/types";
@@ -12,6 +13,8 @@ export function createQuiSuisJeRound(input: {
   difficulty?: DifficultyLevel;
   startOffset?: number;
   recentIds?: ReadonlySet<string>;
+  categories?: readonly string[];
+  generation?: GenerationStrategy;
   pool?: readonly RevealItem[];
 }): RevealState | null {
   const rng = createRng(input.seed);
@@ -22,6 +25,8 @@ export function createQuiSuisJeRound(input: {
     rng,
     difficulty: input.difficulty ?? 3,
     recentIds: input.recentIds,
+    categories: input.categories,
+    generation: input.generation,
   });
   if (deck.length === 0) return null;
   return createRevealState(
