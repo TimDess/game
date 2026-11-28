@@ -1,0 +1,638 @@
+{
+ "id": "starter-imposteur",
+ "title": "Pack de démarrage · L'Imposteur",
+ "version": 1,
+ "status": "review",
+ "items": [
+  {
+   "id": "imp-plage",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Plage",
+   "closeWord": "Piscine",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-chat",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Chat",
+   "closeWord": "Chien",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-pizza",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Pizza",
+   "closeWord": "Burger",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-guitare",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Guitare",
+   "closeWord": "Violon",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-avion",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Avion",
+   "closeWord": "Hélicoptère",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-football",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Football",
+   "closeWord": "Rugby",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-cafe",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Café",
+   "closeWord": "Thé",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-neige",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Neige",
+   "closeWord": "Glace",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-vampire",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Vampire",
+   "closeWord": "Zombie",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-croissant",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Croissant",
+   "closeWord": "Pain au chocolat",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-lune",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Lune",
+   "closeWord": "Soleil",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-pirate",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Pirate",
+   "closeWord": "Viking",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-montagne",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Montagne",
+   "closeWord": "Colline",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-train",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Train",
+   "closeWord": "Métro",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-crayon",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Crayon",
+   "closeWord": "Stylo",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-lion",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Lion",
+   "closeWord": "Tigre",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-mariage",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Mariage",
+   "closeWord": "Anniversaire",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-cinema",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Cinéma",
+   "closeWord": "Théâtre",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-ski",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Ski",
+   "closeWord": "Snowboard",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-fraise",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Fraise",
+   "closeWord": "Framboise",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-chateau",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Château",
+   "closeWord": "Palais",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-docteur",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Docteur",
+   "closeWord": "Infirmier",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-foret",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Forêt",
+   "closeWord": "Jungle",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-chocolat",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Chocolat",
+   "closeWord": "Caramel",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-bateau",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Bateau",
+   "closeWord": "Sous-marin",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-halloween",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Halloween",
+   "closeWord": "Carnaval",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-dragon",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Dragon",
+   "closeWord": "Dinosaure",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-tennis",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Tennis",
+   "closeWord": "Badminton",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-pharaon",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Pharaon",
+   "closeWord": "Roi",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-abeille",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Abeille",
+   "closeWord": "Guêpe",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-bibliotheque",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 3,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Bibliothèque",
+   "closeWord": "Librairie",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-fusee",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Fusée",
+   "closeWord": "Satellite",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-opera",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Opéra",
+   "closeWord": "Comédie musicale",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-volcan",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Volcan",
+   "closeWord": "Geyser",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-sushi",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 3,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Sushi",
+   "closeWord": "Maki",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-moustache",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Moustache",
+   "closeWord": "Barbe",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-pingouin",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 4,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Pingouin",
+   "closeWord": "Manchot",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-grenouille",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 3,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Grenouille",
+   "closeWord": "Crapaud",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-hiver",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Hiver",
+   "closeWord": "Automne",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-mozart",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Mozart",
+   "closeWord": "Beethoven",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-formule-1",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 3,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Formule 1",
+   "closeWord": "Rallye",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-escalier",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Escalier",
+   "closeWord": "Ascenseur",
+   "review": {
+    "status": "review"
+   }
+  }
+ ]
+}

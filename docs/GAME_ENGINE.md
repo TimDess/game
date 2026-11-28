@@ -1,10 +1,10 @@
 # Moteur de jeux
 
-> État réel : une mécanique (`answer`) et un jeu (`quiz`) en mode « chacun son tour » sur un seul téléphone.
+> État réel (fin de Phase 2) : cinq mécaniques (`answer`, `estimate`, `reveal`, `perform`, `deduce`), six jeux et le mode **Mix**, en individuel, en équipes ou en coopératif, sur un seul téléphone.
 
 ## Concepts
 
-- **Mécanique** (`src/engine/mechanics/*`) : les règles réutilisables. 9 sont prévues (`answer`, `estimate`, `order`, `reveal`, `perform`, `deduce`, `write-vote`, `poll`, `draw`). Seule `answer` existe.
+- **Mécanique** (`src/engine/mechanics/*`) : les règles réutilisables. 9 sont prévues (`answer`, `estimate`, `order`, `reveal`, `perform`, `deduce`, `write-vote`, `poll`, `draw`). Existent : `answer` (variantes « chacun son tour » et « à la table »), `estimate`, `reveal`, `perform` et `deduce`.
 - **Jeu** (`src/games/*`) : une déclinaison d'une mécanique (nom, règle en une phrase, couleur, capacités, préparation des contenus). Le registre `src/games/registry.ts` ne liste que les jeux jouables.
 - **Reducer pur** : `reduce(state, action, { now })` renvoie `{ ok: true, state }` ou `{ ok: false, error }`. Il ne lit jamais l'heure ni `Math.random`, ce qui le rend testable et réutilisable côté serveur (Phase 5).
 
@@ -39,8 +39,54 @@ Chaque transition acceptée incrémente `version` (base de la protection contre 
 ## Scores et distinctions
 
 - Classement « compétition » : ex æquo au même rang (1, 1, 3), message « Victoire partagée ».
-- Distinctions fondées uniquement sur des faits : « Sans faute » (toutes ses questions justes, au moins 2) et « L'éclair » (bonne réponse la plus rapide, seulement avec chrono).
+- Distinctions propres au quiz (`computeQuizAwards` : « Sans faute », « L'éclair ») : toujours dans le moteur et testées, mais l'écran de fin affiche désormais les distinctions de partie (voir plus bas).
 
 ## Tests
 
-`tests/unit/answer-mechanic.test.ts`, `content.test.ts`, `engine-core.test.ts` (34 tests au total).
+Voir la section « Tests » en fin de document.
+
+## Info ou intox · `answer`, variante « à la table » (`mechanics/answer/table.ts`)
+
+Le téléphone reste au centre. Une personne lit l'affirmation, tout le monde vote en même temps d'un geste (pouce en haut ou en bas), puis l'animateur révèle et coche qui avait vu juste (100 points chacun). Phases : `statement → reveal → (statement …) → finished`.
+
+## Juste chiffre · `estimate` (`mechanics/estimate/reducer.ts`)
+
+Chacun saisit son estimation en secret, à son tour (écran de passage entre chaque joueur), puis révélation commune. Classement par distance : 100 points au plus proche, 50 au deuxième, ex æquo au même rang. Saisie bornée (min et max du contenu) et arrondie au nombre de décimales prévu. L'ordre de passage tourne d'une manche à l'autre.
+
+## Partie et mode Mix (`src/games/party.ts`, `src/engine/mix/compose.ts`)
+
+- **Partie** = suite de manches. Phases : `round_intro → playing → intermission → … → finished`.
+- **Formats** : Rapide 3 manches, Standard 6, Soirée 10, Libre (sans limite, on arrête quand on veut).
+- **Mix roulant** : la manche suivante est choisie à l'entracte. Jamais deux fois le même jeu de suite, priorité aux jeux les moins joués, tirage au hasard parmi les meilleurs. Seuls les jeux compatibles (nombre de joueurs, support) sont proposés. Si un jeu n'a plus de contenu, le compositeur en essaie un autre.
+- **À la carte** : même moteur, un seul jeu, manches plus longues.
+- **Normalisation** : chaque manche rapporte au plus 100 points par joueur (points obtenus ÷ maximum possible pour ce joueur), pour que tous les jeux pèsent autant.
+- **Réglages entre les manches** : le niveau peut changer à l'entracte, jamais pendant une manche (`update_settings` refusé en `playing`).
+- **Fin propre** : `end_party` à tout moment. Les scores des manches terminées sont conservés, la manche en cours est abandonnée.
+- **Pas de répétition** : les contenus utilisés dans la partie et ceux vus récemment sur l'appareil sont évités.
+- **Distinctions de partie** : meilleur joueur unique par jeu (« Tête bien pleine », « Détecteur d'intox », « Le compas dans l'œil ») et « Sans faute » (100 % à chaque manche, au moins 2 manches).
+
+## Niveau de difficulté (`src/content/select.ts`)
+
+Échelle de 1 à 5 sur chaque contenu (très facile, facile, moyen, difficile, expert). Le groupe choisit un niveau. La sélection vise ce niveau, avec de légères variations (+1, −1) pour le rythme. Les joueurs de 10 ans et moins reçoivent automatiquement un niveau en dessous. Quand toute la table répond au même contenu (Info ou intox, Juste chiffre), on se cale sur le plus jeune joueur pour l'âge minimal.
+
+## Qui suis-je ? · `reveal` (`mechanics/reveal/reducer.ts`)
+
+À chaque personnage, un lecteur différent (rotation) tient le téléphone : il voit la réponse en secret et lit les indices un à un, du plus difficile au plus facile. Il désigne le premier qui a trouvé. Points selon le nombre d'indices lus (4 indices : 100, 75, 50, 25). Le lecteur ne marque pas sur sa propre carte : son maximum possible est ajusté en conséquence.
+
+## Fais-le deviner · `perform` (`mechanics/perform/reducer.ts`)
+
+Chaque joueur, à son tour, fait deviner un maximum de cartes avant la fin du chrono (45 s, ou 60 s si l'option « sans chrono » est choisie). Validation humaine : « Trouvé » ou « Passer ». Trois variantes qui tournent d'une manche à l'autre : description libre, mots interdits (4 mots par carte), mime (cartes mimables uniquement). Un appui après la fin du chrono (au-delà de 500 ms) ne compte pas. Normalisation : le meilleur de la manche obtient 100.
+
+## L'Imposteur · `deduce` (`mechanics/deduce/reducer.ts`)
+
+Distribution secrète des rôles de main en main (confirmation d'identité, puis « J'ai vu, je cache »). Variante « sans mot » (l'imposteur le sait) et variante « mot proche » (il l'ignore), en alternance. Tour d'indices oral, discussion, vote au doigt (l'animateur saisit le joueur désigné), révélation. Non démasqué : 100 pour l'imposteur. Démasqué : 100 pour chacun des autres, et 50 pour l'imposteur s'il devine le mot ; le mot reste caché tant qu'il n'a pas répondu. `roleOf()` est la seule source de ce qu'un joueur a le droit de voir. Minimum 4 joueurs.
+
+## Équipes et coopératif (`src/games/party.ts`)
+
+- **Équipes** (4 joueurs minimum) : 2 équipes (3 à partir de 9 joueurs), équilibrées par génération (tri par âge puis distribution en serpent). Score d'équipe par manche = moyenne de ses membres.
+- **Coopératif** : pas de gagnant ; score de la tablée = moyenne de tous les joueurs, manche par manche, sur un maximum de 100 par manche.
+- Les jeux restent joués individuellement : les équipes et le coopératif changent la façon de compter, pas encore les règles internes (par exemple, faire deviner seulement à son équipe).
+
+## Tests
+
+66 tests unitaires (6 jeux, partie Mix simulée à 3 et 4 joueurs, compositeur, normalisation, difficulté, équipes, coopératif, contenus) et 22 tests de bout en bout (11 scénarios × 2 tailles d'écran).

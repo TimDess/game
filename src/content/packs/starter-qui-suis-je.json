@@ -1,0 +1,684 @@
+{
+ "id": "starter-qui-suis-je",
+ "title": "Pack de démarrage · Qui suis-je ?",
+ "version": 1,
+ "status": "review",
+ "items": [
+  {
+   "id": "qsj-napoleon",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Napoléon Bonaparte",
+   "clues": [
+    "Je suis né en Corse en 1769.",
+    "J'ai fait rédiger le Code civil.",
+    "J'ai été exilé sur l'île d'Elbe, puis à Sainte-Hélène.",
+    "Je suis devenu empereur des Français en 1804."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Napoléon Ier",
+     "url": "https://fr.wikipedia.org/wiki/Napol%C3%A9on_Ier"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-marie-curie",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Marie Curie",
+   "clues": [
+    "Je suis née à Varsovie en 1867.",
+    "J'ai découvert le polonium et le radium avec mon mari.",
+    "Je suis la première personne à avoir reçu deux prix Nobel.",
+    "Je suis une scientifique célèbre pour mes travaux sur la radioactivité."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Marie Curie",
+     "url": "https://fr.wikipedia.org/wiki/Marie_Curie"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-tour-eiffel",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "La tour Eiffel",
+   "clues": [
+    "Je suis faite de fer puddlé.",
+    "J'ai été construite pour l'Exposition universelle de 1889.",
+    "Je mesure environ 330 mètres.",
+    "Je suis le monument le plus célèbre de Paris."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Tour Eiffel",
+     "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-leonard-de-vinci",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Léonard de Vinci",
+   "clues": [
+    "J'ai dessiné des machines volantes.",
+    "Je suis né en Toscane en 1452.",
+    "J'ai fini ma vie en France, au Clos Lucé, près d'Amboise.",
+    "J'ai peint La Joconde."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Léonard de Vinci",
+     "url": "https://fr.wikipedia.org/wiki/L%C3%A9onard_de_Vinci"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-petit-prince",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Le Petit Prince",
+   "clues": [
+    "J'habite sur une toute petite planète.",
+    "Je prends soin d'une rose et je ramone mes volcans.",
+    "J'ai rencontré un renard qui voulait être apprivoisé.",
+    "Je suis le héros d'un livre d'Antoine de Saint-Exupéry."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Le Petit Prince",
+     "url": "https://fr.wikipedia.org/wiki/Le_Petit_Prince"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-de-gaulle",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Charles de Gaulle",
+   "clues": [
+    "Je suis né à Lille en 1890.",
+    "J'ai lancé un appel à la radio de Londres le 18 juin 1940.",
+    "J'ai fondé la Ve République.",
+    "Un grand aéroport parisien porte mon nom."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Charles de Gaulle",
+     "url": "https://fr.wikipedia.org/wiki/Charles_de_Gaulle"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-baguette",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "La baguette",
+   "clues": [
+    "Mon savoir-faire est inscrit au patrimoine immatériel de l'UNESCO depuis 2022.",
+    "On me fabrique avec de la farine, de l'eau, du sel et de la levure.",
+    "On m'achète à la boulangerie, parfois « bien cuite ».",
+    "Je suis le pain long et fin emblématique de la France."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Baguette (pain)",
+     "url": "https://fr.wikipedia.org/wiki/Baguette_(pain)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-soleil",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Le Soleil",
+   "clues": [
+    "J'ai environ 4,6 milliards d'années.",
+    "Je suis composé surtout d'hydrogène et d'hélium.",
+    "Ma lumière met environ 8 minutes pour atteindre la Terre.",
+    "Je suis l'étoile au centre du Système solaire."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Soleil",
+     "url": "https://fr.wikipedia.org/wiki/Soleil"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-asterix",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Astérix",
+   "clues": [
+    "Je suis apparu en 1959 dans le magazine Pilote.",
+    "Mes créateurs s'appellent Goscinny et Uderzo.",
+    "Mon meilleur ami livre des menhirs.",
+    "Je suis un petit Gaulois qui boit de la potion magique."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Astérix",
+     "url": "https://fr.wikipedia.org/wiki/Ast%C3%A9rix"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-mozart",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Wolfgang Amadeus Mozart",
+   "clues": [
+    "Je suis né à Salzbourg en 1756.",
+    "Enfant, je jouais déjà devant les cours d'Europe.",
+    "J'ai composé La Flûte enchantée.",
+    "Mes prénoms sont Wolfgang Amadeus."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Wolfgang Amadeus Mozart",
+     "url": "https://fr.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-nil",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Le Nil",
+   "clues": [
+    "L'une de mes sources se trouve près du lac Victoria.",
+    "Je traverse le Soudan.",
+    "Mes crues ont fait la richesse de l'Égypte antique.",
+    "Je suis le grand fleuve qui coule au Caire."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Nil",
+     "url": "https://fr.wikipedia.org/wiki/Nil"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-usain-bolt",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Usain Bolt",
+   "clues": [
+    "Je suis né en Jamaïque en 1986.",
+    "J'ai remporté huit médailles d'or olympiques.",
+    "Je détiens le record du monde du 100 mètres en 9,58 secondes.",
+    "Mon geste de victoire imite un éclair."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Usain Bolt",
+     "url": "https://fr.wikipedia.org/wiki/Usain_Bolt"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-ayrton-senna",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Ayrton Senna",
+   "clues": [
+    "Je suis né à São Paulo en 1960.",
+    "J'ai remporté trois titres de champion du monde de Formule 1.",
+    "Ma rivalité avec Alain Prost est restée célèbre.",
+    "Je suis le pilote brésilien disparu à Imola en 1994."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Ayrton Senna",
+     "url": "https://fr.wikipedia.org/wiki/Ayrton_Senna"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-mont-saint-michel",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Le Mont-Saint-Michel",
+   "clues": [
+    "Je suis entouré de l'une des plus fortes marées d'Europe.",
+    "Une abbaye se dresse à mon sommet.",
+    "Je suis tout près de la limite entre la Normandie et la Bretagne.",
+    "Je suis une île célèbre de la Manche, reliée à la côte par un pont-passerelle."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Mont-Saint-Michel",
+     "url": "https://fr.wikipedia.org/wiki/Mont-Saint-Michel"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-titanic",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Le Titanic",
+   "clues": [
+    "J'ai été construit à Belfast.",
+    "J'ai quitté Southampton en avril 1912.",
+    "J'ai heurté un iceberg lors de mon premier voyage.",
+    "Un film de 1997 m'a rendu encore plus célèbre."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Titanic",
+     "url": "https://fr.wikipedia.org/wiki/Titanic"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-einstein",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Albert Einstein",
+   "clues": [
+    "Je suis né en Allemagne en 1879.",
+    "J'ai reçu le prix Nobel de physique en 1921.",
+    "Mon équation la plus connue est E = mc².",
+    "Je suis le physicien de la théorie de la relativité."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Albert Einstein",
+     "url": "https://fr.wikipedia.org/wiki/Albert_Einstein"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-cleopatre",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Cléopâtre",
+   "clues": [
+    "Je descends d'un général d'Alexandre le Grand.",
+    "J'ai régné sur l'Égypte avec mes frères, puis avec mon fils.",
+    "J'ai été l'alliée de Jules César, puis de Marc Antoine.",
+    "Je suis la dernière reine de l'Égypte antique."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Cléopâtre VII",
+     "url": "https://fr.wikipedia.org/wiki/Cl%C3%A9op%C3%A2tre_VII"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-koala",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Le koala",
+   "clues": [
+    "Je vis dans l'est de l'Australie.",
+    "Je porte mon petit dans une poche.",
+    "Je dors jusqu'à 20 heures par jour.",
+    "Je mange presque uniquement des feuilles d'eucalyptus."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Koala",
+     "url": "https://fr.wikipedia.org/wiki/Koala"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-victor-hugo",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Victor Hugo",
+   "clues": [
+    "Je suis né à Besançon en 1802.",
+    "J'ai vécu en exil à Guernesey.",
+    "J'ai écrit Notre-Dame de Paris.",
+    "Je suis l'auteur des Misérables."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Victor Hugo",
+     "url": "https://fr.wikipedia.org/wiki/Victor_Hugo"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-piano",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Le piano",
+   "clues": [
+    "Mon nom complet est pianoforte.",
+    "J'ai été inventé en Italie vers 1700.",
+    "Mes cordes sont frappées par de petits marteaux.",
+    "J'ai 88 touches noires et blanches."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Piano",
+     "url": "https://fr.wikipedia.org/wiki/Piano"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-frida-kahlo",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Frida Kahlo",
+   "clues": [
+    "Je suis née près de Mexico en 1907.",
+    "J'ai été mariée au peintre Diego Rivera.",
+    "J'ai peint de très nombreux autoportraits.",
+    "Je suis une artiste mexicaine reconnaissable à mes sourcils."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Frida Kahlo",
+     "url": "https://fr.wikipedia.org/wiki/Frida_Kahlo"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-lune",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "La Lune",
+   "clues": [
+    "Je m'éloigne de la Terre d'environ 4 centimètres par an.",
+    "Je montre toujours la même face.",
+    "Douze astronautes ont marché sur moi.",
+    "Je suis le seul satellite naturel de la Terre."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Lune",
+     "url": "https://fr.wikipedia.org/wiki/Lune"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-zidane",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Zinédine Zidane",
+   "clues": [
+    "Je suis né à Marseille en 1972.",
+    "J'ai été élu meilleur joueur de la Coupe du monde 2006.",
+    "J'ai marqué deux buts de la tête en finale de la Coupe du monde 1998.",
+    "On me surnomme « Zizou »."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Zinédine Zidane",
+     "url": "https://fr.wikipedia.org/wiki/Zin%C3%A9dine_Zidane"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-pikachu",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Pikachu",
+   "clues": [
+    "Je suis apparu pour la première fois en 1996.",
+    "Je suis de type Électrik.",
+    "Je suis le compagnon de Sacha.",
+    "Je suis une petite souris jaune, mascotte des Pokémon."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Pikachu",
+     "url": "https://fr.wikipedia.org/wiki/Pikachu"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-jules-verne",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Jules Verne",
+   "clues": [
+    "Je suis né à Nantes en 1828.",
+    "J'ai imaginé le capitaine Nemo et son sous-marin.",
+    "J'ai raconté un tour du monde en 80 jours.",
+    "Je suis un écrivain célèbre pour mes romans d'aventures et de science."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Jules Verne",
+     "url": "https://fr.wikipedia.org/wiki/Jules_Verne"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-statue-liberte",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "answer": "La statue de la Liberté",
+   "clues": [
+    "J'ai été offerte par la France en 1886.",
+    "Ma structure intérieure a été conçue par Gustave Eiffel.",
+    "Je tiens une tablette et une torche.",
+    "Je me dresse à l'entrée du port de New York."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Statue de la Liberté",
+     "url": "https://fr.wikipedia.org/wiki/Statue_de_la_Libert%C3%A9"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  }
+ ]
+}

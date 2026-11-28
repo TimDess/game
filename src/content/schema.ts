@@ -6,7 +6,8 @@ export const contentBaseSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/, "identifiant en minuscules, chiffres et tirets"),
   language: z.literal("fr"),
   category: z.enum(CATEGORY_IDS),
-  difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  /** 1 très facile · 2 facile · 3 moyen · 4 difficile · 5 expert */
+  difficulty: z.number().int().min(1).max(5),
   /** Âge minimal recommandé (indication, pas une mesure de connaissances). */
   minAge: z.number().int().min(0).max(18),
   rating: z.enum(["family", "teen", "adult"]),
@@ -57,3 +58,88 @@ export const quizPackSchema = z.object({
 });
 
 export type QuizPack = z.infer<typeof quizPackSchema>;
+
+/** Affirmation vraie ou fausse, jeu « Info ou intox ». */
+export const statementItemSchema = contentBaseSchema.extend({
+  game: z.literal("info-intox"),
+  statement: z.string().min(10).max(160),
+  isTrue: z.boolean(),
+  explanation: z.string().min(1).max(280),
+  sources: z.array(z.object({ label: z.string().min(1), url: z.url() })).min(1),
+});
+export type StatementItem = z.infer<typeof statementItemSchema>;
+
+/** Valeur à estimer, jeu « Juste chiffre ». */
+export const estimateItemSchema = contentBaseSchema
+  .extend({
+    game: z.literal("juste-chiffre"),
+    prompt: z.string().min(10).max(160),
+    answer: z.number(),
+    unit: z.string().min(1).max(30),
+    min: z.number(),
+    max: z.number(),
+    /** Nombre de décimales acceptées à la saisie (0 = entier). */
+    decimals: z.number().int().min(0).max(3).default(0),
+    /** Date de référence pour une valeur qui évolue (population, record…). */
+    referenceDate: z.string().max(60).optional(),
+    sources: z.array(z.object({ label: z.string().min(1), url: z.url() })).min(1),
+  })
+  .superRefine((item, ctx) => {
+    if (item.min >= item.max) ctx.addIssue({ code: "custom", message: "min doit être < max", path: ["min"] });
+    if (item.answer < item.min || item.answer > item.max) {
+      ctx.addIssue({ code: "custom", message: "la réponse doit être entre min et max", path: ["answer"] });
+    }
+  });
+export type EstimateItem = z.infer<typeof estimateItemSchema>;
+
+export const statementPackSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  version: z.number().int().min(1),
+  status: z.enum(["draft", "review", "published"]),
+  items: z.array(statementItemSchema).min(1),
+});
+
+export const estimatePackSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  version: z.number().int().min(1),
+  status: z.enum(["draft", "review", "published"]),
+  items: z.array(estimateItemSchema).min(1),
+});
+
+/** Personnage, personnalité, objet ou lieu à deviner par indices, jeu « Qui suis-je ? ». */
+export const revealItemSchema = contentBaseSchema.extend({
+  game: z.literal("qui-suis-je"),
+  answer: z.string().min(1).max(60),
+  /** Indices du plus difficile au plus facile. */
+  clues: z.array(z.string().min(5).max(120)).min(3).max(4),
+  sources: z.array(z.object({ label: z.string().min(1), url: z.url() })).min(1),
+});
+export type RevealItem = z.infer<typeof revealItemSchema>;
+
+/** Carte à faire deviner, jeu « Fais-le deviner » (description, mots interdits, mime). */
+export const performCardSchema = contentBaseSchema.extend({
+  game: z.literal("fais-le-deviner"),
+  word: z.string().min(1).max(40),
+  /** Quatre mots interdits pour la variante « mots interdits ». */
+  forbidden: z.array(z.string().min(1).max(30)).length(4),
+  /** La carte peut être mimée sans difficulté ni contact physique. */
+  mimable: z.boolean(),
+});
+export type PerformCard = z.infer<typeof performCardSchema>;
+
+/** Paire de mots, jeu « L'Imposteur » (le mot proche sert à la variante « mot différent »). */
+export const impostorPairSchema = contentBaseSchema.extend({
+  game: z.literal("imposteur"),
+  word: z.string().min(1).max(30),
+  closeWord: z.string().min(1).max(30),
+});
+export type ImpostorPair = z.infer<typeof impostorPairSchema>;
+
+const packOf = <T extends z.ZodTypeAny>(item: T) =>
+  z.object({ id: z.string(), title: z.string(), version: z.number().int().min(1), status: z.enum(["draft", "review", "published"]), items: z.array(item).min(1) });
+
+export const revealPackSchema = packOf(revealItemSchema);
+export const performPackSchema = packOf(performCardSchema);
+export const impostorPackSchema = packOf(impostorPairSchema);
