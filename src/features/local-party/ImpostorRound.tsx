@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/i18n";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -18,17 +19,17 @@ export function ImpostorRound({ state, onAction }: Props) {
 
   if (state.phase === "roles") {
     const player = nameOf(state.order[state.revealIndex]);
-    const progress = `Rôle ${state.revealIndex + 1} sur ${state.order.length}`;
+    const progress = t.impostor.roleOf(state.revealIndex + 1, state.order.length);
     if (!state.roleVisible) {
       return (
         <section className="flex flex-1 flex-col items-center justify-center text-center">
           <Token avatar={player.avatar} size={104} drop />
           <p className="mt-7 text-base font-bold text-muted">{progress}</p>
-          <p className="mt-1 text-lg font-bold">Passe le téléphone à</p>
+          <p className="mt-1 text-lg font-bold">{t.common.passPhoneTo}</p>
           <h1 className="mt-1 font-display text-6xl leading-none font-black tracking-[-0.04em] break-words">{player.name}</h1>
-          <p className="mt-4 max-w-xs text-sm text-muted">Les autres, on détourne les yeux.</p>
+          <p className="mt-4 max-w-xs text-sm text-muted">{t.impostor.lookAway}</p>
           <Button className="mt-10 w-full max-w-sm" onClick={() => onAction({ type: "show_role" })} autoFocus>
-            C&apos;est moi, {player.name} · voir mon rôle
+            {t.impostor.showRole(player.name)}
           </Button>
         </section>
       );
@@ -44,20 +45,20 @@ export function ImpostorRound({ state, onAction }: Props) {
         >
           {role.impostor ? (
             <>
-              <p className="text-sm font-bold opacity-80">{player.name}, tu es…</p>
-              <h1 className="mt-2 font-display text-5xl font-black tracking-[-0.03em]">L&apos;imposteur</h1>
-              <p className="mt-4 text-[15px] leading-snug">Tu n&apos;as pas de mot. Écoute les indices des autres et fais comme si tu savais.</p>
+              <p className="text-sm font-bold opacity-80">{t.impostor.youAre(player.name)}</p>
+              <h1 className="mt-2 font-display text-5xl font-black tracking-[-0.03em]">{t.impostor.impostor}</h1>
+              <p className="mt-4 text-[15px] leading-snug">{t.impostor.impostorHint}</p>
             </>
           ) : (
             <>
-              <p className="text-sm font-bold">{player.name}, ton mot secret :</p>
+              <p className="text-sm font-bold">{t.impostor.yourWord(player.name)}</p>
               <h1 className="mt-2 font-display text-5xl leading-tight font-black tracking-[-0.03em] break-words">{role.word}</h1>
-              <p className="mt-4 text-[15px] leading-snug">Tu donneras un indice qui prouve que tu le connais, sans le dire.</p>
+              <p className="mt-4 text-[15px] leading-snug">{t.impostor.wordHint}</p>
             </>
           )}
         </motion.div>
         <Button className="mt-8 w-full max-w-sm" onClick={() => onAction({ type: "hide_role" })} autoFocus>
-          J&apos;ai vu, je cache
+          {t.impostor.hide}
         </Button>
       </section>
     );
@@ -68,22 +69,25 @@ export function ImpostorRound({ state, onAction }: Props) {
     return (
       <section className="flex flex-1 flex-col" aria-labelledby="clues-title">
         <h1 id="clues-title" className="font-display text-[30px] leading-tight font-extrabold tracking-[-0.03em]">
-          Tour des indices
+          {t.impostor.cluesTitle}
         </h1>
         <div className="mt-4 flex items-center gap-3 rounded-[22px] bg-surface p-4 shadow-soft">
           <Token avatar={first.avatar} size={44} />
           <p className="text-[15px] leading-snug">
-            <strong>{first.name}</strong> commence. On tourne ensuite autour de la table.
+            <strong>{first.name}</strong>
+            {t.impostor.starts}
           </p>
         </div>
         <ul className="mt-4 flex flex-col gap-2 text-[15px] leading-snug">
-          <li className="rounded-[18px] bg-table p-3">Chacun dit un seul mot ou une courte phrase en lien avec son mot.</li>
-          <li className="rounded-[18px] bg-table p-3">Ni trop précis (l&apos;imposteur devinerait), ni trop vague (vous seriez suspect).</li>
-          <li className="rounded-[18px] bg-table p-3">Puis discutez librement : qui vous semble louche ?</li>
+          {t.impostor.rules.map((rule) => (
+            <li key={rule} className="rounded-[18px] bg-table p-3">
+              {rule}
+            </li>
+          ))}
         </ul>
         <div className="mt-auto pt-6">
           <Button className="w-full" onClick={() => onAction({ type: "start_vote" })}>
-            Passer au vote <Icon name="arrowRight" />
+            {t.impostor.toVote} <Icon name="arrowRight" />
           </Button>
         </div>
       </section>
@@ -94,12 +98,12 @@ export function ImpostorRound({ state, onAction }: Props) {
     return (
       <section className="flex flex-1 flex-col" aria-labelledby="vote-title">
         <h1 id="vote-title" className="font-display text-[30px] leading-tight font-extrabold tracking-[-0.03em]">
-          3, 2, 1… pointez !
+          {t.impostor.voteTitle}
         </h1>
         <p className="mt-2 text-[15px] leading-snug text-muted">
-          Au signal, tout le monde pointe du doigt l&apos;imposteur. Touchez le joueur le plus désigné. En cas d&apos;égalité, revotez entre les ex æquo.
+          {t.impostor.voteHint}
         </p>
-        <ul className="mt-5 grid grid-cols-2 gap-2.5" aria-label="Joueur désigné">
+        <ul className="mt-5 grid grid-cols-2 gap-2.5" aria-label={t.impostor.accused}>
           {state.players.map((p) => (
             <li key={p.id}>
               <button
@@ -136,17 +140,18 @@ function Verdict({ state, onAction }: Props) {
         transition={{ type: "spring", bounce: 0.45 }}
         className={`rounded-[28px] p-5 shadow-piece ${caught ? "bg-sage text-piece-ink" : "bg-ink text-bg"}`}
       >
-        <p className="text-sm font-bold opacity-80">{caught ? "Démasqué !" : "Raté !"}</p>
+        <p className="text-sm font-bold opacity-80">{caught ? t.impostor.caught : t.impostor.missed}</p>
         <h1 id="verdict-title" className="mt-1 font-display text-[30px] leading-tight font-black tracking-[-0.03em]">
-          {caught ? `${impostor.name} était bien l'imposteur.` : `${accused?.name} n'était pas l'imposteur. C'était ${impostor.name} !`}
+          {caught ? t.impostor.caughtTitle(impostor.name) : t.impostor.missedTitle(accused?.name ?? "", impostor.name)}
         </h1>
         {showWord && (
           <p className="mt-3 text-[15px]">
-            Le mot était <strong>{state.word}</strong>
+            {t.impostor.wordWas}
+            <strong>{state.word}</strong>
             {state.impostorWord ? (
               <>
-                {" "}
-                ; l&apos;imposteur avait <strong>{state.impostorWord}</strong>
+                {t.impostor.impostorHad}
+                <strong>{state.impostorWord}</strong>
               </>
             ) : null}
             .
@@ -156,23 +161,23 @@ function Verdict({ state, onAction }: Props) {
       <div className="mt-auto flex flex-col gap-3 pt-6">
         {caught && !wordShown && (
           <>
-            <p className="text-center text-[15px] font-semibold">Dernière chance : {impostor.name}, dis à voix haute le mot des autres.</p>
+            <p className="text-center text-[15px] font-semibold">{t.impostor.lastChance(impostor.name)}</p>
             <Button onClick={() => setWordShown(true)} autoFocus>
-              Révéler le mot
+              {t.impostor.revealWord}
             </Button>
           </>
         )}
         {caught && wordShown && (
           <>
-            <Button onClick={() => onAction({ type: "last_chance", guessed: true })}>Mot trouvé · +50 pour {impostor.name}</Button>
+            <Button onClick={() => onAction({ type: "last_chance", guessed: true })}>{t.impostor.wordFound(impostor.name)}</Button>
             <Button variant="secondary" size="md" onClick={() => onAction({ type: "last_chance", guessed: false })}>
-              Mot pas trouvé
+              {t.impostor.wordMissed}
             </Button>
           </>
         )}
         {!caught && (
           <Button onClick={() => onAction({ type: "finish" })} autoFocus>
-            {impostor.name} remporte la manche <Icon name="arrowRight" />
+            {t.impostor.impostorWins(impostor.name)} <Icon name="arrowRight" />
           </Button>
         )}
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/i18n";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -16,10 +17,10 @@ interface Props {
 export function ChronoRound({ state, onAction }: Props) {
   const turn = state.turns[state.turnIndex];
   const player = state.players.find((p) => p.id === turn.playerId)!;
-  const label = `Série ${state.turnIndex + 1} sur ${state.turns.length}`;
+  const label = t.chrono.setOf(state.turnIndex + 1, state.turns.length);
 
   if (state.phase === "handoff") {
-    return <Handoff player={player} label={label} hint="Les autres peuvent regarder, mais on ne souffle pas !" onReady={() => onAction({ type: "begin_turn" })} />;
+    return <Handoff player={player} label={label} hint={t.chrono.noWhisper} onReady={() => onAction({ type: "begin_turn" })} />;
   }
   if (state.phase === "ordering") return <Ordering key={state.turnIndex} state={state} onAction={onAction} label={label} playerName={player.name} />;
   return <ChronoReveal state={state} onAction={onAction} label={label} playerName={player.name} />;
@@ -48,14 +49,14 @@ function Ordering({ state, onAction, label, playerName }: Props & { label: strin
         {label} · {playerName}
       </p>
       <div className="anim-fade-up mt-3 rounded-[28px] bg-surface p-5 shadow-soft">
-        <span className="inline-flex items-center gap-2 rounded-full bg-peach px-3 py-1.5 text-xs font-bold text-piece-ink">Chronologie</span>
+        <span className="inline-flex items-center gap-2 rounded-full bg-peach px-3 py-1.5 text-xs font-bold text-piece-ink">{t.chrono.badge}</span>
         <h1 id="chrono-title" className="mt-3 font-display text-[24px] leading-[1.15] font-extrabold tracking-[-0.025em]">
           {set.prompt}
         </h1>
-        <p className="mt-2 text-sm text-muted">Touche d&apos;abord le plus ancien. Touche à nouveau pour retirer.</p>
+        <p className="mt-2 text-sm text-muted">{t.chrono.instructions}</p>
       </div>
 
-      <ul className="mt-4 flex flex-col gap-2.5" aria-label="Événements à ranger">
+      <ul className="mt-4 flex flex-col gap-2.5" aria-label={t.chrono.events}>
         {set.presented.map((eventIndex) => {
           const rank = picks.indexOf(eventIndex);
           const placed = rank >= 0;
@@ -64,7 +65,7 @@ function Ordering({ state, onAction, label, playerName }: Props & { label: strin
               <button
                 type="button"
                 aria-pressed={placed}
-                aria-label={`${set.events[eventIndex].label}${placed ? `, placé en position ${rank + 1}` : ""}`}
+                aria-label={t.chrono.placed(set.events[eventIndex].label, placed ? rank + 1 : null)}
                 onClick={() => toggle(eventIndex)}
                 className={`press flex min-h-[60px] w-full items-center gap-3 rounded-[22px] py-2.5 pr-4 pl-2.5 text-left text-[17px] font-bold shadow-soft transition-colors ${placed ? "bg-violet text-on-violet" : "bg-surface text-ink"}`}
               >
@@ -83,11 +84,11 @@ function Ordering({ state, onAction, label, playerName }: Props & { label: strin
 
       <div className="mt-auto flex flex-col gap-2 pt-6">
         <Button className="w-full" disabled={!complete} onClick={() => onAction({ type: "submit", order: picks })}>
-          {complete ? "Valider mon ordre" : `Encore ${set.events.length - picks.length} à placer`}
+          {complete ? t.chrono.submit : t.chrono.remaining(set.events.length - picks.length)}
         </Button>
         {picks.length > 0 && (
           <Button variant="ghost" size="md" onClick={() => setPicks([])}>
-            Recommencer
+            {t.chrono.restart}
           </Button>
         )}
       </div>
@@ -101,7 +102,7 @@ function ChronoReveal({ state, onAction, label, playerName }: Props & { label: s
   const points = orderPoints(answer);
   const nextTurn = state.turns[state.turnIndex + 1];
   const nextPlayer = nextTurn ? state.players.find((p) => p.id === nextTurn.playerId) : null;
-  const headline = points === 100 ? "Tout juste !" : points === 0 ? "Le temps s'est emmêlé." : `${answer.filter((v, i) => v === i).length} sur ${set.events.length} à la bonne place`;
+  const headline = points === 100 ? t.chrono.perfect : points === 0 ? t.chrono.allWrong : t.chrono.partial(answer.filter((v, i) => v === i).length, set.events.length);
 
   return (
     <section className="flex flex-1 flex-col" aria-labelledby="chrono-verdict">
@@ -118,11 +119,11 @@ function ChronoReveal({ state, onAction, label, playerName }: Props & { label: s
           {headline}
         </h1>
         <p className="mt-1 text-[15px] font-semibold">
-          {playerName} marque {points} point{points > 1 ? "s" : ""}.
+          {t.chrono.scored(playerName, points)}
         </p>
       </motion.div>
 
-      <ol className="mt-4 flex flex-col gap-2" aria-label="Le bon ordre">
+      <ol className="mt-4 flex flex-col gap-2" aria-label={t.chrono.rightOrder}>
         {set.events.map((event, i) => {
           const ok = answer[i] === i;
           const guessedRank = answer.indexOf(i);
@@ -136,14 +137,14 @@ function ChronoReveal({ state, onAction, label, playerName }: Props & { label: s
             >
               <span className="w-14 shrink-0 text-center leading-none">
                 <span className="block font-display text-lg font-black tabular-nums">{Math.abs(event.year)}</span>
-                {event.year < 0 && <span className="block text-[11px] font-bold text-muted">av. J.-C.</span>}
+                {event.year < 0 && <span className="block text-[11px] font-bold text-muted">{t.chrono.bc}</span>}
               </span>
               <span className="min-w-0 flex-1 leading-snug font-bold">{event.label}</span>
               <span
                 className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-extrabold ${ok ? "bg-sage text-piece-ink" : "bg-rose text-piece-ink"}`}
               >
                 {ok ? <Icon name="check" size={14} strokeWidth={3} /> : null}
-                {ok ? "bien placé" : `placé ${guessedRank + 1}e`}
+                {ok ? t.chrono.wellPlaced : t.chrono.placedAt(guessedRank + 1)}
               </span>
             </motion.li>
           );
@@ -152,12 +153,12 @@ function ChronoReveal({ state, onAction, label, playerName }: Props & { label: s
       {set.explanation && <p className="mt-3 text-sm text-muted">{set.explanation}</p>}
       {set.sourceUrl && (
         <a href={set.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted underline underline-offset-4">
-          Source : {set.sourceLabel ?? "en savoir plus"} <Icon name="external" size={14} />
+          {t.common.sourcePrefix(set.sourceLabel)} <Icon name="external" size={14} />
         </a>
       )}
       <div className="mt-auto pt-5">
         <Button className="w-full" onClick={() => onAction({ type: "next" })} autoFocus>
-          {nextPlayer ? `Au tour de ${nextPlayer.name}` : "Continuer"} <Icon name="arrowRight" />
+          {nextPlayer ? t.common.nextPlayer(nextPlayer.name) : t.common.continue} <Icon name="arrowRight" />
         </Button>
       </div>
     </section>

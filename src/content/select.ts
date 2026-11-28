@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { audienceOf, bandMinAge, isRatingAllowed, type ContentRating } from "@/engine/core/age";
 import type { Rng } from "@/engine/core/rng";
 import { generationPenalty, tableDecades, type GenerationStrategy } from "@/engine/core/generations";
@@ -6,13 +7,7 @@ import type { Player } from "@/engine/core/types";
 /** Niveau choisi par le groupe : 1 très facile → 5 expert. */
 export type DifficultyLevel = 1 | 2 | 3 | 4 | 5;
 
-export const DIFFICULTY_LABELS: Record<DifficultyLevel, { label: string; hint: string }> = {
-  1: { label: "Très facile", hint: "Parfait avec de jeunes enfants." },
-  2: { label: "Facile", hint: "Les classiques que tout le monde connaît." },
-  3: { label: "Moyen", hint: "Il faudra réfléchir un peu." },
-  4: { label: "Difficile", hint: "Pour les curieux et les habitués." },
-  5: { label: "Expert", hint: "Les questions qui font débattre." },
-};
+export const DIFFICULTY_LABELS: Record<DifficultyLevel, { label: string; hint: string }> = t.difficulty.levels;
 
 /** Légères variations autour du niveau visé, pour garder du rythme. */
 const DIFFICULTY_OFFSETS = [0, 1, 0, -1, 0] as const;

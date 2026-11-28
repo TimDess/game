@@ -1,21 +1,22 @@
 "use client";
 
+import { t } from "@/i18n";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "@/components/ui/Icon";
 
 const ITEMS: { href: string; label: string; icon: IconName; primary?: boolean }[] = [
-  { href: "/", label: "Accueil", icon: "home" },
-  { href: "/jeux", label: "Jeux", icon: "grid" },
-  { href: "/jouer", label: "Jouer", icon: "play", primary: true },
-  { href: "/reglages", label: "Réglages", icon: "settings" },
+  { href: "/", label: t.nav.home, icon: "home" },
+  { href: "/jeux", label: t.nav.games, icon: "grid" },
+  { href: "/jouer", label: t.nav.play, icon: "play", primary: true },
+  { href: "/reglages", label: t.nav.settings, icon: "settings" },
 ];
 
 export function BottomNav() {
   const pathname = usePathname();
   return (
     <nav
-      aria-label="Navigation principale"
+      aria-label={t.nav.label}
       className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-md px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
       <ul className="flex items-center justify-between gap-1 rounded-full bg-surface p-1.5 shadow-soft">

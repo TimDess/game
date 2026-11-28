@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/i18n";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -14,11 +15,10 @@ interface Props {
 }
 
 const OPTION_COLORS = ["bg-apricot", "bg-sky", "bg-rose", "bg-butter"] as const;
-const fingers = (i: number) => `${i + 1} doigt${i > 0 ? "s" : ""}`;
 
 /** La majorité : le téléphone reste au centre, chacun montre son choix avec les doigts. */
 export function MajorityRound({ state, onAction }: Props) {
-  const label = `Question ${state.index + 1} sur ${state.questions.length}`;
+  const label = t.majority.questionOf(state.index + 1, state.questions.length);
   if (state.phase === "question") return <Question key={state.index} state={state} onAction={onAction} label={label} />;
   return <MajorityReveal state={state} onAction={onAction} label={label} />;
 }
@@ -42,22 +42,25 @@ function Question({ state, onAction, label }: Props & { label: string }) {
                 {i + 1}
               </span>
               <span className="min-w-0 flex-1 text-[17px] leading-snug font-bold">{option}</span>
-              <span className="shrink-0 text-xs font-semibold text-muted">{fingers(i)}</span>
+              <span className="shrink-0 text-xs font-semibold text-muted">{t.majority.fingers(i + 1)}</span>
             </li>
           ))}
         </ul>
       </div>
       <p className="mt-3 rounded-[18px] bg-table px-4 py-3 text-[15px] leading-snug">
-        <strong>Lisez à voix haute.</strong> Chacun pense à ce que <em>la majorité</em> va choisir, puis au signal « 3, 2, 1 », tout le monde montre son choix avec les doigts.
+        <strong>{t.majority.readAloud}</strong>
+        {t.majority.instructionsBefore}
+        <em>{t.majority.instructionsEmphasis}</em>
+        {t.majority.instructionsAfter}
       </p>
 
-      <h2 className="mt-5 text-sm font-bold">Qui a montré quoi ?</h2>
-      <ul className="mt-2 flex flex-col gap-2" aria-label="Choix de chaque joueur">
+      <h2 className="mt-5 text-sm font-bold">{t.majority.whoShowedWhat}</h2>
+      <ul className="mt-2 flex flex-col gap-2" aria-label={t.majority.choices}>
         {state.players.map((p) => (
           <li key={p.id} className="flex items-center gap-2 rounded-[20px] bg-surface p-2 shadow-soft">
             <Token avatar={p.avatar} size={30} />
             <span className="min-w-0 flex-1 truncate font-bold">{p.name}</span>
-            <span role="radiogroup" aria-label={`Choix de ${p.name}`} className="flex gap-1.5">
+            <span role="radiogroup" aria-label={t.majority.choiceOf(p.name)} className="flex gap-1.5">
               {q.options.map((option, i) => {
                 const on = votes[p.id] === i;
                 return (
@@ -66,7 +69,7 @@ function Question({ state, onAction, label }: Props & { label: string }) {
                     type="button"
                     role="radio"
                     aria-checked={on}
-                    aria-label={`${p.name} : ${option}`}
+                    aria-label={t.majority.choiceLabel(p.name, option)}
                     onClick={() => setVotes((prev) => ({ ...prev, [p.id]: i }))}
                     className={`press inline-flex size-11 items-center justify-center rounded-full font-display text-lg font-extrabold transition-colors ${on ? `${OPTION_COLORS[i]} text-piece-ink shadow-piece-sm ring-2 ring-ink` : "bg-table text-muted"}`}
                   >
@@ -81,7 +84,7 @@ function Question({ state, onAction, label }: Props & { label: string }) {
 
       <div className="mt-auto pt-6">
         <Button className="w-full" disabled={missing > 0} onClick={() => onAction({ type: "record", votes })}>
-          {missing > 0 ? `Encore ${missing} choix à noter` : "Révéler la majorité"}
+          {missing > 0 ? t.majority.missing(missing) : t.majority.reveal}
         </Button>
       </div>
     </section>
@@ -104,14 +107,14 @@ function MajorityReveal({ state, onAction, label }: Props & { label: string }) {
         transition={{ type: "spring", bounce: 0.4, duration: 0.6 }}
         className={`mt-3 rounded-[28px] p-5 text-piece-ink shadow-piece ${majority === null ? "bg-butter" : "bg-mint"}`}
       >
-        <p className="text-sm font-bold">{majority === null ? "Pas de majorité" : "La majorité a choisi"}</p>
+        <p className="text-sm font-bold">{majority === null ? t.majority.noMajority : t.majority.majorityChose}</p>
         <h1 id="majority-verdict" className="font-display text-[32px] leading-tight font-black tracking-[-0.03em]">
-          {majority === null ? "Égalité : personne ne marque." : q.options[majority]}
+          {majority === null ? t.majority.tie : q.options[majority]}
         </h1>
-        {majority !== null && <p className="mt-1 text-[15px] font-semibold">Ceux qui ont suivi la tablée marquent 100 points.</p>}
+        {majority !== null && <p className="mt-1 text-[15px] font-semibold">{t.majority.followersScore}</p>}
       </motion.div>
 
-      <ul className="mt-4 flex flex-col gap-2.5" aria-label="Répartition des choix">
+      <ul className="mt-4 flex flex-col gap-2.5" aria-label={t.majority.distribution}>
         {q.options.map((option, i) => {
           const names = state.players.filter((p) => votes[p.id] === i);
           const pct = total > 0 ? Math.round((counts[i] / total) * 100) : 0;
@@ -123,7 +126,7 @@ function MajorityReveal({ state, onAction, label }: Props & { label: string }) {
                 </span>
                 <span className="min-w-0 flex-1 font-bold">{option}</span>
                 <span className="font-display font-extrabold tabular-nums">
-                  {counts[i]} voix
+                  {t.majority.votes(counts[i])}
                 </span>
               </div>
               <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-table" aria-hidden>
@@ -142,7 +145,7 @@ function MajorityReveal({ state, onAction, label }: Props & { label: string }) {
 
       <div className="mt-auto pt-5">
         <Button className="w-full" onClick={() => onAction({ type: "next" })} autoFocus>
-          Continuer <Icon name="arrowRight" />
+          {t.common.continue} <Icon name="arrowRight" />
         </Button>
       </div>
     </section>

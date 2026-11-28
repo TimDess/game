@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { LinkButton } from "@/components/ui/Button";
@@ -18,7 +19,6 @@ const PAWNS: { avatar: Avatar; left: string; top: string; delay: number }[] = [
   { avatar: { shape: "round", color: "lilac" }, left: "68%", top: "76%", delay: 0.55 },
 ];
 
-const COMING = ["Chacun son téléphone", "À distance", "Blind test", "Conversation", "Packs perso"];
 
 export default function HomePage() {
   return (
@@ -29,15 +29,16 @@ export default function HomePage() {
       </header>
 
       <section className="anim-fade-up mt-7">
-        <p className="text-[15px] font-semibold text-muted">Bonsoir,</p>
+        <p className="text-[15px] font-semibold text-muted">{t.home.greeting}</p>
         <h1 className="mt-0.5 font-display text-[40px] leading-[1.02] font-extrabold tracking-[-0.035em]">
-          qui est autour
+          {t.home.titleLine1}
           <br />
-          <span className="text-violet">de la table</span> ?
+          <span className="text-violet">{t.home.titleHighlight}</span>
+          {t.home.titleEnd}
         </h1>
       </section>
 
-      <section aria-label="Lancer une partie" className="relative mt-5 h-60">
+      <section aria-label={t.home.launch} className="relative mt-5 h-60">
         <div aria-hidden className="absolute inset-x-4 top-11 h-40 rounded-[50%] bg-table" />
         {PAWNS.map((p, i) => (
           <span key={i} aria-hidden className="absolute" style={{ left: p.left, top: p.top }}>
@@ -46,7 +47,7 @@ export default function HomePage() {
         ))}
         <div className="absolute inset-x-0 top-[6.25rem] flex justify-center">
           <LinkButton href="/jouer" className="px-8">
-            Jouer <Icon name="arrowRight" />
+            {t.home.play} <Icon name="arrowRight" />
           </LinkButton>
         </div>
       </section>
@@ -55,7 +56,7 @@ export default function HomePage() {
 
       <section className="anim-fade-up mt-7" aria-labelledby="available-title" style={{ animationDelay: "0.3s" }}>
         <h2 id="available-title" className="mb-2 text-sm font-bold">
-          Disponible maintenant
+          {t.home.available}
         </h2>
         <Link href="/jouer" className="press flex items-center gap-3 rounded-[22px] bg-violet p-3.5 text-on-violet shadow-cta">
           <span aria-hidden className="relative h-[42px] w-[42px] shrink-0">
@@ -63,8 +64,8 @@ export default function HomePage() {
             <Token avatar={{ shape: "tile", color: "butter" }} size={22} className="absolute right-0 bottom-0" />
           </span>
           <span className="min-w-0 flex-1 leading-tight">
-            <span className="block font-display text-lg font-extrabold">Mix</span>
-            <span className="block text-sm opacity-90">Un jeu différent à chaque manche</span>
+            <span className="block font-display text-lg font-extrabold">{t.home.mixTitle}</span>
+            <span className="block text-sm opacity-90">{t.home.mixHint}</span>
           </span>
           <Icon name="arrowRight" />
         </Link>
@@ -82,10 +83,10 @@ export default function HomePage() {
 
       <section className="mt-6" aria-labelledby="coming-title">
         <h2 id="coming-title" className="mb-2 text-sm font-bold">
-          Bientôt dans la boîte
+          {t.home.coming}
         </h2>
         <ul className="flex flex-wrap gap-2">
-          {COMING.map((label) => (
+          {t.home.comingItems.map((label) => (
             <li key={label} className="rounded-full border-2 border-dashed border-edge px-3.5 py-2 text-sm font-semibold text-muted">
               {label}
             </li>

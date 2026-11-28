@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/i18n";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -26,8 +27,8 @@ export function PerformRound({ state, remainingMs, onAction }: Props) {
     return (
       <Handoff
         player={player}
-        label={`Tour ${state.turn + 1} sur ${state.order.length} · ${variant.name}`}
-        hint={`C'est toi qui fais deviner. ${variant.rule} Tu as ${state.turnSeconds} secondes.`}
+        label={t.perform.turnOf(state.turn + 1, state.order.length, variant.name)}
+        hint={t.perform.hint(variant.rule, state.turnSeconds)}
         onReady={() => onAction({ type: "begin" })}
       />
     );
@@ -43,7 +44,7 @@ export function PerformRound({ state, remainingMs, onAction }: Props) {
           <div className="leading-tight">
             <p className="text-sm font-bold text-muted">{variant.name}</p>
             <p className="font-display text-lg font-extrabold">
-              {turn.found.length} trouvé{turn.found.length > 1 ? "s" : ""}
+              {t.perform.found(turn.found.length)}
             </p>
           </div>
           {remainingMs !== null && <TimerRing remainingMs={remainingMs} totalMs={state.turnSeconds * 1000} paused={paused} />}
@@ -61,7 +62,7 @@ export function PerformRound({ state, remainingMs, onAction }: Props) {
           </h1>
           {state.variant === "taboo" && (
             <div className="mt-5 w-full">
-              <p className="text-xs font-extrabold tracking-wide text-muted uppercase">Mots interdits</p>
+              <p className="text-xs font-extrabold tracking-wide text-muted uppercase">{t.perform.forbidden}</p>
               <ul className="mt-2 flex flex-wrap justify-center gap-1.5">
                 {card.forbidden.map((w) => (
                   <li key={w} className="rounded-full bg-rose px-3 py-1.5 text-sm font-bold text-piece-ink line-through decoration-2">
@@ -71,14 +72,14 @@ export function PerformRound({ state, remainingMs, onAction }: Props) {
               </ul>
             </div>
           )}
-          {state.variant === "mime" && <p className="mt-5 rounded-full bg-apricot px-4 py-1.5 text-sm font-bold text-piece-ink">Uniquement des gestes</p>}
+          {state.variant === "mime" && <p className="mt-5 rounded-full bg-apricot px-4 py-1.5 text-sm font-bold text-piece-ink">{t.perform.gesturesOnly}</p>}
         </motion.div>
         <div className="mt-auto grid grid-cols-[1fr_1.6fr] gap-3 pt-6">
           <Button variant="secondary" disabled={paused} onClick={() => onAction({ type: "pass" })}>
-            {state.variant === "taboo" ? "Passer / Interdit" : "Passer"}
+            {state.variant === "taboo" ? t.perform.passTaboo : t.perform.pass}
           </Button>
           <Button disabled={paused} onClick={() => onAction({ type: "found" })}>
-            <Icon name="check" strokeWidth={3} /> Trouvé !
+            <Icon name="check" strokeWidth={3} /> {t.perform.gotIt}
           </Button>
         </div>
       </section>
@@ -94,11 +95,11 @@ export function PerformRound({ state, remainingMs, onAction }: Props) {
       <div className="flex items-center gap-3">
         <Token avatar={player.avatar} size={52} drop />
         <h1 id="perform-summary" className="font-display text-[28px] leading-tight font-extrabold tracking-[-0.03em]">
-          {player.name} fait deviner {turn.found.length} mot{turn.found.length > 1 ? "s" : ""} !
+          {t.perform.summary(player.name, turn.found.length)}
         </h1>
       </div>
       {turn.found.length + turn.passed.length > 0 && (
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Cartes du tour">
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.perform.cards}>
           {turn.found.map((id) => (
             <li key={id} className="flex items-center gap-1.5 rounded-full bg-sage px-3 py-1.5 text-sm font-bold text-piece-ink">
               <Icon name="check" size={14} strokeWidth={3} /> {wordOf(id)}
@@ -113,7 +114,7 @@ export function PerformRound({ state, remainingMs, onAction }: Props) {
       )}
       <div className="mt-auto pt-6">
         <Button className="w-full" onClick={() => onAction({ type: "next" })} autoFocus>
-          {nextPlayer ? `Au tour de ${nextPlayer.name}` : "Continuer"} <Icon name="arrowRight" />
+          {nextPlayer ? t.common.nextPlayer(nextPlayer.name) : t.common.continue} <Icon name="arrowRight" />
         </Button>
       </div>
     </section>

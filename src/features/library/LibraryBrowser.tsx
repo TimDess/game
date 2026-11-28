@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -64,7 +65,7 @@ export function LibraryBrowser() {
   async function copyFlags() {
     const lines = ALL.filter((v) => flags.includes(v.id)).map((v) => `- ${v.id} : ${v.title}`);
     try {
-      await navigator.clipboard.writeText(`Contenus signalés (${lines.length}) :\n${lines.join("\n")}`);
+      await navigator.clipboard.writeText(`${t.library.copyHeader(lines.length)}\n${lines.join("\n")}`);
       setCopied(true);
     } catch {
       setCopied(false);
@@ -75,16 +76,17 @@ export function LibraryBrowser() {
     <div className="mt-6">
       <div className="flex items-center justify-between gap-3 rounded-[22px] bg-surface p-4 shadow-soft">
         <p className="text-sm leading-snug">
-          <strong>{ALL.length} contenus</strong>, tous en relecture.
+          <strong>{t.library.total(ALL.length)}</strong>
+          {t.library.inReview}
           <br />
-          <span className="text-muted">{flags.length} signalé{flags.length > 1 ? "s" : ""} sur cet appareil.</span>
+          <span className="text-muted">{t.library.flaggedCount(flags.length)}</span>
         </p>
         <Button size="md" variant="secondary" disabled={flags.length === 0} onClick={copyFlags}>
-          {copied ? "Copié" : "Copier"}
+          {copied ? t.library.copied : t.library.copy}
         </Button>
       </div>
 
-      <div role="group" aria-label="Jeu" className="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1">
+      <div role="group" aria-label={t.library.game} className="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1">
         {GAME_LIST.map((g) => (
           <Pill key={g.id} selected={game === g.id} onClick={() => { setGame(g.id); setCategory(""); }} className="shrink-0">
             {g.meta.name} · {ALL.filter((v) => v.game === g.id).length}
@@ -92,12 +94,12 @@ export function LibraryBrowser() {
         ))}
       </div>
 
-      <div role="group" aria-label="Niveau" className="mt-3 flex flex-wrap gap-2">
+      <div role="group" aria-label={t.library.level} className="mt-3 flex flex-wrap gap-2">
         <Pill selected={level === null} onClick={() => setLevel(null)}>
-          Tous niveaux
+          {t.library.allLevels}
         </Pill>
         {([1, 2, 3, 4, 5] as DifficultyLevel[]).map((l) => (
-          <Pill key={l} selected={level === l} onClick={() => setLevel(l)} aria-label={`Niveau ${l} : ${DIFFICULTY_LABELS[l].label}`}>
+          <Pill key={l} selected={level === l} onClick={() => setLevel(l)} aria-label={t.library.levelPill(l, DIFFICULTY_LABELS[l].label)}>
             {l}
           </Pill>
         ))}
@@ -105,10 +107,10 @@ export function LibraryBrowser() {
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <label className="sr-only" htmlFor="lib-category">
-          Thème
+          {t.library.theme}
         </label>
         <select id="lib-category" value={category} onChange={(e) => setCategory(e.target.value)} className="min-h-11 rounded-full bg-table px-4 text-sm font-semibold text-ink">
-          <option value="">Tous les thèmes</option>
+          <option value="">{t.library.allThemes}</option>
           {categories.map((c) => (
             <option key={c} value={c}>
               {CATEGORIES[c as CategoryId]?.label ?? c}
@@ -116,12 +118,12 @@ export function LibraryBrowser() {
           ))}
         </select>
         <Pill selected={onlyFlagged} onClick={() => setOnlyFlagged((o) => !o)}>
-          Signalés seulement
+          {t.library.onlyFlagged}
         </Pill>
       </div>
 
       <p className="mt-4 text-sm font-bold" aria-live="polite">
-        {items.length} contenu{items.length > 1 ? "s" : ""}
+        {t.library.count(items.length)}
       </p>
       <ul className="mt-2 flex flex-col gap-2.5">
         {items.map((v) => {
@@ -132,14 +134,14 @@ export function LibraryBrowser() {
               <div className="flex items-center gap-2 text-xs font-bold text-muted">
                 {c && <Token avatar={{ shape: c.shape, color: c.color }} size={18} />}
                 <span>{c?.label ?? v.category}</span>
-                <span>· niveau {v.difficulty}</span>
-                <span>· dès {v.minAge} ans</span>
+                <span>· {t.library.levelShort(v.difficulty)}</span>
+                <span>· {t.library.fromAge(v.minAge)}</span>
                 {v.decades.length > 0 && <span>· {v.decades.map((d) => d.replace("s", "")).join(", ")}</span>}
               </div>
               <p className="mt-2 font-display text-[17px] leading-snug font-bold">{v.title}</p>
               {v.game !== "fais-le-deviner" && v.game !== "la-majorite" && (
                 <p className="mt-1 text-[15px]">
-                  <span className="text-muted">Réponse : </span>
+                  <span className="text-muted">{t.library.answer}</span>
                   <strong>{v.answer}</strong>
                 </p>
               )}
@@ -148,10 +150,10 @@ export function LibraryBrowser() {
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                 {v.sourceUrl ? (
                   <a href={v.sourceUrl} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted underline underline-offset-4">
-                    {v.sourceLabel ?? "Source"} <Icon name="external" size={14} />
+                    {v.sourceLabel ?? t.common.source} <Icon name="external" size={14} />
                   </a>
                 ) : (
-                  <span className="text-xs text-muted">Pas de source (contenu non factuel)</span>
+                  <span className="text-xs text-muted">{t.library.noSource}</span>
                 )}
                 <button
                   type="button"
@@ -159,7 +161,7 @@ export function LibraryBrowser() {
                   onClick={() => toggleFlag(v.id)}
                   className={`press min-h-11 rounded-full px-4 text-sm font-bold ${flagged ? "bg-apricot text-piece-ink" : "bg-table text-ink"}`}
                 >
-                  {flagged ? "Signalé" : "Signaler"}
+                  {flagged ? t.library.flagged : t.library.flag}
                 </button>
               </div>
             </li>
@@ -178,13 +180,13 @@ function ImportChecker() {
   return (
     <section className="mt-8 rounded-[24px] bg-surface p-4 shadow-soft" aria-labelledby="import-title">
       <h2 id="import-title" className="font-display text-xl font-extrabold">
-        Vérifier un pack avant import
+        {t.library.importTitle}
       </h2>
       <p className="mt-1 text-sm text-muted">
-        Colle un pack au format JSON : on vérifie le format, les réponses, les sources et les doublons. Rien n&apos;est enregistré ni publié.
+        {t.library.importIntro}
       </p>
       <label htmlFor="import-json" className="sr-only">
-        Pack JSON
+        {t.library.importLabel}
       </label>
       <textarea
         id="import-json"
@@ -196,14 +198,14 @@ function ImportChecker() {
         className="mt-3 w-full rounded-[18px] border-2 border-edge bg-bg p-3 font-mono text-xs text-ink focus:border-violet focus:outline-none"
       />
       <Button size="md" className="mt-2" disabled={!raw.trim()} onClick={() => setResult(checkImport(raw))}>
-        Vérifier
+        {t.library.importCheck}
       </Button>
       {result && (
         <div role="status" className="mt-3 rounded-[18px] bg-table p-3 text-sm">
           {result.ok ? (
             <p>
-              <strong>Pack valide :</strong> {result.count} contenu{result.count > 1 ? "s" : ""} ({result.game}).
-              {result.duplicates.length > 0 && ` Attention, ${result.duplicates.length} identifiant(s) existent déjà : ${result.duplicates.join(", ")}.`}
+              <strong>{t.library.importValid}</strong> {t.library.importCount(result.count, result.game)}
+              {result.duplicates.length > 0 && t.library.importDuplicates(result.duplicates)}
             </p>
           ) : (
             <ul className="list-disc pl-5">

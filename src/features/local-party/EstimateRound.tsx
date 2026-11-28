@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/i18n";
 import { motion } from "motion/react";
 import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
@@ -15,7 +16,7 @@ interface Props {
 
 export function formatNumber(value: number, decimals: number, unit?: string): string {
   // Pas de séparateur de milliers pour une année (« 1995 », pas « 1 995 »).
-  return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: decimals, useGrouping: unit !== "année" }).format(value);
+  return new Intl.NumberFormat(t.intlLocale, { maximumFractionDigits: decimals, useGrouping: unit !== "année" }).format(value);
 }
 
 /** Lit une saisie française : espaces ignorés, virgule acceptée. */
@@ -34,8 +35,8 @@ export function EstimateRound({ state, onAction }: Props) {
     return (
       <Handoff
         player={player}
-        label={`Estimation ${state.turn + 1} sur ${state.order.length}`}
-        hint="Les autres, on ne regarde pas : chacun écrit son chiffre en secret."
+        label={t.estimate.turnOf(state.turn + 1, state.order.length)}
+        hint={t.estimate.secretHint}
         onReady={() => onAction({ type: "begin_turn" })}
       />
     );
@@ -48,9 +49,9 @@ function QuestionCard({ state }: { state: EstimateState }) {
   const q = state.question;
   return (
     <div className="rounded-[28px] bg-surface p-5 shadow-soft">
-      <span className="inline-flex items-center gap-2 rounded-full bg-butter px-3 py-1.5 text-xs font-bold text-piece-ink">Juste chiffre</span>
+      <span className="inline-flex items-center gap-2 rounded-full bg-butter px-3 py-1.5 text-xs font-bold text-piece-ink">{t.estimate.badge}</span>
       <h1 className="mt-3 font-display text-[26px] leading-[1.14] font-extrabold tracking-[-0.025em]">{q.prompt}</h1>
-      {q.referenceDate && <p className="mt-2 text-sm text-muted">Valeur de référence : {q.referenceDate}.</p>}
+      {q.referenceDate && <p className="mt-2 text-sm text-muted">{t.estimate.reference(q.referenceDate)}</p>}
     </div>
   );
 }
@@ -66,8 +67,8 @@ function EstimateInput({ state, onAction, playerName }: Props & { playerName: st
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (parsed === null) return setError("Écris un nombre.");
-    if (parsed < q.min || parsed > q.max) return setError(`Entre ${formatNumber(q.min, q.decimals, q.unit)} et ${formatNumber(q.max, q.decimals, q.unit)}.`);
+    if (parsed === null) return setError(t.estimate.notANumber);
+    if (parsed < q.min || parsed > q.max) return setError(t.estimate.between(formatNumber(q.min, q.decimals, q.unit), formatNumber(q.max, q.decimals, q.unit)));
     onAction({ type: "submit", value: parsed });
   }
 
@@ -75,7 +76,7 @@ function EstimateInput({ state, onAction, playerName }: Props & { playerName: st
     <form onSubmit={submit} className="flex flex-1 flex-col" noValidate>
       <QuestionCard state={state} />
       <label htmlFor={inputId} className="mt-5 block text-sm font-bold">
-        Ton estimation, {playerName}
+        {t.estimate.yourGuess(playerName)}
       </label>
       <div className="mt-2 flex items-center gap-3 rounded-[22px] border-2 border-edge bg-surface px-4 focus-within:border-violet">
         <input
@@ -105,7 +106,7 @@ function EstimateInput({ state, onAction, playerName }: Props & { playerName: st
           setRaw(String(Number(e.target.value)));
           setError(null);
         }}
-        aria-label="Ajuster avec le curseur"
+        aria-label={t.estimate.slider}
         className="mt-4 h-11 w-full cursor-pointer accent-(--violet)"
       />
       <div aria-hidden className="flex justify-between text-xs font-semibold text-muted">
@@ -117,7 +118,7 @@ function EstimateInput({ state, onAction, playerName }: Props & { playerName: st
       </p>
       <div className="mt-auto pt-4">
         <Button type="submit" className="w-full">
-          Valider et cacher <Icon name="check" />
+          {t.estimate.submit} <Icon name="check" />
         </Button>
       </div>
     </form>
@@ -137,14 +138,14 @@ function EstimateReveal({ state, onAction }: Props) {
         transition={{ type: "spring", bounce: 0.45, duration: 0.7 }}
         className="mt-3 rounded-[28px] bg-butter p-5 text-piece-ink shadow-piece"
       >
-        <p className="text-sm font-bold">La bonne réponse</p>
+        <p className="text-sm font-bold">{t.estimate.rightAnswer}</p>
         <h1 id="estimate-answer" className="font-display text-5xl leading-none font-black tracking-[-0.03em] tabular-nums">
           {formatNumber(q.answer, q.decimals, q.unit)} <span className="text-2xl">{q.unit}</span>
         </h1>
         {q.explanation && <p className="mt-2 text-[15px] leading-relaxed">{q.explanation}</p>}
       </motion.div>
 
-      <ol className="mt-4 flex flex-col gap-2" aria-label="Estimations, de la plus proche à la plus lointaine">
+      <ol className="mt-4 flex flex-col gap-2" aria-label={t.estimate.ranking}>
         {results.map((r, i) => {
           const p = nameOf(r.playerId);
           return (
@@ -160,7 +161,7 @@ function EstimateReveal({ state, onAction }: Props) {
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block truncate font-bold">{p.name}</span>
                 <span className="block text-xs text-muted">
-                  {r.distance === 0 ? "Pile poil !" : `À ${formatNumber(r.distance, q.decimals, q.unit)} ${q.unit}`}
+                  {r.distance === 0 ? t.estimate.exact : t.estimate.distance(formatNumber(r.distance, q.decimals, q.unit), q.unit)}
                 </span>
               </span>
               <span className="font-display font-extrabold tabular-nums">{formatNumber(r.guess, q.decimals, q.unit)}</span>
@@ -171,12 +172,12 @@ function EstimateReveal({ state, onAction }: Props) {
       </ol>
       {q.sourceUrl && (
         <a href={q.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted underline underline-offset-4">
-          Source : {q.sourceLabel ?? "en savoir plus"} <Icon name="external" size={14} />
+          {t.common.sourcePrefix(q.sourceLabel)} <Icon name="external" size={14} />
         </a>
       )}
       <div className="mt-auto pt-5">
         <Button className="w-full" onClick={() => onAction({ type: "finish" })} autoFocus>
-          Continuer <Icon name="arrowRight" />
+          {t.common.continue} <Icon name="arrowRight" />
         </Button>
       </div>
     </section>

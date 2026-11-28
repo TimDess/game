@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import {
   allChronoSets,
   allPollItems,
@@ -43,16 +44,16 @@ export function allContentViews(): ContentView[] {
   return [
     ...allQuizItems().map((i) => ({
       id: i.id, game: "quiz" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
-      title: i.prompt, answer: i.options[i.answerIndex], details: i.options.filter((_, k) => k !== i.answerIndex).map((o) => `Leurre : ${o}`),
+      title: i.prompt, answer: i.options[i.answerIndex], details: i.options.filter((_, k) => k !== i.answerIndex).map((o) => t.library.decoy(o)),
       explanation: i.explanation, status: i.review.status, ...src(i.sources),
     })),
     ...allStatementItems().map((i) => ({
       id: i.id, game: "info-intox" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
-      title: i.statement, answer: i.isTrue ? "Info (vrai)" : "Intox (faux)", details: [], explanation: i.explanation, status: i.review.status, ...src(i.sources),
+      title: i.statement, answer: i.isTrue ? t.library.trueAnswer : t.library.falseAnswer, details: [], explanation: i.explanation, status: i.review.status, ...src(i.sources),
     })),
     ...allEstimateItems().map((i) => ({
       id: i.id, game: "juste-chiffre" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
-      title: i.prompt, answer: `${i.answer} ${i.unit}`, details: [`Bornes : ${i.min} à ${i.max}`, ...(i.referenceDate ? [`Référence : ${i.referenceDate}`] : [])],
+      title: i.prompt, answer: `${i.answer} ${i.unit}`, details: [t.library.bounds(i.min, i.max), ...(i.referenceDate ? [t.library.reference(i.referenceDate)] : [])],
       explanation: i.explanation, status: i.review.status, ...src(i.sources),
     })),
     ...allRevealItems().map((i) => ({
@@ -61,11 +62,11 @@ export function allContentViews(): ContentView[] {
     })),
     ...allPerformCards().map((i) => ({
       id: i.id, game: "fais-le-deviner" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
-      title: i.word, answer: i.word, details: [`Interdits : ${i.forbidden.join(", ")}`, i.mimable ? "Mimable" : "Non mimable"], status: i.review.status,
+      title: i.word, answer: i.word, details: [t.library.forbidden(i.forbidden), i.mimable ? t.library.mimable : t.library.notMimable], status: i.review.status,
     })),
     ...allImpostorPairs().map((i) => ({
       id: i.id, game: "imposteur" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
-      title: `${i.word} / ${i.closeWord}`, answer: i.word, details: [`Mot proche : ${i.closeWord}`], status: i.review.status,
+      title: `${i.word} / ${i.closeWord}`, answer: i.word, details: [t.library.closeWord(i.closeWord)], status: i.review.status,
     })),
     ...allChronoSets().map((i) => ({
       id: i.id, game: "chronologie" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
@@ -74,7 +75,7 @@ export function allContentViews(): ContentView[] {
     })),
     ...allPollItems().map((i) => ({
       id: i.id, game: "la-majorite" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
-      title: i.prompt, answer: "Pas de bonne réponse", details: [`Choix : ${i.options.join(" / ")}`], status: i.review.status,
+      title: i.prompt, answer: t.library.noRightAnswer, details: [t.library.choices(i.options)], status: i.review.status,
     })),
   ];
 }
@@ -103,12 +104,12 @@ export function checkImport(raw: string): ImportCheck {
   try {
     data = JSON.parse(raw);
   } catch (e) {
-    return { ok: false, errors: [`JSON illisible : ${(e as Error).message}`] };
+    return { ok: false, errors: [t.library.importUnreadable((e as Error).message)] };
   }
   const items = (data as { items?: { game?: string }[] })?.items;
   const game = Array.isArray(items) ? items[0]?.game : undefined;
   if (!game || !(game in PACK_SCHEMAS)) {
-    return { ok: false, errors: ["Pack attendu : { id, title, version, status, items: [...] } avec un champ « game » reconnu dans chaque contenu."] };
+    return { ok: false, errors: [t.library.importShape] };
   }
   const result = PACK_SCHEMAS[game as keyof typeof PACK_SCHEMAS].safeParse(data);
   if (!result.success) {

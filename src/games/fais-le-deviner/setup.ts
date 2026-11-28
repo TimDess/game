@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { allPerformCards } from "@/content";
 import { CATEGORIES, type CategoryId } from "@/content/categories";
 import type { PerformCard } from "@/content/schema";
@@ -9,11 +10,7 @@ import { createPerformState, type PerformState, type PerformVariant } from "@/en
 
 export const PERFORM_VARIANTS: PerformVariant[] = ["describe", "taboo", "mime"];
 
-export const VARIANT_LABELS: Record<PerformVariant, { name: string; rule: string }> = {
-  describe: { name: "Description libre", rule: "Décris le mot comme tu veux, sans le dire ni l'épeler." },
-  taboo: { name: "Mots interdits", rule: "Décris le mot sans dire les quatre mots interdits. Les autres surveillent !" },
-  mime: { name: "Mime", rule: "Aucun mot, aucun son : uniquement des gestes." },
-};
+export const VARIANT_LABELS: Record<PerformVariant, { name: string; rule: string }> = t.perform.variants;
 
 export function createFaisLeDevinerRound(input: {
   players: Player[];

@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/i18n";
 import { IconButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { useResolvedTheme, useThemePreference } from "@/features/theme/usePreferences";
@@ -10,7 +11,7 @@ export function ThemeToggle() {
   const { setTheme } = useThemePreference();
   const next = resolved === "dark" ? "light" : "dark";
   return (
-    <IconButton label={next === "dark" ? "Passer en mode sombre" : "Passer en mode clair"} onClick={() => setTheme(next)}>
+    <IconButton label={next === "dark" ? t.theme.toDark : t.theme.toLight} onClick={() => setTheme(next)}>
       <Icon name={resolved === "dark" ? "sun" : "moon"} />
     </IconButton>
   );
