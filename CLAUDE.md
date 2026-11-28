@@ -2,9 +2,11 @@
 
 ## État actuel
 
-- **Phase 0 (cadrage) livrée, en attente de validation.** Aucun code applicatif n'existe encore.
+- **Phase 0 validée par Tim (28/11/2026)** : 9 mécaniques, ordre local → multijoueur, Vercel (hébergement) + Supabase (comptes et backend).
+- **Phase 0 bis en cours** : prototypes des 3 directions artistiques (canevas privé claude.ai, jetable, hors dépôt). On attend le choix de la direction.
+- Aucun code applicatif n'existe encore.
 - Document de référence : `docs/PHASE_0_CADRAGE.md`. Suivi : `docs/ROADMAP.md`.
-- Nom de travail **provisoire** : « Plouf ». Il devra vivre uniquement dans `src/config/app.ts` (jamais en dur ailleurs).
+- Nom de travail **provisoire** : « Grand Bazar ». Tim veut un nom parlant et fun dans l'esprit « Un joyeux mélange » ou « Grand Bazar » (Plouf a été écarté). Le nom devra vivre uniquement dans `src/config/app.ts` (jamais en dur ailleurs).
 
 ## Vision (résumé)
 
@@ -14,7 +16,7 @@ Une boîte de jeux de société sur téléphone qui compose une soirée selon le
 
 Next.js 16 (App Router), React 19, TypeScript strict, Tailwind 4, Motion, Zod 4, Supabase (Postgres, Auth, Realtime, Storage), idb, Serwist (PWA), Vitest, Playwright, Vercel.
 
-## Décisions structurantes proposées (statut : à valider)
+## Décisions structurantes (validées le 28/11/2026, sauf la DA)
 
 1. **9 mécaniques** (`answer`, `estimate`, `order`, `reveal`, `perform`, `deduce`, `write-vote`, `poll`, `draw`). Les jeux sont des déclinaisons de ces mécaniques.
 2. **Moteur pur** dans `src/engine` : reducers déterministes (temps et rng injectés), sans React ni réseau. Le même code sert au LocalRuntime (appareil) et au RemoteRuntime (serveur).

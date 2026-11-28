@@ -1,7 +1,7 @@
 # Phase 0 : cadrage
 
-> Statut : **proposition à valider**. Aucune ligne de code applicatif n'a encore été écrite.
-> Nom de travail : **Plouf** (provisoire, il sera centralisé dans `src/config/app.ts` dès la Phase 1).
+> Statut : **validé le 28/11/2026** (D2 à D4). Direction artistique en cours de choix sur prototypes. Aucune ligne de code applicatif n'a encore été écrite.
+> Nom de travail : **Grand Bazar** (provisoire, il sera centralisé dans `src/config/app.ts` dès la Phase 1). Retour de Tim : il veut un nom plus parlant et fun, dans l'esprit « Un joyeux mélange » ou « Grand Bazar ». Les pistes ci-dessous restent une base de travail.
 > Date : 28 novembre 2026.
 
 Sommaire :
@@ -713,9 +713,9 @@ En résumé : Phase 1 (fondations et quiz local) → 2 (moteur et Mix local, 6 j
 | # | Décision | Ma recommandation | Urgence |
 |---|---|---|---|
 | D1 | **Direction artistique** | Prototyper A, B et C sur les mêmes 6 écrans, puis choisir | Avant la Phase 1 (bloquant pour le design system) |
-| D2 | **Nom provisoire** | « Plouf » en nom de code, modifiable en un fichier | Avant la Phase 1 |
-| D3 | **Le principe des 9 mécaniques** (§4.1) | Oui | Avant la Phase 1 (structurant) |
-| D4 | **Ordre téléphone partagé puis multijoueur** | Garder ton ordre (local d'abord), avec un moteur pensé « serveur » dès le départ et un spike Realtime en Phase 2 | Avant la Phase 1 |
+| D2 | **Nom provisoire** | ✅ « Grand Bazar » (provisoire), registre parlant et fun demandé par Tim | Avant la Phase 1 |
+| D3 | **Le principe des 9 mécaniques** (§4.1) | ✅ Validé | Avant la Phase 1 (structurant) |
+| D4 | **Ordre téléphone partagé puis multijoueur** | ✅ Validé (local d'abord, moteur pensé serveur, spike Realtime en Phase 2). Services : Vercel + Supabase confirmés | Avant la Phase 1 |
 | D5 | **Les 10 jeux de la bêta** (§11) | La liste proposée | Avant la Phase 2 |
 | D6 | **Stratégie blind test** (§17) | DJ + Reconnais le son + révélation YouTube, puis étude de Deezer | Avant la Phase 6 |
 | D7 | **Région et hébergement des données** | UE (Paris) | Avant la Phase 4 |
