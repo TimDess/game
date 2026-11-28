@@ -1,3 +1,4 @@
+import { AccountStarter } from "@/features/account/AccountStarter";
 import "@fontsource-variable/figtree";
 import "@fontsource-variable/gabarito";
 import "./globals.css";
@@ -30,7 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Applique le thème, les animations réduites et le mode confort avant le premier rendu. */}
         <script dangerouslySetInnerHTML={{ __html: PREFERENCES_BOOT_SCRIPT }} />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        <AccountStarter />
+      </body>
     </html>
   );
 }

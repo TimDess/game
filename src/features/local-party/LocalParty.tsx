@@ -1,5 +1,9 @@
 "use client";
 
+import { loadPublishedContent } from "@/content/remote";
+import { getBrowserClient } from "@/lib/supabase/browser";
+import { recordParty } from "@/features/account/sync";
+import { currentAccount } from "@/features/account/store";
 import { t } from "@/i18n";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useRouter } from "next/navigation";
@@ -40,6 +44,11 @@ export function LocalParty() {
   const [restored, setRestored] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const timeoutSent = useRef<number | null>(null);
+
+  // Contenus publiés en base (administration) : ajoutés aux pioches s'ils sont disponibles.
+  useEffect(() => {
+    void loadPublishedContent();
+  }, []);
 
   // Reprise d'une partie en cours (rechargement, téléphone verrouillé).
   useEffect(() => {
@@ -101,6 +110,18 @@ export function LocalParty() {
       dispatchPerform({ type: "timeout" });
     }
   }, [perform, remaining, dispatchPerform]);
+
+  // Partie terminée et joueur connecté : le résumé rejoint l'historique du compte (une seule fois).
+  const recorded = useRef<string | null>(null);
+  useEffect(() => {
+    if (party?.phase !== "finished" || party.history.length === 0) return;
+    const key = `${party.seed}-${party.history.length}`;
+    if (recorded.current === key) return;
+    recorded.current = key;
+    const account = currentAccount();
+    const client = getBrowserClient();
+    if (account.status === "signed-in" && client) void recordParty(client, party);
+  }, [party]);
 
   const startParty = useCallback((players: Player[], settings: PartySettings) => {
     const p = createParty({ players, settings, seed: randomSeed(), recentIds: loadRecentIds() });

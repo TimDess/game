@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminContent, importPack, useIsAdmin } from "./AdminContent";
 import { t } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -33,6 +34,7 @@ export function LibraryBrowser() {
   const [onlyFlagged, setOnlyFlagged] = useState(false);
   const [flags, setFlags] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
+  const [adminRefresh, setAdminRefresh] = useState(0);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -169,14 +171,25 @@ export function LibraryBrowser() {
         })}
       </ul>
 
-      <ImportChecker />
+      <ImportChecker onImported={() => setAdminRefresh((n) => n + 1)} />
+      <AdminContent refreshKey={adminRefresh} />
     </div>
   );
 }
 
-function ImportChecker() {
+function ImportChecker({ onImported }: { onImported: () => void }) {
   const [raw, setRaw] = useState("");
   const [result, setResult] = useState<ImportCheck | null>(null);
+  const isAdmin = useIsAdmin();
+  const [importing, setImporting] = useState(false);
+  const [importMessage, setImportMessage] = useState<string | null>(null);
+  async function sendToDb() {
+    setImporting(true);
+    const r = await importPack(raw);
+    setImporting(false);
+    setImportMessage(r.ok ? t.admin.imported(r.count) : r.errors.join(" · "));
+    if (r.ok) onImported();
+  }
   return (
     <section className="mt-8 rounded-[24px] bg-surface p-4 shadow-soft" aria-labelledby="import-title">
       <h2 id="import-title" className="font-display text-xl font-extrabold">
@@ -215,6 +228,16 @@ function ImportChecker() {
             </ul>
           )}
         </div>
+      )}
+      {result?.ok && isAdmin && (
+        <Button size="md" variant="secondary" className="mt-2" disabled={importing} onClick={() => void sendToDb()}>
+          {importing ? t.admin.importing : t.admin.importToDb}
+        </Button>
+      )}
+      {importMessage && (
+        <p role="status" className="mt-2 text-sm font-semibold">
+          {importMessage}
+        </p>
       )}
     </section>
   );

@@ -95,11 +95,19 @@ export type ImportCheck =
   | { ok: true; game: GameId; count: number; duplicates: string[] }
   | { ok: false; errors: string[] };
 
-/**
- * Vérifie un pack (JSON) avant import : format, champs obligatoires, sources, réponses,
- * et doublons avec la bibliothèque existante. Rien n'est enregistré.
- */
-export function checkImport(raw: string): ImportCheck {
+interface PackItem {
+  id: string;
+  game: GameId;
+  category: string;
+  difficulty: number;
+  minAge: number;
+  rating: string;
+  decades?: string[];
+  scope: string;
+}
+
+/** Valide un pack (JSON) avec le schéma de son jeu. Utilisé par la vérification et par l'import serveur. */
+export function validatePack(raw: string): { ok: true; game: GameId; items: PackItem[] } | { ok: false; errors: string[] } {
   let data: unknown;
   try {
     data = JSON.parse(raw);
@@ -108,9 +116,7 @@ export function checkImport(raw: string): ImportCheck {
   }
   const items = (data as { items?: { game?: string }[] })?.items;
   const game = Array.isArray(items) ? items[0]?.game : undefined;
-  if (!game || !(game in PACK_SCHEMAS)) {
-    return { ok: false, errors: [t.library.importShape] };
-  }
+  if (!game || !(game in PACK_SCHEMAS)) return { ok: false, errors: [t.library.importShape] };
   const result = PACK_SCHEMAS[game as keyof typeof PACK_SCHEMAS].safeParse(data);
   if (!result.success) {
     return {
@@ -118,7 +124,17 @@ export function checkImport(raw: string): ImportCheck {
       errors: result.error.issues.slice(0, 12).map((i) => `${i.path.length ? i.path.join(".") : "(racine)"} : ${i.message}`),
     };
   }
+  return { ok: true, game: game as GameId, items: result.data.items as PackItem[] };
+}
+
+/**
+ * Vérifie un pack (JSON) avant import : format, champs obligatoires, sources, réponses,
+ * et doublons avec la bibliothèque existante. Rien n'est enregistré.
+ */
+export function checkImport(raw: string): ImportCheck {
+  const result = validatePack(raw);
+  if (!result.ok) return result;
   const existing = new Set(allContentViews().map((v) => v.id));
-  const ids = (result.data.items as { id: string }[]).map((i) => i.id);
-  return { ok: true, game: game as GameId, count: ids.length, duplicates: ids.filter((id) => existing.has(id)) };
+  const ids = result.items.map((i) => i.id);
+  return { ok: true, game: result.game, count: ids.length, duplicates: ids.filter((id) => existing.has(id)) };
 }

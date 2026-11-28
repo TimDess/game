@@ -1,5 +1,6 @@
 "use client";
 
+import { AccountCard } from "@/features/account/AccountCard";
 import { t } from "@/i18n";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -16,6 +17,7 @@ export function SettingsPanel() {
   const { comfort, setComfort } = useComfortPreference();
   return (
     <div className="mt-6 flex flex-col gap-6">
+      <AccountCard />
       <section>
         <h2 className="mb-2 text-sm font-bold">{t.settings.appearance}</h2>
         <Segmented
