@@ -1,10 +1,10 @@
 # Moteur de jeux
 
-> État réel (fin de Phase 2) : cinq mécaniques (`answer`, `estimate`, `reveal`, `perform`, `deduce`), six jeux et le mode **Mix**, en individuel, en équipes ou en coopératif, sur un seul téléphone.
+> État réel (fin de Phase 3) : sept mécaniques (`answer`, `estimate`, `order`, `reveal`, `perform`, `deduce`, `poll`), huit jeux et le mode **Mix**, en individuel, en équipes ou en coopératif, sur un seul téléphone.
 
 ## Concepts
 
-- **Mécanique** (`src/engine/mechanics/*`) : les règles réutilisables. 9 sont prévues (`answer`, `estimate`, `order`, `reveal`, `perform`, `deduce`, `write-vote`, `poll`, `draw`). Existent : `answer` (variantes « chacun son tour » et « à la table »), `estimate`, `reveal`, `perform` et `deduce`.
+- **Mécanique** (`src/engine/mechanics/*`) : les règles réutilisables. 9 sont prévues (`answer`, `estimate`, `order`, `reveal`, `perform`, `deduce`, `write-vote`, `poll`, `draw`). Existent : `answer` (variantes « chacun son tour » et « à la table »), `estimate`, `order`, `reveal`, `perform`, `deduce` et `poll`. Restent `write-vote` et `draw` (Phase 7).
 - **Jeu** (`src/games/*`) : une déclinaison d'une mécanique (nom, règle en une phrase, couleur, capacités, préparation des contenus). Le registre `src/games/registry.ts` ne liste que les jeux jouables.
 - **Reducer pur** : `reduce(state, action, { now })` renvoie `{ ok: true, state }` ou `{ ok: false, error }`. Il ne lit jamais l'heure ni `Math.random`, ce qui le rend testable et réutilisable côté serveur (Phase 5).
 
@@ -89,4 +89,19 @@ Distribution secrète des rôles de main en main (confirmation d'identité, puis
 
 ## Tests
 
-66 tests unitaires (6 jeux, partie Mix simulée à 3 et 4 joueurs, compositeur, normalisation, difficulté, équipes, coopératif, contenus) et 22 tests de bout en bout (11 scénarios × 2 tailles d'écran).
+96 tests unitaires (8 jeux, partie Mix simulée à 3 et 4 joueurs, compositeur, normalisation, difficulté, équipes, coopératif, générations, contenus et volumes, textes de l'interface) et 32 tests de bout en bout (16 scénarios × 2 tailles d'écran).
+
+## Thèmes et références générationnelles (Phase 3)
+
+- **Thèmes** : les catégories choisies sont une préférence forte (pénalité de 50 pour un contenu hors thème), pas un filtre exclusif : si les thèmes choisis ne suffisent pas, on complète avec les autres plutôt que de raccourcir la manche ou de répéter.
+- **Décennies de jeunesse** (`src/engine/core/generations.ts`) : à partir de la tranche d'âge, on estime les décennies où un joueur avait environ 8 à 20 ans (année de référence 2026). Âge inconnu : aucune décennie supposée.
+- **Stratégies** : *Universel* (préférer les contenus sans époque marquée), *Équilibré* (servir à tour de rôle les décennies des générations présentes), *Croisé* (pour un joueur, préférer les décennies des autres générations de la table). Pour les contenus partagés par toute la table, la référence est le plus jeune joueur : en Croisé, les plus jeunes découvrent donc les références des aînés.
+- **Ambiance « Générations »** : Mix + références croisées + comptage « tous ensemble ».
+
+## Chronologie · `order` (`mechanics/order/reducer.ts`)
+
+Chacun son tour, un joueur reçoit une série d'événements (3 à 5) présentée dans le désordre, jamais déjà rangée. Il les touche du plus ancien au plus récent ; retoucher un événement le retire, et le dernier restant se place tout seul (aucun glisser-déposer). Phases : `handoff → ordering → reveal → (handoff …) → finished`. Score : une part égale des 100 points par événement à la bonne place (4 événements : 0, 25, 50 ou 100). L'action `submit` refuse un ordre incomplet ou en double. Une série par joueur en Mix, deux à la carte, choisie selon l'âge de chaque joueur.
+
+## La majorité · `poll`, variante « à la table » (`mechanics/poll/reducer.ts`)
+
+Le téléphone reste au centre. Une question de préférence, sans bonne réponse : chacun pense à ce que la majorité de la table va choisir, puis tout le monde montre son choix avec les doigts au signal. L'animateur note le choix de chacun (`record` exige un choix valide pour chaque joueur, et seulement eux). La majorité est l'option la plus choisie, seule en tête, avec au moins 2 voix : ceux qui l'ont choisie marquent 100 points. Égalité en tête : personne ne marque. Phases : `question → reveal → (question …) → finished`. 3 questions en Mix, 5 à la carte, 3 joueurs minimum. La même mécanique servira au vote simultané en multijoueur (Phase 5).

@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/i18n";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -16,14 +17,14 @@ interface Props {
 export function WhoAmIRound({ state, onAction }: Props) {
   const card = state.cards[state.index];
   const reader = state.players.find((p) => p.id === state.readers[state.index])!;
-  const label = `Personnage ${state.index + 1} sur ${state.cards.length}`;
+  const label = t.whoAmI.cardOf(state.index + 1, state.cards.length);
 
   if (state.phase === "handoff") {
     return (
       <Handoff
         player={reader}
-        label={`${label} · lecteur`}
-        hint="Tu lis les indices à voix haute. Ne montre pas l'écran : la réponse y est écrite."
+        label={t.whoAmI.reader(label)}
+        hint={t.whoAmI.readerHint}
         onReady={() => onAction({ type: "begin" })}
       />
     );
@@ -36,11 +37,11 @@ export function WhoAmIRound({ state, onAction }: Props) {
     return (
       <section className="flex flex-1 flex-col" aria-labelledby="clues-title">
         <div className="rounded-[20px] bg-ink px-4 py-3 text-bg">
-          <p className="text-xs font-bold opacity-80">Réponse secrète, ne la dis pas !</p>
+          <p className="text-xs font-bold opacity-80">{t.whoAmI.secret}</p>
           <p className="font-display text-xl font-extrabold">{card.answer}</p>
         </div>
         <h1 id="clues-title" className="mt-4 text-sm font-bold text-muted">
-          {label} · lis l&apos;indice à voix haute
+          {t.whoAmI.readClue(label)}
         </h1>
         <ol className="mt-2 flex flex-col gap-2">
           {card.clues.slice(0, state.cluesShown).map((clue, i) => (
@@ -50,21 +51,21 @@ export function WhoAmIRound({ state, onAction }: Props) {
               animate={{ opacity: 1, y: 0 }}
               className={`rounded-[20px] p-4 shadow-soft ${i === state.cluesShown - 1 ? "bg-surface" : "bg-surface/60 text-muted"}`}
             >
-              <span className="text-xs font-extrabold text-violet">Indice {i + 1}</span>
+              <span className="text-xs font-extrabold text-violet">{t.whoAmI.clue(i + 1)}</span>
               <p className="mt-0.5 font-display text-[19px] leading-snug font-bold">{clue}</p>
             </motion.li>
           ))}
         </ol>
         {more && (
           <Button variant="secondary" size="md" className="mt-3" onClick={() => onAction({ type: "next_clue" })}>
-            Indice suivant ({state.cluesShown + 1}/{card.clues.length})
+            {t.whoAmI.nextClue(state.cluesShown + 1, card.clues.length)}
           </Button>
         )}
 
         <h2 className="mt-5 text-sm font-bold">
-          Qui a trouvé en premier ? <span className="font-semibold text-violet">+{points} points</span>
+          {t.whoAmI.whoFound} <span className="font-semibold text-violet">{t.common.plusPoints(points)}</span>
         </h2>
-        <ul className="mt-2 flex flex-wrap gap-2" aria-label="Joueur ayant trouvé">
+        <ul className="mt-2 flex flex-wrap gap-2" aria-label={t.whoAmI.finder}>
           {guessers.map((p) => (
             <li key={p.id}>
               <button
@@ -80,7 +81,7 @@ export function WhoAmIRound({ state, onAction }: Props) {
         </ul>
         <div className="mt-auto pt-5">
           <Button variant={more ? "ghost" : "primary"} size={more ? "md" : "lg"} className="w-full" onClick={() => onAction({ type: "nobody" })}>
-            Personne n&apos;a trouvé
+            {t.whoAmI.nobody}
           </Button>
         </div>
       </section>
@@ -99,7 +100,7 @@ export function WhoAmIRound({ state, onAction }: Props) {
         transition={{ type: "spring", bounce: 0.4, duration: 0.7 }}
         className="mt-3 rounded-[28px] bg-rose p-5 text-piece-ink shadow-piece"
       >
-        <p className="text-sm font-bold">C&apos;était…</p>
+        <p className="text-sm font-bold">{t.whoAmI.itWas}</p>
         <h1 id="whoami-answer" className="font-display text-4xl leading-tight font-black tracking-[-0.03em]">
           {card.answer}
         </h1>
@@ -109,22 +110,22 @@ export function WhoAmIRound({ state, onAction }: Props) {
           <>
             <Token avatar={winner.avatar} size={44} drop />
             <p className="text-[15px] leading-snug">
-              <strong>{winner.name}</strong> trouve au {result.cluesShown === 1 ? "1er" : `${result.cluesShown}e`} indice :{" "}
-              <strong className="text-violet">+{result.points} points</strong>
+              <strong>{winner.name}</strong> {t.whoAmI.foundAt(result.cluesShown)}{" "}
+              <strong className="text-violet">{t.common.plusPoints(result.points)}</strong>
             </p>
           </>
         ) : (
-          <p className="text-[15px]">Personne n&apos;a trouvé, même après {result.cluesShown} indice{result.cluesShown > 1 ? "s" : ""}.</p>
+          <p className="text-[15px]">{t.whoAmI.nobodyAfter(result.cluesShown)}</p>
         )}
       </div>
       {card.sourceUrl && (
         <a href={card.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted underline underline-offset-4">
-          Source : {card.sourceLabel ?? "en savoir plus"} <Icon name="external" size={14} />
+          {t.common.sourcePrefix(card.sourceLabel)} <Icon name="external" size={14} />
         </a>
       )}
       <div className="mt-auto pt-5">
         <Button className="w-full" onClick={() => onAction({ type: "next" })} autoFocus>
-          {last ? "Continuer" : "Personnage suivant"} <Icon name="arrowRight" />
+          {last ? t.common.continue : t.whoAmI.nextCard} <Icon name="arrowRight" />
         </Button>
       </div>
     </section>

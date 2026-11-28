@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/i18n";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { TimerRing } from "@/components/ui/TimerRing";
@@ -16,12 +17,12 @@ export function Handoff({ player, label, onReady, hint }: { player: Player; labe
       <div className="anim-fade-up flex flex-col items-center">
         <Token avatar={player.avatar} size={112} drop />
         <p className="mt-8 text-base font-bold text-muted">{label}</p>
-        <p className="mt-1 text-lg font-bold">Passe le téléphone à</p>
+        <p className="mt-1 text-lg font-bold">{t.common.passPhoneTo}</p>
         <h1 className="mt-1 font-display text-6xl leading-none font-black tracking-[-0.04em] break-words">{player.name}</h1>
         {hint && <p className="mt-4 max-w-xs text-sm text-muted">{hint}</p>}
       </div>
       <Button className="mt-10 w-full max-w-sm" onClick={onReady} autoFocus>
-        C&apos;est moi, {player.name}
+        {t.common.itsMe(player.name)}
       </Button>
     </section>
   );
@@ -44,7 +45,7 @@ export function QuestionScreen({ state, remainingMs, onAnswer, onNext, nextPlaye
   const result = state.results[state.turnIndex];
   const revealed = state.phase === "reveal" && result !== null;
   const q = turn.question;
-  const category = CATEGORIES[q.category as CategoryId]?.label ?? "Culture générale";
+  const category = CATEGORIES[q.category as CategoryId]?.label ?? CATEGORIES.culture.label;
   const verdictKind = result?.correct ? "correct" : result?.timedOut ? "timeout" : "wrong";
 
   return (
@@ -59,20 +60,20 @@ export function QuestionScreen({ state, remainingMs, onAnswer, onNext, nextPlaye
         </h1>
       </div>
 
-      <div className="mt-4 flex flex-col gap-2.5" role="group" aria-label="Réponses">
+      <div className="mt-4 flex flex-col gap-2.5" role="group" aria-label={t.quiz.answers}>
         {q.options.map((option, i) => {
           const isCorrect = i === q.correctIndex;
           const isChosen = result?.choice === i;
           let tone = "bg-surface text-ink";
           if (revealed) tone = isCorrect ? "bg-sage text-piece-ink" : isChosen ? "bg-rose text-piece-ink" : "bg-surface text-ink opacity-45";
-          const status = revealed ? (isCorrect ? ", bonne réponse" : isChosen ? ", ta réponse, fausse" : "") : "";
+          const status = revealed ? (isCorrect ? "correct" : isChosen ? "wrong" : "") : "";
           return (
             <button
               key={option}
               type="button"
               disabled={revealed}
               onClick={() => onAnswer(i)}
-              aria-label={`${"ABCD"[i]} : ${option}${status}`}
+              aria-label={t.quiz.optionLabel("ABCD"[i], option, status)}
               className={`press flex min-h-[60px] w-full items-center gap-3 rounded-full py-2.5 pr-5 pl-2.5 text-left text-[17px] font-bold shadow-soft transition-[opacity,background-color] duration-300 disabled:cursor-default ${tone}`}
             >
               <span
@@ -94,7 +95,7 @@ export function QuestionScreen({ state, remainingMs, onAnswer, onNext, nextPlaye
         <div className="anim-fade-up mt-4 px-1" aria-live="polite">
           <p className="text-[15px] leading-relaxed text-muted">
             <strong className="text-ink">
-              {verdictFor(verdictKind, state.turnIndex)} {result.correct ? `+${result.points} points.` : ""}
+              {verdictFor(verdictKind, state.turnIndex)} {result.correct ? `${t.common.plusPoints(result.points)}.` : ""}
             </strong>{" "}
             {q.explanation}
           </p>
@@ -105,7 +106,7 @@ export function QuestionScreen({ state, remainingMs, onAnswer, onNext, nextPlaye
               rel="noreferrer noopener"
               className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted underline underline-offset-4"
             >
-              Source : {q.sourceLabel ?? "en savoir plus"} <Icon name="external" size={14} />
+              {t.common.sourcePrefix(q.sourceLabel)} <Icon name="external" size={14} />
             </a>
           )}
         </div>
@@ -114,11 +115,11 @@ export function QuestionScreen({ state, remainingMs, onAnswer, onNext, nextPlaye
       <div className="mt-auto pt-5">
         {revealed ? (
           <Button className="w-full" onClick={onNext} autoFocus>
-            {nextPlayer ? `Au tour de ${nextPlayer.name}` : "Continuer"} <Icon name="arrowRight" />
+            {nextPlayer ? t.common.nextPlayer(nextPlayer.name) : t.common.continue} <Icon name="arrowRight" />
           </Button>
         ) : (
           <p className="py-4 text-center text-sm font-semibold text-muted">
-            {remainingMs === null ? "Prends ton temps." : "Réponds avant la fin du chrono."}
+            {remainingMs === null ? t.quiz.takeYourTime : t.quiz.beforeTimer}
           </p>
         )}
       </div>
@@ -146,12 +147,12 @@ export function GameBar({ state, remainingMs, onMenu }: GameBarProps) {
           <div className="min-w-0 leading-tight">
             <div className="truncate font-display text-lg font-extrabold">{player.name}</div>
             <div className="text-xs font-bold text-muted">
-              Question {state.turnIndex + 1} sur {state.turns.length}
+              {t.quiz.questionOf(state.turnIndex + 1, state.turns.length)}
             </div>
           </div>
         </div>
       ) : (
-        <div className="flex-1 font-display text-lg font-extrabold">Quiz</div>
+        <div className="flex-1 font-display text-lg font-extrabold">{t.quiz.name}</div>
       )}
       {state.phase === "question" && remainingMs !== null && (
         <TimerRing remainingMs={remainingMs} totalMs={totalMs} paused={state.pausedRemainingMs !== null} size={64} />
@@ -159,7 +160,7 @@ export function GameBar({ state, remainingMs, onMenu }: GameBarProps) {
       <button
         type="button"
         onClick={onMenu}
-        aria-label={state.phase === "question" && state.deadline !== null ? "Mettre en pause" : "Menu de la partie"}
+        aria-label={state.phase === "question" && state.deadline !== null ? t.party.pauseLabel : t.party.menu}
         className="press inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface shadow-soft"
       >
         <Icon name="pause" strokeWidth={2.6} />
@@ -174,21 +175,21 @@ export function PauseDialog({ timed, onResume, onQuit, onEnd }: { timed: boolean
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-6" onKeyDown={(e) => e.key === "Escape" && onResume()}>
       <div role="dialog" aria-modal="true" aria-labelledby="pause-title" className="anim-fade-up w-full max-w-xs rounded-[28px] bg-surface p-6 text-center shadow-soft">
         <h2 id="pause-title" className="font-display text-4xl font-black tracking-[-0.03em]">
-          Pause
+          {t.party.pause}
         </h2>
         <p className="mt-2 text-sm text-muted">
-          {timed ? "Le chrono est figé. On reprend quand tout le monde est revenu." : "On reprend quand tout le monde est revenu."}
+          {timed ? t.party.pausedTimed : t.party.paused}
         </p>
         <Button className="mt-6 w-full" onClick={onResume} autoFocus>
-          Reprendre
+          {t.party.resume}
         </Button>
         {onEnd && (
           <Button variant="secondary" size="md" className="mt-3 w-full" onClick={onEnd}>
-            Terminer et voir les scores
+            {t.party.endAndScores}
           </Button>
         )}
         <Button variant="ghost" size="md" className="mt-3 w-full" onClick={onQuit}>
-          Quitter sans scores
+          {t.party.quit}
         </Button>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import type { GameId, PlayerId } from "@/engine/core/types";
 import type { PartyState } from "./party";
 
@@ -12,14 +13,7 @@ export interface PartyAward {
   detail: string;
 }
 
-const TITLES: Record<GameId, string> = {
-  quiz: "Tête bien pleine",
-  "info-intox": "Détecteur d'intox",
-  "juste-chiffre": "Le compas dans l'œil",
-  "qui-suis-je": "Le flair",
-  "fais-le-deviner": "Le comédien",
-  imposteur: "Le stratège",
-};
+const TITLES: Record<GameId, string> = t.awards.titles;
 
 export function computePartyAwards(state: PartyState): PartyAward[] {
   const awards: PartyAward[] = [];
@@ -33,7 +27,7 @@ export function computePartyAwards(state: PartyState): PartyAward[] {
     const best = Math.max(...averages.map((a) => a.avg));
     const leaders = averages.filter((a) => a.avg === best);
     if (best > 0 && leaders.length === 1) {
-      const label = rounds.length > 1 ? `${best} % de réussite sur ${rounds.length} manches` : `${best} % de réussite`;
+      const label = t.awards.success(best, rounds.length);
       awards.push({ id: `best-${gameId}`, title: TITLES[gameId], playerId: leaders[0].id, detail: label });
     }
   }
@@ -41,7 +35,7 @@ export function computePartyAwards(state: PartyState): PartyAward[] {
   if (state.history.length >= 2) {
     state.players
       .filter((p) => state.history.every((h) => h.normalized[p.id] === 100))
-      .forEach((p) => awards.push({ id: `flawless-${p.id}`, title: "Sans faute", playerId: p.id, detail: `${state.history.length} manches parfaites` }));
+      .forEach((p) => awards.push({ id: `flawless-${p.id}`, title: t.awards.flawless, playerId: p.id, detail: t.awards.flawlessDetail(state.history.length) }));
   }
   return awards;
 }

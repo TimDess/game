@@ -633,6 +633,808 @@
    "review": {
     "status": "review"
    }
+  },
+  {
+   "id": "imp-mer-ocean",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Mer",
+   "closeWord": "Océan",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-lac-etang",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Lac",
+   "closeWord": "Étang",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-desert-savane",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Désert",
+   "closeWord": "Savane",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-ile-presqu-ile",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Île",
+   "closeWord": "Presqu'île",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-velo-trottinette",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Vélo",
+   "closeWord": "Trottinette",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-voiture-camion",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Voiture",
+   "closeWord": "Camion",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-moto-scooter",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Moto",
+   "closeWord": "Scooter",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-fourchette-cuillere",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Fourchette",
+   "closeWord": "Cuillère",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-canape-fauteuil",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Canapé",
+   "closeWord": "Fauteuil",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-oreiller-couette",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Oreiller",
+   "closeWord": "Couette",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-douche-bain",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Douche",
+   "closeWord": "Bain",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-pomme-poire",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Pomme",
+   "closeWord": "Poire",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-citron-orange",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Citron",
+   "closeWord": "Orange",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-crepe-gaufre",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Crêpe",
+   "closeWord": "Gaufre",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-spaghetti-lasagnes",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Spaghetti",
+   "closeWord": "Lasagnes",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-raclette-fondue",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Raclette",
+   "closeWord": "Fondue",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-baguette-pain-mie",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Baguette",
+   "closeWord": "Pain de mie",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-loup-renard",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Loup",
+   "closeWord": "Renard",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-dauphin-requin",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Dauphin",
+   "closeWord": "Requin",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-papillon-libellule",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Papillon",
+   "closeWord": "Libellule",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-hibou-chouette",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Hibou",
+   "closeWord": "Chouette",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-cheval-ane",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Cheval",
+   "closeWord": "Âne",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-basket-handball",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Basket",
+   "closeWord": "Handball",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-judo-karate",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Judo",
+   "closeWord": "Karaté",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-natation-plongee",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Natation",
+   "closeWord": "Plongée",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-course-vtt",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Vélo de course",
+   "closeWord": "VTT",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-piano-orgue",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Piano",
+   "closeWord": "Orgue",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-batterie-tambour",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Batterie",
+   "closeWord": "Tambour",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-rap-rock",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Rap",
+   "closeWord": "Rock",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-dessin-anime-bd",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Dessin animé",
+   "closeWord": "Bande dessinée",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-serie-film",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "series",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Série",
+   "closeWord": "Film",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-console-ordinateur",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 1,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Console",
+   "closeWord": "Ordinateur",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-mario-luigi",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s"
+   ],
+   "word": "Mario",
+   "closeWord": "Luigi",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-harry-potter-seigneur",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2000s"
+   ],
+   "word": "Harry Potter",
+   "closeWord": "Le Seigneur des anneaux",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-asterix-obelix",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Astérix",
+   "closeWord": "Obélix",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-tablette-smartphone",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2010s"
+   ],
+   "word": "Tablette",
+   "closeWord": "Smartphone",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-cassette-cd",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s",
+    "1990s"
+   ],
+   "word": "Cassette",
+   "closeWord": "CD",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-minitel-internet",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s"
+   ],
+   "word": "Minitel",
+   "closeWord": "Internet",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-facebook-instagram",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "internet",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2010s"
+   ],
+   "word": "Facebook",
+   "closeWord": "Instagram",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-youtube-tiktok",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "internet",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2020s"
+   ],
+   "word": "YouTube",
+   "closeWord": "TikTok",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-noel-nouvel-an",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Noël",
+   "closeWord": "Nouvel An",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-peinture-dessin",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Peinture",
+   "closeWord": "Dessin",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-musee-galerie",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Musée",
+   "closeWord": "Galerie d'art",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-casquette-chapeau",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "fashion",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Casquette",
+   "closeWord": "Chapeau",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-baskets-sandales",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "fashion",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Baskets",
+   "closeWord": "Sandales",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-robe-jupe",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "fashion",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Robe",
+   "closeWord": "Jupe",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-pompier-policier",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Pompier",
+   "closeWord": "Policier",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-roi-empereur",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Roi",
+   "closeWord": "Empereur",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-chevalier-mousquetaire",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Chevalier",
+   "closeWord": "Mousquetaire",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-meteorite-comete",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Météorite",
+   "closeWord": "Comète",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-planete-etoile",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Planète",
+   "closeWord": "Étoile",
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "imp-mammouth-elephant",
+   "game": "imposteur",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Mammouth",
+   "closeWord": "Éléphant",
+   "review": {
+    "status": "review"
+   }
   }
  ]
 }

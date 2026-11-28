@@ -1,0 +1,2140 @@
+{
+ "id": "starter-chronologie",
+ "title": "Pack de démarrage · Chronologie",
+ "version": 1,
+ "status": "review",
+ "items": [
+  {
+   "id": "chr-inventions-grandes",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : les inventions",
+   "events": [
+    {
+     "label": "L'imprimerie de Gutenberg",
+     "year": 1450
+    },
+    {
+     "label": "L'ampoule électrique d'Edison",
+     "year": 1879
+    },
+    {
+     "label": "Le premier avion à moteur des frères Wright",
+     "year": 1903
+    },
+    {
+     "label": "Le premier iPhone",
+     "year": 2007
+    }
+   ],
+   "explanation": "Gutenberg imprime vers 1450, Edison dépose son ampoule en 1879, les Wright volent en 1903, l'iPhone arrive en 2007.",
+   "sources": [
+    {
+     "label": "Wikipédia · Imprimerie",
+     "url": "https://fr.wikipedia.org/wiki/Imprimerie"
+    },
+    {
+     "label": "Wikipédia · Frères Wright",
+     "url": "https://fr.wikipedia.org/wiki/Fr%C3%A8res_Wright"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-grandes-etapes",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : ces grands moments",
+   "events": [
+    {
+     "label": "La construction de la pyramide de Khéops",
+     "year": -2560
+    },
+    {
+     "label": "Christophe Colomb atteint l'Amérique",
+     "year": 1492
+    },
+    {
+     "label": "Le premier pas sur la Lune",
+     "year": 1969
+    },
+    {
+     "label": "La création de YouTube",
+     "year": 2005
+    }
+   ],
+   "explanation": "Khéops est bâtie vers 2560 avant notre ère ; Colomb arrive en 1492 ; Armstrong marche sur la Lune en 1969 ; YouTube naît en 2005.",
+   "sources": [
+    {
+     "label": "Wikipédia · Pyramide de Khéops",
+     "url": "https://fr.wikipedia.org/wiki/Pyramide_de_Kh%C3%A9ops"
+    },
+    {
+     "label": "Wikipédia · Apollo 11",
+     "url": "https://fr.wikipedia.org/wiki/Apollo_11"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-transports",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : les transports",
+   "events": [
+    {
+     "label": "Le premier vol habité en montgolfière",
+     "year": 1783
+    },
+    {
+     "label": "La première locomotive à vapeur",
+     "year": 1804
+    },
+    {
+     "label": "Le premier vol motorisé des frères Wright",
+     "year": 1903
+    },
+    {
+     "label": "Le premier homme sur la Lune",
+     "year": 1969
+    }
+   ],
+   "explanation": "Pilâtre de Rozier vole en 1783, la locomotive de Trevithick roule en 1804, les Wright volent en 1903 et Apollo 11 se pose en 1969.",
+   "sources": [
+    {
+     "label": "Wikipédia · Montgolfière",
+     "url": "https://fr.wikipedia.org/wiki/Montgolfi%C3%A8re"
+    },
+    {
+     "label": "Wikipédia · Locomotive à vapeur",
+     "url": "https://fr.wikipedia.org/wiki/Locomotive_%C3%A0_vapeur"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-consoles",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s",
+    "1990s",
+    "2000s"
+   ],
+   "prompt": "Du plus ancien au plus récent : les consoles de jeu",
+   "events": [
+    {
+     "label": "La Famicom (NES) au Japon",
+     "year": 1983
+    },
+    {
+     "label": "La Game Boy",
+     "year": 1989
+    },
+    {
+     "label": "La PlayStation",
+     "year": 1994
+    },
+    {
+     "label": "La Wii",
+     "year": 2006
+    }
+   ],
+   "explanation": "Famicom en 1983, Game Boy en 1989, PlayStation fin 1994 au Japon, Wii en 2006.",
+   "sources": [
+    {
+     "label": "Wikipédia · Nintendo Entertainment System",
+     "url": "https://fr.wikipedia.org/wiki/Nintendo_Entertainment_System"
+    },
+    {
+     "label": "Wikipédia · PlayStation (console)",
+     "url": "https://fr.wikipedia.org/wiki/PlayStation_%28console%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-pixar",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 3,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2000s",
+    "2010s"
+   ],
+   "prompt": "Du plus ancien au plus récent : les films Pixar",
+   "events": [
+    {
+     "label": "Toy Story",
+     "year": 1995
+    },
+    {
+     "label": "Le Monde de Nemo",
+     "year": 2003
+    },
+    {
+     "label": "Là-haut",
+     "year": 2009
+    },
+    {
+     "label": "Coco",
+     "year": 2017
+    }
+   ],
+   "explanation": "Toy Story (1995), Le Monde de Nemo (2003), Là-haut (2009), Coco (2017).",
+   "sources": [
+    {
+     "label": "Wikipédia · Pixar Animation Studios",
+     "url": "https://fr.wikipedia.org/wiki/Pixar_Animation_Studios"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-disney-classiques",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 4,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1990s"
+   ],
+   "prompt": "Du plus ancien au plus récent : les classiques Disney",
+   "events": [
+    {
+     "label": "Blanche-Neige et les Sept Nains",
+     "year": 1937
+    },
+    {
+     "label": "Cendrillon",
+     "year": 1950
+    },
+    {
+     "label": "Le Livre de la jungle",
+     "year": 1967
+    },
+    {
+     "label": "Le Roi lion",
+     "year": 1994
+    }
+   ],
+   "explanation": "Blanche-Neige (1937), Cendrillon (1950), Le Livre de la jungle (1967), Le Roi lion (1994).",
+   "sources": [
+    {
+     "label": "Wikipédia · Longs-métrages Disney",
+     "url": "https://fr.wikipedia.org/wiki/Liste_des_longs-m%C3%A9trages_d%27animation_de_Disney"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-histoire-reperes",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : ces événements historiques",
+   "events": [
+    {
+     "label": "Le couronnement de Charlemagne",
+     "year": 800
+    },
+    {
+     "label": "La prise de la Bastille",
+     "year": 1789
+    },
+    {
+     "label": "L'armistice de la Première Guerre mondiale",
+     "year": 1918
+    },
+    {
+     "label": "La chute du mur de Berlin",
+     "year": 1989
+    }
+   ],
+   "explanation": "800, 1789, 1918 et 1989 : quatre dates clés de l'histoire.",
+   "sources": [
+    {
+     "label": "Wikipédia · Charlemagne",
+     "url": "https://fr.wikipedia.org/wiki/Charlemagne"
+    },
+    {
+     "label": "Wikipédia · Chute du mur de Berlin",
+     "url": "https://fr.wikipedia.org/wiki/Chute_du_mur_de_Berlin"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-antiquite",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : l'Antiquité",
+   "events": [
+    {
+     "label": "La construction de la pyramide de Khéops",
+     "year": -2560
+    },
+    {
+     "label": "La fondation légendaire de Rome",
+     "year": -753
+    },
+    {
+     "label": "La mort de Jules César",
+     "year": -44
+    },
+    {
+     "label": "La fin de l'Empire romain d'Occident",
+     "year": 476
+    }
+   ],
+   "explanation": "Khéops vers −2560, Rome selon la légende en −753, César assassiné en −44, fin de l'Empire d'Occident en 476.",
+   "sources": [
+    {
+     "label": "Wikipédia · Fondation de Rome",
+     "url": "https://fr.wikipedia.org/wiki/Fondation_de_Rome"
+    },
+    {
+     "label": "Wikipédia · Jules César",
+     "url": "https://fr.wikipedia.org/wiki/Jules_C%C3%A9sar"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-espace",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s"
+   ],
+   "prompt": "Du plus ancien au plus récent : la conquête spatiale",
+   "events": [
+    {
+     "label": "Le satellite Spoutnik",
+     "year": 1957
+    },
+    {
+     "label": "Le vol de Youri Gagarine",
+     "year": 1961
+    },
+    {
+     "label": "Apollo 11 sur la Lune",
+     "year": 1969
+    },
+    {
+     "label": "Le premier module de la Station spatiale internationale",
+     "year": 1998
+    }
+   ],
+   "explanation": "Spoutnik (1957), Gagarine (1961), Apollo 11 (1969), premier module de l'ISS (1998).",
+   "sources": [
+    {
+     "label": "Wikipédia · Spoutnik 1",
+     "url": "https://fr.wikipedia.org/wiki/Spoutnik_1"
+    },
+    {
+     "label": "Wikipédia · Station spatiale internationale",
+     "url": "https://fr.wikipedia.org/wiki/Station_spatiale_internationale"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-internet",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "internet",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2000s",
+    "2010s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces géants d'internet",
+   "events": [
+    {
+     "label": "La création de Google",
+     "year": 1998
+    },
+    {
+     "label": "Le lancement de Facebook",
+     "year": 2004
+    },
+    {
+     "label": "Le lancement d'Instagram",
+     "year": 2010
+    },
+    {
+     "label": "Le lancement de TikTok à l'international",
+     "year": 2017
+    }
+   ],
+   "explanation": "Google (1998), Facebook (2004), Instagram (2010), TikTok hors de Chine (2017).",
+   "sources": [
+    {
+     "label": "Wikipédia · Google",
+     "url": "https://fr.wikipedia.org/wiki/Google"
+    },
+    {
+     "label": "Wikipédia · TikTok",
+     "url": "https://fr.wikipedia.org/wiki/TikTok"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-coupe-du-monde",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2010s"
+   ],
+   "prompt": "Du plus ancien au plus récent : la Coupe du monde de football",
+   "events": [
+    {
+     "label": "La toute première Coupe du monde, en Uruguay",
+     "year": 1930
+    },
+    {
+     "label": "La première victoire de la France",
+     "year": 1998
+    },
+    {
+     "label": "La victoire de l'Espagne",
+     "year": 2010
+    },
+    {
+     "label": "La deuxième victoire de la France",
+     "year": 2018
+    }
+   ],
+   "explanation": "1930 en Uruguay, la France en 1998, l'Espagne en 2010, la France à nouveau en 2018.",
+   "sources": [
+    {
+     "label": "Wikipédia · Coupe du monde de football",
+     "url": "https://fr.wikipedia.org/wiki/Coupe_du_monde_de_football"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-f1-champions",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s",
+    "1990s",
+    "2000s"
+   ],
+   "prompt": "Du plus ancien au plus récent : la Formule 1",
+   "events": [
+    {
+     "label": "Le premier championnat du monde de F1",
+     "year": 1950
+    },
+    {
+     "label": "Le premier titre d'Ayrton Senna",
+     "year": 1988
+    },
+    {
+     "label": "Le premier titre de Michael Schumacher",
+     "year": 1994
+    },
+    {
+     "label": "Le premier titre de Lewis Hamilton",
+     "year": 2008
+    }
+   ],
+   "explanation": "Le championnat naît en 1950 ; Senna est sacré en 1988, Schumacher en 1994, Hamilton en 2008.",
+   "sources": [
+    {
+     "label": "Wikipédia · Championnat du monde de Formule 1",
+     "url": "https://fr.wikipedia.org/wiki/Championnat_du_monde_de_Formule_1"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-tubes-internationaux",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1970s",
+    "1980s",
+    "1990s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces tubes",
+   "events": [
+    {
+     "label": "« Please Please Me », premier album des Beatles",
+     "year": 1963
+    },
+    {
+     "label": "« Bohemian Rhapsody » de Queen",
+     "year": 1975
+    },
+    {
+     "label": "« Thriller » de Michael Jackson",
+     "year": 1982
+    },
+    {
+     "label": "« Wannabe » des Spice Girls",
+     "year": 1996
+    }
+   ],
+   "explanation": "1963, 1975, 1982, 1996 : quatre décennies de pop.",
+   "sources": [
+    {
+     "label": "Wikipédia · Please Please Me",
+     "url": "https://fr.wikipedia.org/wiki/Please_Please_Me"
+    },
+    {
+     "label": "Wikipédia · Thriller (album)",
+     "url": "https://fr.wikipedia.org/wiki/Thriller_%28album%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-chansons-francaises",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1980s",
+    "2000s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces chansons françaises",
+   "events": [
+    {
+     "label": "« Non, je ne regrette rien » d'Édith Piaf",
+     "year": 1960
+    },
+    {
+     "label": "« Comme d'habitude » de Claude François",
+     "year": 1967
+    },
+    {
+     "label": "« Résiste » de France Gall",
+     "year": 1981
+    },
+    {
+     "label": "« Alors on danse » de Stromae",
+     "year": 2009
+    }
+   ],
+   "explanation": "Piaf en 1960, Claude François en 1967, France Gall en 1981, Stromae en 2009.",
+   "sources": [
+    {
+     "label": "Wikipédia · Non, je ne regrette rien",
+     "url": "https://fr.wikipedia.org/wiki/Non%2C_je_ne_regrette_rien"
+    },
+    {
+     "label": "Wikipédia · Alors on danse",
+     "url": "https://fr.wikipedia.org/wiki/Alors_on_danse"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-objets-70-80",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 4,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "1980s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces objets culte",
+   "events": [
+    {
+     "label": "Le Rubik's Cube",
+     "year": 1974
+    },
+    {
+     "label": "Le Walkman",
+     "year": 1979
+    },
+    {
+     "label": "Le CD audio",
+     "year": 1982
+    },
+    {
+     "label": "La clé USB",
+     "year": 2000
+    }
+   ],
+   "explanation": "Rubik invente son cube en 1974, Sony lance le Walkman en 1979, le CD arrive en 1982 et la clé USB en 2000.",
+   "sources": [
+    {
+     "label": "Wikipédia · Rubik's Cube",
+     "url": "https://fr.wikipedia.org/wiki/Rubik%27s_Cube"
+    },
+    {
+     "label": "Wikipédia · Walkman",
+     "url": "https://fr.wikipedia.org/wiki/Walkman"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-annees-70",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 5,
+   "minAge": 11,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "prompt": "Du plus ancien au plus récent : les années 1970",
+   "events": [
+    {
+     "label": "La majorité passe à 18 ans en France",
+     "year": 1974
+    },
+    {
+     "label": "Le premier vol commercial du Concorde",
+     "year": 1976
+    },
+    {
+     "label": "La sortie du premier « Star Wars »",
+     "year": 1977
+    },
+    {
+     "label": "La sortie du Walkman",
+     "year": 1979
+    }
+   ],
+   "explanation": "Majorité à 18 ans en 1974, Concorde commercial en 1976, Star Wars en 1977, Walkman en 1979.",
+   "sources": [
+    {
+     "label": "Wikipédia · Majorité civile en France",
+     "url": "https://fr.wikipedia.org/wiki/Majorit%C3%A9_civile_en_France"
+    },
+    {
+     "label": "Wikipédia · Concorde (avion)",
+     "url": "https://fr.wikipedia.org/wiki/Concorde_%28avion%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-annees-2020",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "prompt": "Du plus ancien au plus récent : les années 2020",
+   "events": [
+    {
+     "label": "Les JO de Tokyo, reportés d'un an",
+     "year": 2021
+    },
+    {
+     "label": "Le lancement de ChatGPT",
+     "year": 2022
+    },
+    {
+     "label": "Le couronnement de Charles III",
+     "year": 2023
+    },
+    {
+     "label": "Les JO de Paris",
+     "year": 2024
+    }
+   ],
+   "explanation": "Tokyo en 2021, ChatGPT fin 2022, couronnement de Charles III en mai 2023, Paris en 2024.",
+   "sources": [
+    {
+     "label": "Wikipédia · Jeux olympiques d'été de 2020",
+     "url": "https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_2020"
+    },
+    {
+     "label": "Wikipédia · Couronnement de Charles III",
+     "url": "https://fr.wikipedia.org/wiki/Couronnement_de_Charles_III_et_Camilla"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-monuments-paris",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : ces monuments",
+   "events": [
+    {
+     "label": "Le début de la construction de Notre-Dame de Paris",
+     "year": 1163
+    },
+    {
+     "label": "L'installation de la cour à Versailles",
+     "year": 1682
+    },
+    {
+     "label": "L'inauguration de la tour Eiffel",
+     "year": 1889
+    },
+    {
+     "label": "La pyramide du Louvre",
+     "year": 1989
+    }
+   ],
+   "explanation": "Notre-Dame est commencée en 1163, Louis XIV s'installe à Versailles en 1682, la tour Eiffel ouvre en 1889, la pyramide du Louvre en 1989.",
+   "sources": [
+    {
+     "label": "Wikipédia · Cathédrale Notre-Dame de Paris",
+     "url": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Notre-Dame_de_Paris"
+    },
+    {
+     "label": "Wikipédia · Pyramide du Louvre",
+     "url": "https://fr.wikipedia.org/wiki/Pyramide_du_Louvre"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-films-succes",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2000s",
+    "2010s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces succès du cinéma",
+   "events": [
+    {
+     "label": "Jurassic Park",
+     "year": 1993
+    },
+    {
+     "label": "Titanic",
+     "year": 1997
+    },
+    {
+     "label": "Avatar",
+     "year": 2009
+    },
+    {
+     "label": "Avengers : Endgame",
+     "year": 2019
+    }
+   ],
+   "explanation": "Jurassic Park (1993), Titanic (1997), Avatar (2009), Avengers : Endgame (2019).",
+   "sources": [
+    {
+     "label": "Wikipédia · Titanic (film, 1997)",
+     "url": "https://fr.wikipedia.org/wiki/Titanic_%28film%2C_1997%29"
+    },
+    {
+     "label": "Wikipédia · Avatar (film, 2009)",
+     "url": "https://fr.wikipedia.org/wiki/Avatar_%28film%2C_2009%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-comedies-francaises",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1970s",
+    "1990s",
+    "2000s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces comédies françaises",
+   "events": [
+    {
+     "label": "La Grande Vadrouille",
+     "year": 1966
+    },
+    {
+     "label": "Les Bronzés",
+     "year": 1978
+    },
+    {
+     "label": "Les Visiteurs",
+     "year": 1993
+    },
+    {
+     "label": "Bienvenue chez les Ch'tis",
+     "year": 2008
+    }
+   ],
+   "explanation": "La Grande Vadrouille (1966), Les Bronzés (1978), Les Visiteurs (1993), Bienvenue chez les Ch'tis (2008).",
+   "sources": [
+    {
+     "label": "Wikipédia · La Grande Vadrouille",
+     "url": "https://fr.wikipedia.org/wiki/La_Grande_Vadrouille"
+    },
+    {
+     "label": "Wikipédia · Bienvenue chez les Ch'tis",
+     "url": "https://fr.wikipedia.org/wiki/Bienvenue_chez_les_Ch%27tis"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-savants",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 11,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : ces découvertes scientifiques",
+   "events": [
+    {
+     "label": "Galilée observe les lunes de Jupiter",
+     "year": 1610
+    },
+    {
+     "label": "Newton publie ses lois du mouvement",
+     "year": 1687
+    },
+    {
+     "label": "Darwin publie « L'Origine des espèces »",
+     "year": 1859
+    },
+    {
+     "label": "Einstein publie la relativité restreinte",
+     "year": 1905
+    }
+   ],
+   "explanation": "1610, 1687, 1859, 1905 : trois siècles de révolutions scientifiques.",
+   "sources": [
+    {
+     "label": "Wikipédia · Galilée",
+     "url": "https://fr.wikipedia.org/wiki/Galil%C3%A9e_%28savant%29"
+    },
+    {
+     "label": "Wikipédia · Relativité restreinte",
+     "url": "https://fr.wikipedia.org/wiki/Relativit%C3%A9_restreinte"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-medecine",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 11,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces progrès de la médecine",
+   "events": [
+    {
+     "label": "Le vaccin contre la variole de Jenner",
+     "year": 1796
+    },
+    {
+     "label": "Le vaccin contre la rage de Pasteur",
+     "year": 1885
+    },
+    {
+     "label": "La découverte de la pénicilline",
+     "year": 1928
+    },
+    {
+     "label": "La première greffe du cœur",
+     "year": 1967
+    }
+   ],
+   "explanation": "Jenner (1796), Pasteur (1885), Fleming (1928), Christiaan Barnard (1967).",
+   "sources": [
+    {
+     "label": "Wikipédia · Louis Pasteur",
+     "url": "https://fr.wikipedia.org/wiki/Louis_Pasteur"
+    },
+    {
+     "label": "Wikipédia · Pénicilline",
+     "url": "https://fr.wikipedia.org/wiki/P%C3%A9nicilline"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-heros-jeux-video",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s",
+    "1990s",
+    "2010s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces jeux vidéo",
+   "events": [
+    {
+     "label": "Pac-Man",
+     "year": 1980
+    },
+    {
+     "label": "Super Mario Bros.",
+     "year": 1985
+    },
+    {
+     "label": "Pokémon Rouge et Vert",
+     "year": 1996
+    },
+    {
+     "label": "Fortnite",
+     "year": 2017
+    }
+   ],
+   "explanation": "Pac-Man (1980), Super Mario Bros. (1985), les premiers Pokémon (1996 au Japon), Fortnite (2017).",
+   "sources": [
+    {
+     "label": "Wikipédia · Pac-Man",
+     "url": "https://fr.wikipedia.org/wiki/Pac-Man"
+    },
+    {
+     "label": "Wikipédia · Pokémon Rouge et Vert",
+     "url": "https://fr.wikipedia.org/wiki/Pok%C3%A9mon_Rouge_et_Vert"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-apple",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s",
+    "2000s",
+    "2010s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces produits Apple",
+   "events": [
+    {
+     "label": "Le premier Macintosh",
+     "year": 1984
+    },
+    {
+     "label": "Le premier iPod",
+     "year": 2001
+    },
+    {
+     "label": "Le premier iPhone",
+     "year": 2007
+    },
+    {
+     "label": "Le premier iPad",
+     "year": 2010
+    }
+   ],
+   "explanation": "Macintosh (1984), iPod (2001), iPhone (2007), iPad (2010).",
+   "sources": [
+    {
+     "label": "Wikipédia · Apple",
+     "url": "https://fr.wikipedia.org/wiki/Apple"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-ecrans",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "2000s"
+   ],
+   "prompt": "Du plus ancien au plus récent : l'histoire des écrans",
+   "events": [
+    {
+     "label": "La première séance des frères Lumière",
+     "year": 1895
+    },
+    {
+     "label": "Le premier long-métrage parlant",
+     "year": 1927
+    },
+    {
+     "label": "La télévision en couleur en France",
+     "year": 1967
+    },
+    {
+     "label": "Netflix lance son service de streaming",
+     "year": 2007
+    }
+   ],
+   "explanation": "Les Lumière projettent en 1895, « Le Chanteur de jazz » parle en 1927, la couleur arrive à la télé française en 1967, Netflix diffuse en ligne dès 2007.",
+   "sources": [
+    {
+     "label": "Wikipédia · Auguste et Louis Lumière",
+     "url": "https://fr.wikipedia.org/wiki/Auguste_et_Louis_Lumi%C3%A8re"
+    },
+    {
+     "label": "Wikipédia · Netflix",
+     "url": "https://fr.wikipedia.org/wiki/Netflix"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-jo-en-france",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1990s",
+    "2020s"
+   ],
+   "prompt": "Du plus ancien au plus récent : les Jeux olympiques en France",
+   "events": [
+    {
+     "label": "Les tout premiers JO d'hiver, à Chamonix",
+     "year": 1924
+    },
+    {
+     "label": "Les JO d'hiver de Grenoble",
+     "year": 1968
+    },
+    {
+     "label": "Les JO d'hiver d'Albertville",
+     "year": 1992
+    },
+    {
+     "label": "Les JO d'été de Paris",
+     "year": 2024
+    }
+   ],
+   "explanation": "Chamonix 1924, Grenoble 1968, Albertville 1992, Paris 2024.",
+   "sources": [
+    {
+     "label": "Wikipédia · Jeux olympiques d'hiver de 1924",
+     "url": "https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27hiver_de_1924"
+    },
+    {
+     "label": "Wikipédia · Jeux olympiques d'été de 2024",
+     "url": "https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_2024"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-dessins-animes-tele",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "1980s",
+    "1990s",
+    "2000s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces séries animées",
+   "events": [
+    {
+     "label": "Goldorak",
+     "year": 1975
+    },
+    {
+     "label": "Les Simpson",
+     "year": 1989
+    },
+    {
+     "label": "Bob l'éponge",
+     "year": 1999
+    },
+    {
+     "label": "Peppa Pig",
+     "year": 2004
+    }
+   ],
+   "explanation": "Goldorak débute au Japon en 1975, les Simpson en 1989, Bob l'éponge en 1999, Peppa Pig en 2004.",
+   "sources": [
+    {
+     "label": "Wikipédia · Goldorak",
+     "url": "https://fr.wikipedia.org/wiki/Goldorak"
+    },
+    {
+     "label": "Wikipédia · Les Simpson",
+     "url": "https://fr.wikipedia.org/wiki/Les_Simpson"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-bd",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : ces héros de bande dessinée",
+   "events": [
+    {
+     "label": "Tintin",
+     "year": 1929
+    },
+    {
+     "label": "Astérix",
+     "year": 1959
+    },
+    {
+     "label": "Titeuf",
+     "year": 1992
+    },
+    {
+     "label": "Mortelle Adèle",
+     "year": 2012
+    }
+   ],
+   "explanation": "Tintin naît en 1929, Astérix en 1959, Titeuf en 1992, le premier album de Mortelle Adèle sort en 2012.",
+   "sources": [
+    {
+     "label": "Wikipédia · Tintin",
+     "url": "https://fr.wikipedia.org/wiki/Tintin"
+    },
+    {
+     "label": "Wikipédia · Titeuf",
+     "url": "https://fr.wikipedia.org/wiki/Titeuf"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-rois-de-france",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : ces rois de France",
+   "events": [
+    {
+     "label": "Le sacre d'Hugues Capet",
+     "year": 987
+    },
+    {
+     "label": "Saint Louis devient roi",
+     "year": 1226
+    },
+    {
+     "label": "François Ier gagne à Marignan",
+     "year": 1515
+    },
+    {
+     "label": "Louis XIV devient roi",
+     "year": 1643
+    }
+   ],
+   "explanation": "987, 1226, 1515, 1643.",
+   "sources": [
+    {
+     "label": "Wikipédia · Hugues Capet",
+     "url": "https://fr.wikipedia.org/wiki/Hugues_Capet"
+    },
+    {
+     "label": "Wikipédia · Bataille de Marignan",
+     "url": "https://fr.wikipedia.org/wiki/Bataille_de_Marignan"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-revolutions",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 4,
+   "minAge": 11,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces bouleversements",
+   "events": [
+    {
+     "label": "L'indépendance des États-Unis",
+     "year": 1776
+    },
+    {
+     "label": "La Révolution française",
+     "year": 1789
+    },
+    {
+     "label": "La révolution russe",
+     "year": 1917
+    },
+    {
+     "label": "La chute du mur de Berlin",
+     "year": 1989
+    }
+   ],
+   "explanation": "1776, 1789, 1917, 1989.",
+   "sources": [
+    {
+     "label": "Wikipédia · Déclaration d'indépendance des États-Unis",
+     "url": "https://fr.wikipedia.org/wiki/D%C3%A9claration_d%27ind%C3%A9pendance_des_%C3%89tats-Unis"
+    },
+    {
+     "label": "Wikipédia · Révolution russe",
+     "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_russe"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-tour-de-france",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "1990s"
+   ],
+   "prompt": "Du plus ancien au plus récent : le Tour de France",
+   "events": [
+    {
+     "label": "Le tout premier Tour de France",
+     "year": 1903
+    },
+    {
+     "label": "L'apparition du maillot jaune",
+     "year": 1919
+    },
+    {
+     "label": "La première victoire de Bernard Hinault",
+     "year": 1978
+    },
+    {
+     "label": "La première victoire de Miguel Indurain",
+     "year": 1991
+    }
+   ],
+   "explanation": "Premier Tour en 1903, maillot jaune en 1919, Hinault gagne en 1978, Indurain en 1991.",
+   "sources": [
+    {
+     "label": "Wikipédia · Tour de France",
+     "url": "https://fr.wikipedia.org/wiki/Tour_de_France"
+    },
+    {
+     "label": "Wikipédia · Maillot jaune",
+     "url": "https://fr.wikipedia.org/wiki/Maillot_jaune"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-douceurs",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1970s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces gourmandises",
+   "events": [
+    {
+     "label": "Le Coca-Cola",
+     "year": 1886
+    },
+    {
+     "label": "Le Carambar",
+     "year": 1954
+    },
+    {
+     "label": "Le Nutella",
+     "year": 1964
+    },
+    {
+     "label": "L'œuf Kinder Surprise",
+     "year": 1974
+    }
+   ],
+   "explanation": "Coca-Cola (1886), Carambar (1954), Nutella (1964), Kinder Surprise (1974).",
+   "sources": [
+    {
+     "label": "Wikipédia · Carambar",
+     "url": "https://fr.wikipedia.org/wiki/Carambar"
+    },
+    {
+     "label": "Wikipédia · Nutella",
+     "url": "https://fr.wikipedia.org/wiki/Nutella"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-jouets",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "1990s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces jouets",
+   "events": [
+    {
+     "label": "Le Monopoly",
+     "year": 1935
+    },
+    {
+     "label": "La poupée Barbie",
+     "year": 1959
+    },
+    {
+     "label": "Les Playmobil",
+     "year": 1974
+    },
+    {
+     "label": "Le Tamagotchi",
+     "year": 1996
+    }
+   ],
+   "explanation": "Monopoly (1935), Barbie (1959), Playmobil (1974), Tamagotchi (1996).",
+   "sources": [
+    {
+     "label": "Wikipédia · Playmobil",
+     "url": "https://fr.wikipedia.org/wiki/Playmobil"
+    },
+    {
+     "label": "Wikipédia · Tamagotchi",
+     "url": "https://fr.wikipedia.org/wiki/Tamagotchi"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-monnaie",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 4,
+   "minAge": 11,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "2000s"
+   ],
+   "prompt": "Du plus ancien au plus récent : la monnaie en France",
+   "events": [
+    {
+     "label": "La création du franc",
+     "year": 1360
+    },
+    {
+     "label": "Le franc germinal",
+     "year": 1803
+    },
+    {
+     "label": "Le nouveau franc",
+     "year": 1960
+    },
+    {
+     "label": "L'euro dans les porte-monnaie",
+     "year": 2002
+    }
+   ],
+   "explanation": "Le premier franc date de 1360, le franc germinal de 1803, le nouveau franc de 1960 et les pièces et billets en euros de 2002.",
+   "sources": [
+    {
+     "label": "Wikipédia · Franc français",
+     "url": "https://fr.wikipedia.org/wiki/Franc_fran%C3%A7ais"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-ecouter-musique",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1980s",
+    "2000s"
+   ],
+   "prompt": "Du plus ancien au plus récent : les façons d'écouter de la musique",
+   "events": [
+    {
+     "label": "Le phonographe d'Edison",
+     "year": 1877
+    },
+    {
+     "label": "La cassette audio",
+     "year": 1963
+    },
+    {
+     "label": "Le CD audio",
+     "year": 1982
+    },
+    {
+     "label": "Spotify",
+     "year": 2008
+    }
+   ],
+   "explanation": "Phonographe (1877), cassette (1963), CD (1982), Spotify (2008).",
+   "sources": [
+    {
+     "label": "Wikipédia · Phonographe",
+     "url": "https://fr.wikipedia.org/wiki/Phonographe"
+    },
+    {
+     "label": "Wikipédia · Cassette audio",
+     "url": "https://fr.wikipedia.org/wiki/Cassette_audio"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-messageries",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "internet",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2000s",
+    "2010s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces messageries",
+   "events": [
+    {
+     "label": "MSN Messenger",
+     "year": 1999
+    },
+    {
+     "label": "Skype",
+     "year": 2003
+    },
+    {
+     "label": "WhatsApp",
+     "year": 2009
+    },
+    {
+     "label": "Snapchat",
+     "year": 2011
+    }
+   ],
+   "explanation": "MSN Messenger (1999), Skype (2003), WhatsApp (2009), Snapchat (2011).",
+   "sources": [
+    {
+     "label": "Wikipédia · Windows Live Messenger",
+     "url": "https://fr.wikipedia.org/wiki/Windows_Live_Messenger"
+    },
+    {
+     "label": "Wikipédia · WhatsApp",
+     "url": "https://fr.wikipedia.org/wiki/WhatsApp"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-series-cultes",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "series",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2010s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces séries",
+   "events": [
+    {
+     "label": "Friends",
+     "year": 1994
+    },
+    {
+     "label": "Les Soprano",
+     "year": 1999
+    },
+    {
+     "label": "Game of Thrones",
+     "year": 2011
+    },
+    {
+     "label": "Stranger Things",
+     "year": 2016
+    }
+   ],
+   "explanation": "Friends (1994), Les Soprano (1999), Game of Thrones (2011), Stranger Things (2016).",
+   "sources": [
+    {
+     "label": "Wikipédia · Friends",
+     "url": "https://fr.wikipedia.org/wiki/Friends"
+    },
+    {
+     "label": "Wikipédia · Stranger Things",
+     "url": "https://fr.wikipedia.org/wiki/Stranger_Things"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-series-francaises",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "series",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "2000s",
+    "2010s",
+    "2020s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces séries françaises",
+   "events": [
+    {
+     "label": "Les Brigades du Tigre",
+     "year": 1974
+    },
+    {
+     "label": "Plus belle la vie",
+     "year": 2004
+    },
+    {
+     "label": "Le Bureau des légendes",
+     "year": 2015
+    },
+    {
+     "label": "Lupin",
+     "year": 2021
+    }
+   ],
+   "explanation": "Les Brigades du Tigre (1974), Plus belle la vie (2004), Le Bureau des légendes (2015), Lupin (2021).",
+   "sources": [
+    {
+     "label": "Wikipédia · Plus belle la vie",
+     "url": "https://fr.wikipedia.org/wiki/Plus_belle_la_vie"
+    },
+    {
+     "label": "Wikipédia · Lupin (série télévisée)",
+     "url": "https://fr.wikipedia.org/wiki/Lupin_%28s%C3%A9rie_t%C3%A9l%C3%A9vis%C3%A9e%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-explorateurs",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : les grands voyages",
+   "events": [
+    {
+     "label": "Marco Polo part pour la Chine",
+     "year": 1271
+    },
+    {
+     "label": "Christophe Colomb atteint l'Amérique",
+     "year": 1492
+    },
+    {
+     "label": "Magellan part faire le tour du monde",
+     "year": 1519
+    },
+    {
+     "label": "Amundsen atteint le pôle Sud",
+     "year": 1911
+    }
+   ],
+   "explanation": "1271, 1492, 1519, 1911.",
+   "sources": [
+    {
+     "label": "Wikipédia · Marco Polo",
+     "url": "https://fr.wikipedia.org/wiki/Marco_Polo"
+    },
+    {
+     "label": "Wikipédia · Roald Amundsen",
+     "url": "https://fr.wikipedia.org/wiki/Roald_Amundsen"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-animaux-cinema",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2000s",
+    "2010s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces films d'animation",
+   "events": [
+    {
+     "label": "Le Roi lion",
+     "year": 1994
+    },
+    {
+     "label": "Madagascar",
+     "year": 2005
+    },
+    {
+     "label": "Zootopie",
+     "year": 2016
+    }
+   ],
+   "explanation": "Le Roi lion (1994), Madagascar (2005), Zootopie (2016).",
+   "sources": [
+    {
+     "label": "Wikipédia · Zootopie",
+     "url": "https://fr.wikipedia.org/wiki/Zootopie"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-films-disney-enfants",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2010s",
+    "2020s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces films Disney",
+   "events": [
+    {
+     "label": "Blanche-Neige et les Sept Nains",
+     "year": 1937
+    },
+    {
+     "label": "Le Roi lion",
+     "year": 1994
+    },
+    {
+     "label": "La Reine des neiges",
+     "year": 2013
+    },
+    {
+     "label": "Encanto",
+     "year": 2021
+    }
+   ],
+   "explanation": "Blanche-Neige (1937), Le Roi lion (1994), La Reine des neiges (2013), Encanto (2021).",
+   "sources": [
+    {
+     "label": "Wikipédia · La Reine des neiges",
+     "url": "https://fr.wikipedia.org/wiki/La_Reine_des_neiges_%28film%2C_2013%29"
+    },
+    {
+     "label": "Wikipédia · Encanto",
+     "url": "https://fr.wikipedia.org/wiki/Encanto_%3A_La_Fantastique_Famille_Madrigal"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-presidents",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1970s",
+    "1980s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces débuts de présidence",
+   "events": [
+    {
+     "label": "Charles de Gaulle devient président",
+     "year": 1959
+    },
+    {
+     "label": "Georges Pompidou est élu",
+     "year": 1969
+    },
+    {
+     "label": "Valéry Giscard d'Estaing est élu",
+     "year": 1974
+    },
+    {
+     "label": "François Mitterrand est élu",
+     "year": 1981
+    }
+   ],
+   "explanation": "De Gaulle entre à l'Élysée en janvier 1959, puis Pompidou est élu en 1969, Giscard d'Estaing en 1974 et Mitterrand en 1981.",
+   "sources": [
+    {
+     "label": "Wikipédia · Présidents de la République",
+     "url": "https://fr.wikipedia.org/wiki/Liste_des_pr%C3%A9sidents_de_la_R%C3%A9publique_fran%C3%A7aise"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-inventions-rapprochees",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 5,
+   "minAge": 11,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : ces inventions très rapprochées",
+   "events": [
+    {
+     "label": "Le téléphone de Graham Bell",
+     "year": 1876
+    },
+    {
+     "label": "Le phonographe d'Edison",
+     "year": 1877
+    },
+    {
+     "label": "L'ampoule électrique d'Edison",
+     "year": 1879
+    },
+    {
+     "label": "L'automobile à essence de Carl Benz",
+     "year": 1886
+    }
+   ],
+   "explanation": "Bell dépose son brevet en 1876, Edison présente le phonographe en 1877 et son ampoule en 1879, Benz brevette son automobile en 1886.",
+   "sources": [
+    {
+     "label": "Wikipédia · Téléphone",
+     "url": "https://fr.wikipedia.org/wiki/T%C3%A9l%C3%A9phone"
+    },
+    {
+     "label": "Wikipédia · Benz Patent-Motorwagen",
+     "url": "https://fr.wikipedia.org/wiki/Benz_Patent-Motorwagen"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-daft-punk",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2000s",
+    "2010s"
+   ],
+   "prompt": "Du plus ancien au plus récent : les albums de Daft Punk",
+   "events": [
+    {
+     "label": "Homework",
+     "year": 1997
+    },
+    {
+     "label": "Discovery",
+     "year": 2001
+    },
+    {
+     "label": "Human After All",
+     "year": 2005
+    },
+    {
+     "label": "Random Access Memories",
+     "year": 2013
+    }
+   ],
+   "explanation": "Homework (1997), Discovery (2001), Human After All (2005), Random Access Memories (2013).",
+   "sources": [
+    {
+     "label": "Wikipédia · Daft Punk",
+     "url": "https://fr.wikipedia.org/wiki/Daft_Punk"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-jo-ete-90-2000",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 5,
+   "minAge": 11,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2000s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces Jeux olympiques d'été",
+   "events": [
+    {
+     "label": "Barcelone",
+     "year": 1992
+    },
+    {
+     "label": "Atlanta",
+     "year": 1996
+    },
+    {
+     "label": "Sydney",
+     "year": 2000
+    },
+    {
+     "label": "Athènes",
+     "year": 2004
+    }
+   ],
+   "explanation": "Barcelone 1992, Atlanta 1996, Sydney 2000, Athènes 2004.",
+   "sources": [
+    {
+     "label": "Wikipédia · Jeux olympiques d'été",
+     "url": "https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-ecrire",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Du plus ancien au plus récent : l'écriture",
+   "events": [
+    {
+     "label": "Les hiéroglyphes égyptiens",
+     "year": -3200
+    },
+    {
+     "label": "L'imprimerie de Gutenberg",
+     "year": 1450
+    },
+    {
+     "label": "Le stylo à bille Bic",
+     "year": 1950
+    },
+    {
+     "label": "Le premier SMS",
+     "year": 1992
+    }
+   ],
+   "explanation": "Hiéroglyphes vers −3200, imprimerie vers 1450, Bic Cristal en 1950, premier SMS en 1992.",
+   "sources": [
+    {
+     "label": "Wikipédia · Hiéroglyphe",
+     "url": "https://fr.wikipedia.org/wiki/Hi%C3%A9roglyphe"
+    },
+    {
+     "label": "Wikipédia · Short Message Service",
+     "url": "https://fr.wikipedia.org/wiki/Short_Message_Service"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "chr-ecrans-enfants",
+   "game": "chronologie",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s",
+    "2000s",
+    "2010s"
+   ],
+   "prompt": "Du plus ancien au plus récent : ces jeux vidéo",
+   "events": [
+    {
+     "label": "Tetris",
+     "year": 1984
+    },
+    {
+     "label": "Mario Kart DS",
+     "year": 2005
+    },
+    {
+     "label": "Minecraft",
+     "year": 2011
+    }
+   ],
+   "explanation": "Tetris (1984), Mario Kart DS (2005), Minecraft (2011, version complète).",
+   "sources": [
+    {
+     "label": "Wikipédia · Tetris",
+     "url": "https://fr.wikipedia.org/wiki/Tetris"
+    },
+    {
+     "label": "Wikipédia · Minecraft",
+     "url": "https://fr.wikipedia.org/wiki/Minecraft"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  }
+ ]
+}

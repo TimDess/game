@@ -27,15 +27,17 @@ src/
     globals.css           design tokens clair/sombre, halo, animations
     (main)/               pages avec barre de navigation : accueil, jeux, réglages
     jouer/                partie locale (plein écran, sans navigation)
-    icon.svg, not-found.tsx
+    icon.png, apple-icon.png, manifest.ts, not-found.tsx
   components/
     ui/                   Button, IconButton, Pill, Segmented, Token, Logo, TimerRing, Icon
     layout/               BottomNav, ThemeToggle
   config/app.ts           nom provisoire et limites (seul endroit où le nom apparaît)
   content/                schémas Zod, catégories, sélection, packs JSON
   engine/                 moteur pur (voir GAME_ENGINE.md)
+  i18n/                   textes de l'interface (dictionnaire typé, français)
   features/
     local-party/          parcours « un seul téléphone »
+    library/              bibliothèque de relecture et vérification d'import
     theme/                préférences d'affichage
   games/                  registre des jeux et définitions
 tests/unit, tests/e2e
@@ -47,6 +49,7 @@ tests/unit, tests/e2e
 - **UI sans logique de règles** : les écrans reçoivent l'état et envoient des actions (`dispatch`).
 - **Thème sans flash** : un script inline dans `<head>` lit le stockage local et pose `data-theme` avant le premier rendu (méthode recommandée par la doc Next.js 16 « Preventing flash before hydration »).
 - **Stockage local** : uniquement pour des usages légitimes (préférences d'affichage, reprise de la partie en cours en `sessionStorage`, questions vues récemment). Aucune donnée n'est envoyée sur Internet.
+- **Textes de l'interface (i18n)** : aucun texte en dur dans les composants. Tout passe par `t` (`src/i18n`), un dictionnaire typé dont les textes variables sont des fonctions (pluriels et accords gérés au même endroit). Ajouter une langue = un fichier qui respecte le type `Messages` : le compilateur signale chaque texte manquant. Un test unitaire refuse tout texte JSX ou attribut d'accessibilité écrit en dur. Restent hors dictionnaire, car ce sont des données traduites avec les contenus : les packs, les métadonnées des jeux (nom, règle), les catégories et les noms d'équipes.
 - **Activity (Next 16)** : avec `cacheComponents`, une page quittée reste montée en arrière-plan. Le chrono s'appuie sur une échéance et non sur un compteur, il reste donc juste au retour sur la page.
 
 ## Commandes

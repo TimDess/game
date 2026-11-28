@@ -158,7 +158,10 @@
    ],
    "review": {
     "status": "review"
-   }
+   },
+   "decades": [
+    "1960s"
+   ]
   },
   {
    "id": "qsj-baguette",
@@ -314,7 +317,11 @@
    ],
    "review": {
     "status": "review"
-   }
+   },
+   "decades": [
+    "2000s",
+    "2010s"
+   ]
   },
   {
    "id": "qsj-ayrton-senna",
@@ -340,7 +347,11 @@
    ],
    "review": {
     "status": "review"
-   }
+   },
+   "decades": [
+    "1980s",
+    "1990s"
+   ]
   },
   {
    "id": "qsj-mont-saint-michel",
@@ -600,7 +611,11 @@
    ],
    "review": {
     "status": "review"
-   }
+   },
+   "decades": [
+    "1990s",
+    "2000s"
+   ]
   },
   {
    "id": "qsj-pikachu",
@@ -626,7 +641,11 @@
    ],
    "review": {
     "status": "review"
-   }
+   },
+   "decades": [
+    "1990s",
+    "2000s"
+   ]
   },
   {
    "id": "qsj-jules-verne",
@@ -674,6 +693,1179 @@
     {
      "label": "Wikipédia · Statue de la Liberté",
      "url": "https://fr.wikipedia.org/wiki/Statue_de_la_Libert%C3%A9"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-chaplin",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Charlie Chaplin",
+   "clues": [
+    "Je suis né à Londres en 1889.",
+    "J'ai réalisé « Les Temps modernes ».",
+    "Je suis devenu une star du cinéma muet.",
+    "Mon personnage, Charlot, porte un chapeau melon, une canne et une petite moustache."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Charlie Chaplin",
+     "url": "https://fr.wikipedia.org/wiki/Charlie_Chaplin"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-jeanne-arc",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Jeanne d'Arc",
+   "clues": [
+    "Je suis née à Domrémy vers 1412.",
+    "J'ai fait sacrer le roi Charles VII à Reims.",
+    "On m'appelle la Pucelle d'Orléans.",
+    "Pendant la guerre de Cent Ans, j'ai mené l'armée française en disant obéir à des voix."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Jeanne d'Arc",
+     "url": "https://fr.wikipedia.org/wiki/Jeanne_d%27Arc"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-louis-xiv",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Louis XIV",
+   "clues": [
+    "Je suis devenu roi à 4 ans.",
+    "J'ai régné 72 ans, un record en France.",
+    "J'ai fait agrandir le château de Versailles.",
+    "On m'appelle le Roi-Soleil."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Louis XIV",
+     "url": "https://fr.wikipedia.org/wiki/Louis_XIV"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-mario",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "answer": "Mario",
+   "clues": [
+    "Je suis apparu pour la première fois en 1981, dans « Donkey Kong ».",
+    "Mon frère s'appelle Luigi.",
+    "Je suis plombier et je porte une casquette rouge.",
+    "Je saute partout et je mange des champignons pour grandir."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Mario",
+     "url": "https://fr.wikipedia.org/wiki/Mario_%28personnage%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-mickey",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Mickey Mouse",
+   "clues": [
+    "Je suis né en 1928 dans le dessin animé « Steamboat Willie ».",
+    "Ma fiancée s'appelle Minnie.",
+    "Mon chien s'appelle Pluto.",
+    "Je suis la souris la plus célèbre de Disney."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Mickey Mouse",
+     "url": "https://fr.wikipedia.org/wiki/Mickey_Mouse"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-pesquet",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s",
+    "2020s"
+   ],
+   "answer": "Thomas Pesquet",
+   "clues": [
+    "Je suis né à Rouen en 1978.",
+    "J'ai été pilote de ligne avant de changer de métier.",
+    "J'ai été le premier Français à commander la Station spatiale internationale.",
+    "Je suis un astronaute français de l'Agence spatiale européenne."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Thomas Pesquet",
+     "url": "https://fr.wikipedia.org/wiki/Thomas_Pesquet"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-mbappe",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s",
+    "2020s"
+   ],
+   "answer": "Kylian Mbappé",
+   "clues": [
+    "Je suis né en 1998, l'année du premier titre mondial de la France.",
+    "J'ai débuté chez les professionnels à Monaco.",
+    "J'ai marqué un triplé en finale de la Coupe du monde 2022.",
+    "Je suis l'attaquant star de l'équipe de France, championne du monde en 2018."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Kylian Mbappé",
+     "url": "https://fr.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-michael-jackson",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "answer": "Michael Jackson",
+   "clues": [
+    "J'ai commencé enfant, avec mes frères, dans les Jackson Five.",
+    "Mon album « Thriller » est l'un des plus vendus de l'histoire.",
+    "On m'appelle le roi de la pop.",
+    "J'ai rendu célèbre le moonwalk, ce pas de danse où l'on glisse en arrière."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Michael Jackson",
+     "url": "https://fr.wikipedia.org/wiki/Michael_Jackson"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-piaf",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s"
+   ],
+   "answer": "Édith Piaf",
+   "clues": [
+    "Je suis née à Paris en 1915.",
+    "On m'a d'abord surnommée « la Môme ».",
+    "J'ai chanté « Non, je ne regrette rien ».",
+    "J'ai chanté « La Vie en rose »."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Édith Piaf",
+     "url": "https://fr.wikipedia.org/wiki/%C3%89dith_Piaf"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-johnny",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1970s",
+    "1980s"
+   ],
+   "answer": "Johnny Hallyday",
+   "clues": [
+    "Mon vrai nom est Jean-Philippe Smet.",
+    "J'ai chanté « Que je t'aime » et « Allumer le feu ».",
+    "On m'a surnommé l'idole des jeunes.",
+    "J'étais le plus célèbre des rockeurs français."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Johnny Hallyday",
+     "url": "https://fr.wikipedia.org/wiki/Johnny_Hallyday"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-claude-francois",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1970s"
+   ],
+   "answer": "Claude François",
+   "clues": [
+    "Je suis né en Égypte en 1939.",
+    "J'ai coécrit « Comme d'habitude », devenue « My Way » en anglais.",
+    "Mes danseuses s'appelaient les Clodettes.",
+    "J'ai chanté « Alexandrie Alexandra »."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Claude François",
+     "url": "https://fr.wikipedia.org/wiki/Claude_Fran%C3%A7ois"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-goldorak",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "1980s"
+   ],
+   "answer": "Goldorak",
+   "clues": [
+    "Je viens d'une série japonaise arrivée en France en 1978.",
+    "Mon pilote s'appelle Actarus.",
+    "Je combats les forces de Véga.",
+    "Je suis un robot géant qui lance des « fulguropoings »."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Goldorak",
+     "url": "https://fr.wikipedia.org/wiki/Goldorak"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-beatles",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s"
+   ],
+   "answer": "Les Beatles",
+   "clues": [
+    "Nous venons de Liverpool.",
+    "Nous avons chanté « Yellow Submarine ».",
+    "Un de nos albums porte le nom d'une rue de Londres : Abbey Road.",
+    "Nous étions quatre : John, Paul, George et Ringo."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Les Beatles",
+     "url": "https://fr.wikipedia.org/wiki/The_Beatles"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-simone-veil",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "answer": "Simone Veil",
+   "clues": [
+    "J'ai survécu à la déportation à Auschwitz.",
+    "J'ai été la première présidente du Parlement européen élu.",
+    "Je repose au Panthéon depuis 2018.",
+    "Ministre de la Santé, j'ai défendu en 1975 une loi qui porte mon nom."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Simone Veil",
+     "url": "https://fr.wikipedia.org/wiki/Simone_Veil"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-coluche",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "1980s"
+   ],
+   "answer": "Coluche",
+   "clues": [
+    "J'ai annoncé ma candidature à la présidentielle de 1981, avant d'y renoncer.",
+    "Je portais une salopette à rayures.",
+    "J'ai joué dans le film « Tchao Pantin ».",
+    "J'ai fondé les Restos du cœur."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Coluche",
+     "url": "https://fr.wikipedia.org/wiki/Coluche"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-sherlock",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Sherlock Holmes",
+   "clues": [
+    "J'ai été inventé par Arthur Conan Doyle.",
+    "J'habite au 221B Baker Street, à Londres.",
+    "Mon fidèle ami est le docteur Watson.",
+    "Je suis le détective le plus célèbre du monde."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Sherlock Holmes",
+     "url": "https://fr.wikipedia.org/wiki/Sherlock_Holmes"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-spiderman",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Spider-Man",
+   "clues": [
+    "Je suis apparu dans les comics en 1962.",
+    "Ma tante s'appelle May.",
+    "J'ai été mordu par une araignée.",
+    "Je lance des toiles et je grimpe aux murs."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Spider-Man",
+     "url": "https://fr.wikipedia.org/wiki/Spider-Man"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-harry-potter",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 1,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2000s"
+   ],
+   "answer": "Harry Potter",
+   "clues": [
+    "Je suis né un 31 juillet.",
+    "Mon meilleur ami s'appelle Ron.",
+    "J'ai une cicatrice en forme d'éclair sur le front.",
+    "Je suis un jeune sorcier, élève à Poudlard."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Harry Potter",
+     "url": "https://fr.wikipedia.org/wiki/Harry_Potter_%28personnage%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-simba",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "answer": "Simba",
+   "clues": [
+    "Mon père s'appelle Mufasa.",
+    "Mon oncle Scar m'a trahi.",
+    "Mes amis Timon et Pumbaa chantent « Hakuna Matata ».",
+    "Je suis le lionceau héros du « Roi lion »."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Le Roi lion",
+     "url": "https://fr.wikipedia.org/wiki/Le_Roi_lion"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-pac-man",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "answer": "Pac-Man",
+   "clues": [
+    "Je suis né au Japon en 1980.",
+    "Les fantômes Blinky, Pinky, Inky et Clyde me poursuivent.",
+    "Je suis jaune et rond, avec une grande bouche.",
+    "Je mange des pac-gommes dans un labyrinthe."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Pac-Man",
+     "url": "https://fr.wikipedia.org/wiki/Pac-Man"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-hamilton",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2000s",
+    "2010s",
+    "2020s"
+   ],
+   "answer": "Lewis Hamilton",
+   "clues": [
+    "Je suis né à Stevenage, en Angleterre, en 1985.",
+    "J'ai débuté en Formule 1 chez McLaren en 2007.",
+    "J'ai remporté six de mes titres avec Mercedes.",
+    "Je partage avec Michael Schumacher le record de sept titres de champion du monde de F1."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Lewis Hamilton",
+     "url": "https://fr.wikipedia.org/wiki/Lewis_Hamilton"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-prost",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "answer": "Alain Prost",
+   "clues": [
+    "Je suis né en 1955, dans la Loire.",
+    "On m'a surnommé « le Professeur ».",
+    "Mon grand rival s'appelait Ayrton Senna.",
+    "Je suis le premier Français champion du monde de Formule 1."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Alain Prost",
+     "url": "https://fr.wikipedia.org/wiki/Alain_Prost"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-loeb",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2000s",
+    "2010s"
+   ],
+   "answer": "Sébastien Loeb",
+   "clues": [
+    "Je suis né en Alsace en 1974.",
+    "J'ai été gymnaste avant de devenir pilote.",
+    "Mon copilote s'appelait Daniel Elena.",
+    "J'ai été neuf fois de suite champion du monde des rallyes."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Sébastien Loeb",
+     "url": "https://fr.wikipedia.org/wiki/S%C3%A9bastien_Loeb"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-serena",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2000s",
+    "2010s"
+   ],
+   "answer": "Serena Williams",
+   "clues": [
+    "Je suis née aux États-Unis en 1981.",
+    "Ma sœur Venus est elle aussi une championne.",
+    "J'ai gagné 23 tournois du Grand Chelem en simple.",
+    "Je suis l'une des plus grandes joueuses de tennis de l'histoire."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Serena Williams",
+     "url": "https://fr.wikipedia.org/wiki/Serena_Williams"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-riner",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s",
+    "2020s"
+   ],
+   "answer": "Teddy Riner",
+   "clues": [
+    "Je suis né en Guadeloupe en 1989.",
+    "Je mesure plus de deux mètres.",
+    "J'ai été champion olympique en 2012, 2016 et 2024.",
+    "Je suis le judoka français le plus titré."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Teddy Riner",
+     "url": "https://fr.wikipedia.org/wiki/Teddy_Riner"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-joconde",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "answer": "La Joconde",
+   "clues": [
+    "J'ai été volée en 1911, puis retrouvée deux ans plus tard.",
+    "Je suis exposée au Louvre, derrière une vitre.",
+    "Léonard de Vinci m'a peinte.",
+    "Je suis le tableau le plus célèbre du monde, avec mon sourire mystérieux."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · La Joconde",
+     "url": "https://fr.wikipedia.org/wiki/La_Joconde"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-van-gogh",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Vincent van Gogh",
+   "clues": [
+    "Je suis né aux Pays-Bas en 1853.",
+    "J'ai vécu et peint à Arles, dans le sud de la France.",
+    "Je me suis coupé une partie de l'oreille.",
+    "J'ai peint « Les Tournesols » et « La Nuit étoilée »."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Vincent van Gogh",
+     "url": "https://fr.wikipedia.org/wiki/Vincent_van_Gogh"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-everest",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Le mont Everest",
+   "clues": [
+    "Je me trouve à la frontière entre le Népal et la Chine.",
+    "Edmund Hillary et Tenzing Norgay m'ont gravi en 1953.",
+    "Je culmine à près de 8 849 mètres.",
+    "Je suis la plus haute montagne du monde."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Everest",
+     "url": "https://fr.wikipedia.org/wiki/Everest"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-panda",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Le panda géant",
+   "clues": [
+    "Je vis dans les montagnes du centre de la Chine.",
+    "Je mange presque uniquement du bambou.",
+    "Je suis le symbole du WWF.",
+    "Je suis un gros ours noir et blanc."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Panda géant",
+     "url": "https://fr.wikipedia.org/wiki/Panda_g%C3%A9ant"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-girafe",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "answer": "La girafe",
+   "clues": [
+    "Je dors très peu, souvent moins de deux heures par jour dans la nature.",
+    "Ma langue bleu foncé mesure près d'un demi-mètre.",
+    "Je vis dans la savane africaine.",
+    "Je suis l'animal le plus grand du monde grâce à mon long cou."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Girafe",
+     "url": "https://fr.wikipedia.org/wiki/Girafe"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-concorde",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "1980s",
+    "1990s"
+   ],
+   "answer": "Le Concorde",
+   "clues": [
+    "J'ai volé pour la première fois en 1969.",
+    "Je suis né d'une coopération entre la France et le Royaume-Uni.",
+    "J'ai été retiré du service en 2003.",
+    "Je suis l'avion de ligne supersonique qui reliait Paris à New York en 3 h 30."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Concorde",
+     "url": "https://fr.wikipedia.org/wiki/Concorde_%28avion%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-minitel",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s",
+    "1990s"
+   ],
+   "answer": "Le Minitel",
+   "clues": [
+    "J'ai été lancé en France au début des années 1980.",
+    "On me branchait sur la prise du téléphone.",
+    "On me consultait en tapant des codes comme le 3615.",
+    "Je suis le petit terminal français, ancêtre d'internet, avec écran et clavier."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Minitel",
+     "url": "https://fr.wikipedia.org/wiki/Minitel"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-tamagotchi",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "answer": "Le Tamagotchi",
+   "clues": [
+    "Je suis né au Japon en 1996.",
+    "Mon nom mêle « œuf » en japonais et « montre » en anglais.",
+    "Si l'on oublie de me nourrir, je peux mourir.",
+    "Je suis un petit animal virtuel dans un œuf en plastique."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Tamagotchi",
+     "url": "https://fr.wikipedia.org/wiki/Tamagotchi"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-aya-nakamura",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s",
+    "2020s"
+   ],
+   "answer": "Aya Nakamura",
+   "clues": [
+    "Je suis née au Mali en 1995.",
+    "J'ai grandi à Aulnay-sous-Bois.",
+    "J'ai chanté avec la Garde républicaine à l'ouverture des JO de Paris 2024.",
+    "Mon tube « Djadja » a fait le tour du monde."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Aya Nakamura",
+     "url": "https://fr.wikipedia.org/wiki/Aya_Nakamura"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-leon-marchand",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "answer": "Léon Marchand",
+   "clues": [
+    "Je suis né à Toulouse en 2002.",
+    "Mes parents étaient eux aussi nageurs de haut niveau.",
+    "J'ai remporté quatre médailles d'or individuelles aux JO de Paris 2024.",
+    "Je suis le nageur star des Jeux de Paris."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Léon Marchand",
+     "url": "https://fr.wikipedia.org/wiki/L%C3%A9on_Marchand"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-dupont",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "answer": "Antoine Dupont",
+   "clues": [
+    "Je suis né dans les Hautes-Pyrénées en 1996.",
+    "J'ai été champion olympique de rugby à sept en 2024.",
+    "Je joue au Stade toulousain.",
+    "Je suis le demi de mêlée vedette du XV de France."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Antoine Dupont",
+     "url": "https://fr.wikipedia.org/wiki/Antoine_Dupont"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-cousteau",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1970s"
+   ],
+   "answer": "Le commandant Cousteau",
+   "clues": [
+    "J'ai coinventé un scaphandre autonome.",
+    "Je portais toujours un bonnet rouge.",
+    "Mon navire s'appelait la Calypso.",
+    "J'ai fait découvrir au monde entier la vie sous la mer."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Jacques-Yves Cousteau",
+     "url": "https://fr.wikipedia.org/wiki/Jacques-Yves_Cousteau"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-rubik",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "1980s"
+   ],
+   "answer": "Le Rubik's Cube",
+   "clues": [
+    "J'ai été inventé en Hongrie en 1974.",
+    "J'ai six faces de neuf petites cases.",
+    "Les meilleurs me résolvent en moins de cinq secondes.",
+    "Je suis un casse-tête en forme de cube, tout en couleurs."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Rubik's Cube",
+     "url": "https://fr.wikipedia.org/wiki/Rubik%27s_Cube"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-gaston",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 4,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1970s"
+   ],
+   "answer": "Gaston Lagaffe",
+   "clues": [
+    "Je suis apparu en 1957 dans le journal Spirou.",
+    "Mon créateur s'appelle André Franquin.",
+    "Je travaille (un peu) dans une maison d'édition.",
+    "Je suis le héros gaffeur qui s'exclame « M'enfin ! »."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Gaston Lagaffe",
+     "url": "https://fr.wikipedia.org/wiki/Gaston_Lagaffe"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-tintin",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "answer": "Tintin",
+   "clues": [
+    "Je suis né en 1929 sous le crayon d'Hergé.",
+    "Mon ami le capitaine Haddock s'écrie « Mille sabords ! ».",
+    "Je suis allé sur la Lune bien avant Neil Armstrong.",
+    "Je suis un jeune reporter à la houppette, toujours avec mon chien Milou."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Tintin",
+     "url": "https://fr.wikipedia.org/wiki/Tintin"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "qsj-armstrong",
+   "game": "qui-suis-je",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s"
+   ],
+   "answer": "Neil Armstrong",
+   "clues": [
+    "Je suis né aux États-Unis en 1930.",
+    "J'étais pilote d'essai avant d'être astronaute.",
+    "J'ai voyagé à bord d'Apollo 11.",
+    "Je suis le premier homme à avoir marché sur la Lune."
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia · Neil Armstrong",
+     "url": "https://fr.wikipedia.org/wiki/Neil_Armstrong"
     }
    ],
    "review": {

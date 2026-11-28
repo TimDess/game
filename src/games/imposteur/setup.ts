@@ -1,5 +1,6 @@
 import { allImpostorPairs } from "@/content";
 import type { ImpostorPair } from "@/content/schema";
+import type { GenerationStrategy } from "@/engine/core/generations";
 import { selectDeck, youngestPlayer, type DifficultyLevel } from "@/content/select";
 import { createRng } from "@/engine/core/rng";
 import type { Player } from "@/engine/core/types";
@@ -12,6 +13,8 @@ export function createImposteurRound(input: {
   difficulty?: DifficultyLevel;
   startOffset?: number;
   recentIds?: ReadonlySet<string>;
+  categories?: readonly string[];
+  generation?: GenerationStrategy;
   pool?: readonly ImpostorPair[];
 }): DeduceState | null {
   const rng = createRng(input.seed);
@@ -21,6 +24,8 @@ export function createImposteurRound(input: {
     rng,
     difficulty: input.difficulty ?? 3,
     recentIds: input.recentIds,
+    categories: input.categories,
+    generation: input.generation,
   });
   if (!pair) return null;
   return createDeduceState({

@@ -1,11 +1,16 @@
 import type { DifficultyLevel } from "@/content/select";
+import type { GenerationStrategy } from "@/engine/core/generations";
 import type { ActionContext, GameId, Player, PlayerId, ReduceResult } from "@/engine/core/types";
 import { reduceAnswer, type AnswerAction, type AnswerState } from "@/engine/mechanics/answer/reducer";
 import { reduceTable, tableMaxScores, type TableAction, type TableState } from "@/engine/mechanics/answer/table";
 import { deduceScores, reduceDeduce, type DeduceAction, type DeduceState } from "@/engine/mechanics/deduce/reducer";
 import { estimateScores, reduceEstimate, type EstimateAction, type EstimateState } from "@/engine/mechanics/estimate/reducer";
 import { performMaxScores, performScores, reducePerform, type PerformAction, type PerformState } from "@/engine/mechanics/perform/reducer";
+import { orderMaxScores, reduceOrder, type OrderAction, type OrderState } from "@/engine/mechanics/order/reducer";
+import { pollMaxScores, reducePoll, type PollAction, type PollState } from "@/engine/mechanics/poll/reducer";
 import { reduceReveal, revealMaxScores, type RevealAction, type RevealState } from "@/engine/mechanics/reveal/reducer";
+import { createChronologieRound } from "./chronologie/setup";
+import { createLaMajoriteRound } from "./la-majorite/setup";
 import { createFaisLeDevinerRound, PERFORM_VARIANTS } from "./fais-le-deviner/setup";
 import { createImposteurRound } from "./imposteur/setup";
 import { createQuiSuisJeRound } from "./qui-suis-je/setup";
@@ -23,7 +28,9 @@ export type RoundState =
   | { gameId: "juste-chiffre"; state: EstimateState }
   | { gameId: "qui-suis-je"; state: RevealState }
   | { gameId: "fais-le-deviner"; state: PerformState }
-  | { gameId: "imposteur"; state: DeduceState };
+  | { gameId: "imposteur"; state: DeduceState }
+  | { gameId: "chronologie"; state: OrderState }
+  | { gameId: "la-majorite"; state: PollState };
 
 export type RoundAction =
   | { gameId: "quiz"; action: AnswerAction }
@@ -31,7 +38,9 @@ export type RoundAction =
   | { gameId: "juste-chiffre"; action: EstimateAction }
   | { gameId: "qui-suis-je"; action: RevealAction }
   | { gameId: "fais-le-deviner"; action: PerformAction }
-  | { gameId: "imposteur"; action: DeduceAction };
+  | { gameId: "imposteur"; action: DeduceAction }
+  | { gameId: "chronologie"; action: OrderAction }
+  | { gameId: "la-majorite"; action: PollAction };
 
 export interface RoundContext {
   players: Player[];
@@ -42,6 +51,8 @@ export interface RoundContext {
   size: "mix" | "carte";
   roundIndex: number;
   recentIds: ReadonlySet<string>;
+  categories?: readonly string[];
+  generation?: GenerationStrategy;
 }
 
 export function createRound(gameId: GameId, ctx: RoundContext): RoundState | null {
@@ -50,7 +61,7 @@ export function createRound(gameId: GameId, ctx: RoundContext): RoundState | nul
   switch (gameId) {
     case "quiz": {
       const perPlayer = ctx.size === "carte" ? 2 : n <= 3 ? 2 : 1;
-      const state = createQuizRound({ players: ctx.players, questionsPerPlayer: perPlayer, timerSeconds: ctx.timerSeconds, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      const state = createQuizRound({ players: ctx.players, questionsPerPlayer: perPlayer, timerSeconds: ctx.timerSeconds, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
       if (state.turns.length === 0) return null;
       // Dans une partie, l'introduction de manche est gérée par la partie elle-même.
       const started = reduceAnswer(state, { type: "start" }, { now: 0 });
@@ -58,28 +69,37 @@ export function createRound(gameId: GameId, ctx: RoundContext): RoundState | nul
     }
     case "info-intox": {
       try {
-        return { gameId, state: createInfoIntoxRound({ players: ctx.players, statements: ctx.size === "carte" ? 5 : 3, seed: ctx.seed, difficulty: ctx.difficulty, recentIds: ctx.recentIds }) };
+        return { gameId, state: createInfoIntoxRound({ players: ctx.players, statements: ctx.size === "carte" ? 5 : 3, seed: ctx.seed, difficulty: ctx.difficulty, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation }) };
       } catch {
         return null;
       }
     }
     case "juste-chiffre": {
-      const state = createJusteChiffreRound({ players: ctx.players, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      const state = createJusteChiffreRound({ players: ctx.players, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
       return state ? { gameId, state } : null;
     }
     case "qui-suis-je": {
       const cards = ctx.size === "carte" ? Math.max(4, n) : Math.min(3, n);
-      const state = createQuiSuisJeRound({ players: ctx.players, cards, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      const state = createQuiSuisJeRound({ players: ctx.players, cards, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
       return state ? { gameId, state } : null;
     }
     case "fais-le-deviner": {
       const variant = PERFORM_VARIANTS[ctx.roundIndex % PERFORM_VARIANTS.length];
       const turnSeconds = ctx.timerSeconds === null ? 60 : 45;
-      const state = createFaisLeDevinerRound({ players: ctx.players, seed: ctx.seed, variant, turnSeconds, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      const state = createFaisLeDevinerRound({ players: ctx.players, seed: ctx.seed, variant, turnSeconds, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
       return state ? { gameId, state } : null;
     }
     case "imposteur": {
-      const state = createImposteurRound({ players: ctx.players, seed: ctx.seed, variant: ctx.roundIndex % 2 === 0 ? "blank" : "close", difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      const state = createImposteurRound({ players: ctx.players, seed: ctx.seed, variant: ctx.roundIndex % 2 === 0 ? "blank" : "close", difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
+      return state ? { gameId, state } : null;
+    }
+    case "chronologie": {
+      const setsPerPlayer = ctx.size === "carte" ? 2 : 1;
+      const state = createChronologieRound({ players: ctx.players, setsPerPlayer, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
+      return state ? { gameId, state } : null;
+    }
+    case "la-majorite": {
+      const state = createLaMajoriteRound({ players: ctx.players, questions: ctx.size === "carte" ? 5 : 3, seed: ctx.seed, difficulty: ctx.difficulty, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
       return state ? { gameId, state } : null;
     }
   }
@@ -112,6 +132,14 @@ export function reduceRound(round: RoundState, action: RoundAction, ctx: ActionC
       const r = reduceDeduce(round.state, action.action as DeduceAction, ctx);
       return r.ok ? { ok: true, state: { gameId: "imposteur", state: r.state } } : r;
     }
+    case "chronologie": {
+      const r = reduceOrder(round.state, action.action as OrderAction, ctx);
+      return r.ok ? { ok: true, state: { gameId: "chronologie", state: r.state } } : r;
+    }
+    case "la-majorite": {
+      const r = reducePoll(round.state, action.action as PollAction, ctx);
+      return r.ok ? { ok: true, state: { gameId: "la-majorite", state: r.state } } : r;
+    }
   }
 }
 
@@ -133,6 +161,9 @@ export function roundRawScores(round: RoundState): Record<PlayerId, number> {
       return performScores(round.state);
     case "imposteur":
       return deduceScores(round.state);
+    case "chronologie":
+    case "la-majorite":
+      return { ...round.state.scores };
   }
 }
 
@@ -153,6 +184,10 @@ export function roundMaxScores(round: RoundState): Record<PlayerId, number> {
       return revealMaxScores(round.state);
     case "fais-le-deviner":
       return performMaxScores(round.state);
+    case "chronologie":
+      return orderMaxScores(round.state);
+    case "la-majorite":
+      return pollMaxScores(round.state);
   }
 }
 
@@ -170,5 +205,9 @@ export function roundContentIds(round: RoundState): string[] {
       return round.state.deck.slice(0, round.state.deckIndex + round.state.players.length * 3).map((c) => c.id);
     case "imposteur":
       return [round.state.contentId];
+    case "chronologie":
+      return round.state.turns.map((t) => t.set.id);
+    case "la-majorite":
+      return round.state.questions.map((q) => q.id);
   }
 }

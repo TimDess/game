@@ -9,4 +9,6 @@ export const GAME_TOKEN_COLOR: Record<GameColor, AvatarColor> = {
   rose: "rose",
   sky: "sky",
   butter: "butter",
+  peach: "peach",
+  mint: "mint",
 };

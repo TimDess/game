@@ -137,9 +137,41 @@ export const impostorPairSchema = contentBaseSchema.extend({
 });
 export type ImpostorPair = z.infer<typeof impostorPairSchema>;
 
+/** Série d'événements à remettre dans l'ordre, jeu « Chronologie ». Les événements sont rangés du plus ancien au plus récent. */
+export const chronoSetSchema = contentBaseSchema
+  .extend({
+    game: z.literal("chronologie"),
+    prompt: z.string().min(10).max(120),
+    events: z.array(z.object({ label: z.string().min(2).max(70), year: z.number().int().min(-5000).max(2030) })).min(3).max(5),
+    sources: z.array(z.object({ label: z.string().min(1), url: z.url() })).min(1),
+  })
+  .superRefine((item, ctx) => {
+    // Années strictement croissantes : une seule bonne réponse, sans égalité possible.
+    item.events.forEach((e, i) => {
+      if (i > 0 && e.year <= item.events[i - 1].year) {
+        ctx.addIssue({ code: "custom", message: "les années doivent être strictement croissantes", path: ["events", i, "year"] });
+      }
+    });
+  });
+export type ChronoSet = z.infer<typeof chronoSetSchema>;
+
+/** Question de préférence sans bonne réponse, jeu « La majorité ». */
+export const pollItemSchema = contentBaseSchema
+  .extend({
+    game: z.literal("la-majorite"),
+    prompt: z.string().min(8).max(120),
+    options: z.array(z.string().min(1).max(36)).min(2).max(4),
+  })
+  .superRefine((item, ctx) => {
+    if (new Set(item.options).size !== item.options.length) ctx.addIssue({ code: "custom", message: "options en double", path: ["options"] });
+  });
+export type PollItem = z.infer<typeof pollItemSchema>;
+
 const packOf = <T extends z.ZodTypeAny>(item: T) =>
   z.object({ id: z.string(), title: z.string(), version: z.number().int().min(1), status: z.enum(["draft", "review", "published"]), items: z.array(item).min(1) });
 
 export const revealPackSchema = packOf(revealItemSchema);
 export const performPackSchema = packOf(performCardSchema);
 export const impostorPackSchema = packOf(impostorPairSchema);
+export const chronoPackSchema = packOf(chronoSetSchema);
+export const pollPackSchema = packOf(pollItemSchema);

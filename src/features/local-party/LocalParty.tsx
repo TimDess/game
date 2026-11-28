@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/i18n";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -13,10 +14,12 @@ import { performRemainingMs, type PerformAction } from "@/engine/mechanics/perfo
 import { useMotionPreference } from "@/features/theme/usePreferences";
 import { createParty, reduceParty, type PartyAction, type PartySettings } from "@/games/party";
 import { roundContentIds, type RoundAction } from "@/games/rounds";
+import { ChronoRound } from "./ChronoRound";
 import { EstimateRound } from "./EstimateRound";
 import { GameBar, Handoff, PauseDialog, QuestionScreen } from "./GameScreens";
 import { ImpostorRound } from "./ImpostorRound";
 import { InfoIntoxRound } from "./InfoIntoxRound";
+import { MajorityRound } from "./MajorityRound";
 import { Intermission, PartyBar, PartyRoundIntro } from "./PartyScreens";
 import { PerformRound } from "./PerformRound";
 import { Results } from "./Results";
@@ -136,12 +139,12 @@ export function LocalParty() {
           <button
             type="button"
             onClick={() => (step === 0 ? router.push("/") : setStored({ ...stored, setupStep: 0 }))}
-            aria-label={step === 0 ? "Retour à l'accueil" : "Étape précédente"}
+            aria-label={step === 0 ? t.setup.backHome : t.setup.previousStep}
             className="press inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface shadow-soft"
           >
             <Icon name={step === 0 ? "close" : "arrowLeft"} />
           </button>
-          <div role="progressbar" aria-label="Préparation" aria-valuemin={1} aria-valuemax={2} aria-valuenow={step + 1} className="flex flex-1 gap-1.5">
+          <div role="progressbar" aria-label={t.setup.progress} aria-valuemin={1} aria-valuemax={2} aria-valuenow={step + 1} className="flex flex-1 gap-1.5">
             {[0, 1].map((i) => (
               <span key={i} className={`h-2 flex-1 rounded-full transition-colors ${i <= step ? "bg-violet" : "bg-table"}`} />
             ))}
@@ -151,7 +154,7 @@ export function LocalParty() {
 
         <main className="flex-1 pt-6">
           {step === 0 ? (
-            <SetupPlayers players={stored.players} onChange={(players) => setStored({ ...stored, players })} />
+            <SetupPlayers players={stored.players} onChange={(players) => setStored({ ...stored, players })} onLoadTable={(table) => setStored({ ...stored, players: table.players, settings: { ...DEFAULT_SETTINGS, ...table.settings } })} />
           ) : (
             <SetupSettings players={stored.players} settings={stored.settings} onChange={(settings) => setStored({ ...stored, settings })} />
           )}
@@ -160,14 +163,14 @@ export function LocalParty() {
         <div className="sticky bottom-0 -mx-5 bg-linear-to-t from-bg from-70% to-transparent px-5 pt-6 pb-1">
           {step === 0 ? (
             <>
-              {!canContinue && <p className="mb-2 text-center text-sm font-semibold text-muted">Ajoute au moins {LOCAL_PARTY_LIMITS.minPlayers} joueurs.</p>}
+              {!canContinue && <p className="mb-2 text-center text-sm font-semibold text-muted">{t.setup.minPlayers(LOCAL_PARTY_LIMITS.minPlayers)}</p>}
               <Button className="w-full" disabled={!canContinue} onClick={() => setStored({ ...stored, setupStep: 1 })}>
-                Continuer <Icon name="arrowRight" />
+                {t.common.continue} <Icon name="arrowRight" />
               </Button>
             </>
           ) : (
             <Button className="w-full" disabled={!canContinue} onClick={() => startParty(stored.players, stored.settings)}>
-              C&apos;est parti · {stored.players.length} joueurs
+              {t.setup.start(stored.players.length)}
             </Button>
           )}
         </div>
@@ -184,6 +187,8 @@ export function LocalParty() {
   if (round?.gameId === "qui-suis-je") screenKey += `-${round.state.phase === "reading" ? "r" : round.state.phase}-${round.state.index}`;
   if (round?.gameId === "fais-le-deviner") screenKey += `-${round.state.phase}-${round.state.turn}`;
   if (round?.gameId === "imposteur") screenKey += `-${round.state.phase}-${round.state.revealIndex}-${round.state.roleVisible}`;
+  if (round?.gameId === "chronologie") screenKey += `-${round.state.phase === "reveal" ? "ordering" : round.state.phase}-${round.state.turnIndex}`;
+  if (round?.gameId === "la-majorite") screenKey += `-${round.state.phase}-${round.state.index}`;
 
   let content: React.ReactNode = null;
   if (party.phase === "round_intro") content = <PartyRoundIntro party={party} onStart={() => dispatch({ type: "begin_round" })} />;
@@ -205,7 +210,7 @@ export function LocalParty() {
     const nextPlayer = nextTurn ? quiz.players.find((p) => p.id === nextTurn.playerId) ?? null : null;
     content =
       quiz.phase === "handoff" ? (
-        <Handoff player={current} label={`Question ${quiz.turnIndex + 1} sur ${quiz.turns.length}`} onReady={() => dispatchQuiz({ type: "begin_turn" })} />
+        <Handoff player={current} label={t.quiz.questionOf(quiz.turnIndex + 1, quiz.turns.length)} onReady={() => dispatchQuiz({ type: "begin_turn" })} />
       ) : (
         <QuestionScreen state={quiz} remainingMs={remaining} onAnswer={(choice) => dispatchQuiz({ type: "answer", choice })} onNext={() => dispatchQuiz({ type: "next" })} nextPlayer={nextPlayer} />
       );
@@ -214,6 +219,8 @@ export function LocalParty() {
   else if (round?.gameId === "qui-suis-je") content = <WhoAmIRound state={round.state} onAction={(action) => dispatchRound({ gameId: "qui-suis-je", action })} />;
   else if (round?.gameId === "fais-le-deviner") content = <PerformRound state={round.state} remainingMs={remaining} onAction={dispatchPerform} />;
   else if (round?.gameId === "imposteur") content = <ImpostorRound state={round.state} onAction={(action) => dispatchRound({ gameId: "imposteur", action })} />;
+  else if (round?.gameId === "chronologie") content = <ChronoRound state={round.state} onAction={(action) => dispatchRound({ gameId: "chronologie", action })} />;
+  else if (round?.gameId === "la-majorite") content = <MajorityRound state={round.state} onAction={(action) => dispatchRound({ gameId: "la-majorite", action })} />;
 
   return (
     <MotionConfig reducedMotion={motionPref === "reduced" ? "always" : "user"}>

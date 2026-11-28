@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 interface TimerRingProps {
   remainingMs: number;
   totalMs: number;
@@ -19,7 +20,7 @@ export function TimerRing({ remainingMs, totalMs, paused = false, size = 78 }: T
   return (
     <div
       role="timer"
-      aria-label={paused ? `Chrono en pause, ${seconds} secondes restantes` : `${seconds} secondes restantes`}
+      aria-label={t.timer.label(seconds, paused)}
       className={`relative shrink-0 ${hurry ? "anim-hurry" : ""}`}
       style={{ width: size, height: size }}
     >
@@ -40,7 +41,7 @@ export function TimerRing({ remainingMs, totalMs, paused = false, size = 78 }: T
       </svg>
       <span aria-hidden className="absolute inset-0 flex flex-col items-center justify-center leading-none">
         <span className="font-display text-[27px] font-black tabular-nums">{seconds}</span>
-        <span className="text-[10px] font-extrabold tracking-wide text-muted">{paused ? "PAUSE" : "SEC"}</span>
+        <span className="text-[10px] font-extrabold tracking-wide text-muted">{paused ? t.timer.paused : t.timer.unit}</span>
       </span>
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/i18n";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/Button";
 import { DifficultySlider } from "@/components/ui/DifficultySlider";
@@ -13,7 +14,7 @@ import { GAME_TOKEN_COLOR } from "@/games/colors";
 import { VARIANT_LABELS } from "@/games/fais-le-deviner/setup";
 
 export function roundLabel(party: PartyState): string {
-  return party.totalRounds === null ? `Manche ${party.roundIndex + 1}` : `Manche ${party.roundIndex + 1} sur ${party.totalRounds}`;
+  return t.party.round(party.roundIndex + 1, party.totalRounds);
 }
 
 /* ─── Barre de partie ────────────────────────────────────────────────── */
@@ -25,7 +26,7 @@ export function PartyBar({ party, onMenu }: { party: PartyState; onMenu: () => v
         <div className="text-xs font-bold text-muted">{roundLabel(party)}</div>
         <div className="truncate font-display text-lg font-extrabold">{game?.meta.name ?? ""}</div>
       </div>
-      <button type="button" onClick={onMenu} aria-label="Menu de la partie" className="press inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface shadow-soft">
+      <button type="button" onClick={onMenu} aria-label={t.party.menu} className="press inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface shadow-soft">
         <Icon name="pause" strokeWidth={2.6} />
       </button>
     </header>
@@ -33,14 +34,6 @@ export function PartyBar({ party, onMenu }: { party: PartyState; onMenu: () => v
 }
 
 /* ─── Révélation du jeu de la manche ─────────────────────────────────── */
-const HOW_TO_HOLD: Record<string, string> = {
-  quiz: "Le téléphone passe de main en main, une question chacun.",
-  "info-intox": "Le téléphone reste au centre : une personne lit et valide pour tout le monde.",
-  "juste-chiffre": "Le téléphone passe de main en main : chacun écrit son chiffre en secret.",
-  "qui-suis-je": "À chaque personnage, un nouveau lecteur tient le téléphone et lit les indices.",
-  "fais-le-deviner": "Le joueur actif garde le téléphone face à lui ; les autres devinent à voix haute.",
-  imposteur: "Le téléphone passe de main en main pour découvrir son rôle en secret.",
-};
 
 export function PartyRoundIntro({ party, onStart }: { party: PartyState; onStart: () => void }) {
   const round = party.round!;
@@ -56,20 +49,20 @@ export function PartyRoundIntro({ party, onStart }: { party: PartyState; onStart
         className="mt-4 flex w-full max-w-sm flex-col items-center rounded-[32px] bg-surface px-6 py-9 shadow-soft"
       >
         <Token avatar={{ shape: game.meta.shape, color: GAME_TOKEN_COLOR[game.meta.color] }} size={84} drop delay={0.3} />
-        {isMix && <p className="mt-6 text-sm font-bold text-violet">Le hasard a choisi…</p>}
+        {isMix && <p className="mt-6 text-sm font-bold text-violet">{t.party.chance}</p>}
         <h1 id="round-title" className={`${isMix ? "mt-1" : "mt-6"} font-display text-5xl leading-none font-black tracking-[-0.04em]`}>
           {game.meta.name}
         </h1>
         {round.gameId === "fais-le-deviner" && (
-          <p className="mt-3 rounded-full bg-apricot px-4 py-1.5 text-sm font-bold text-piece-ink">Variante : {VARIANT_LABELS[round.state.variant].name}</p>
+          <p className="mt-3 rounded-full bg-apricot px-4 py-1.5 text-sm font-bold text-piece-ink">{t.party.variant(VARIANT_LABELS[round.state.variant].name)}</p>
         )}
         <p className="mt-4 text-lg leading-snug font-semibold">
           {round.gameId === "fais-le-deviner" ? VARIANT_LABELS[round.state.variant].rule : game.meta.oneLineRule}
         </p>
-        <p className="mt-3 text-sm text-muted">{HOW_TO_HOLD[game.id]}</p>
+        <p className="mt-3 text-sm text-muted">{t.party.howToHold[game.id]}</p>
       </motion.div>
       <Button className="mt-8 w-full max-w-sm" onClick={onStart} autoFocus>
-        C&apos;est parti <Icon name="arrowRight" />
+        {t.party.start} <Icon name="arrowRight" />
       </Button>
     </section>
   );
@@ -82,16 +75,16 @@ export function TeamStandings({ party }: { party: PartyState }) {
   const sorted = teams.slice().sort((a, b) => totals[b.id] - totals[a.id]);
   const best = sorted.length ? totals[sorted[0].id] : 0;
   return (
-    <ol className="flex flex-col gap-2" aria-label="Classement des équipes">
-      {sorted.map((t) => (
-        <motion.li layout key={t.id} className={`flex items-center gap-3 rounded-[22px] p-3 text-piece-ink shadow-piece ${tokenColorClass(GAME_TOKEN_COLOR[t.color])}`}>
+    <ol className="flex flex-col gap-2" aria-label={t.party.teamStandings}>
+      {sorted.map((team) => (
+        <motion.li layout key={team.id} className={`flex items-center gap-3 rounded-[22px] p-3 text-piece-ink shadow-piece ${tokenColorClass(GAME_TOKEN_COLOR[team.color])}`}>
           <span className="min-w-0 flex-1 leading-tight">
             <span className="block font-display text-lg font-extrabold">
-              {t.name} {totals[t.id] === best && best > 0 ? "· en tête" : ""}
+              {team.name} {totals[team.id] === best && best > 0 ? t.party.leading : ""}
             </span>
-            <span className="block truncate text-xs font-semibold">{t.memberIds.map((id) => party.players.find((p) => p.id === id)?.name).join(", ")}</span>
+            <span className="block truncate text-xs font-semibold">{team.memberIds.map((id) => party.players.find((p) => p.id === id)?.name).join(", ")}</span>
           </span>
-          <span className="font-display text-2xl font-black tabular-nums">{totals[t.id]}</span>
+          <span className="font-display text-2xl font-black tabular-nums">{totals[team.id]}</span>
         </motion.li>
       ))}
     </ol>
@@ -105,15 +98,15 @@ export function CollectiveScore({ party }: { party: PartyState }) {
   return (
     <div className="rounded-[24px] bg-surface p-4 shadow-soft">
       <div className="flex items-baseline justify-between">
-        <span className="text-sm font-bold">Score de la tablée</span>
+        <span className="text-sm font-bold">{t.party.tableScore}</span>
         <span className="font-display text-2xl font-black tabular-nums">
           {score} <span className="text-base text-muted">/ {max}</span>
         </span>
       </div>
-      <div className="mt-3 h-4 overflow-hidden rounded-full bg-table" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Pourcentage des points possibles">
+      <div className="mt-3 h-4 overflow-hidden rounded-full bg-table" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={t.party.tableScoreMeter}>
         <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9, ease: "easeOut" }} className="h-full rounded-full bg-violet" />
       </div>
-      <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Score collectif par manche">
+      <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t.party.perRound}>
         {perRound.map((v, i) => (
           <li key={i} className="rounded-full bg-table px-2.5 py-1 text-xs font-bold">
             {getGame(party.history[i].gameId).meta.name} · {v}
@@ -141,17 +134,16 @@ export function Intermission({ party, onNext, onEnd, onDifficulty }: Intermissio
   return (
     <section className="flex flex-1 flex-col" aria-labelledby="intermission-title">
       <p className="text-sm font-bold text-muted">
-        Fin de la manche {party.history.length}
-        {party.totalRounds !== null ? ` sur ${party.totalRounds}` : ""} · {game.meta.name}
+        {t.party.endOfRound(party.history.length, party.totalRounds, game.meta.name)}
       </p>
       <h1 id="intermission-title" className="anim-fade-up mt-2 font-display text-[30px] leading-[1.08] font-extrabold tracking-[-0.03em]">
         {party.settings.participation === "coop"
-          ? `La tablée marque ${collectiveScore(party).perRound.at(-1) ?? 0} points sur 100.`
+          ? t.party.coopRound(collectiveScore(party).perRound.at(-1) ?? 0)
           : roundWinners.length === 0
-          ? "Manche blanche : personne n'a marqué."
+          ? t.party.blankRound
           : roundWinners.length === 1
-            ? `${roundWinners[0].name} remporte la manche.`
-            : `Manche partagée : ${roundWinners.map((p) => p.name).join(", ")}.`}
+            ? t.party.roundWinner(roundWinners[0].name)
+            : t.party.sharedRound(roundWinners.map((p) => p.name))}
       </h1>
 
       {party.settings.participation === "coop" ? (
@@ -164,7 +156,7 @@ export function Intermission({ party, onNext, onEnd, onDifficulty }: Intermissio
         </div>
       ) : null}
 
-      <ol className={`mt-5 flex flex-col gap-2 ${party.settings.participation === "coop" ? "hidden" : ""}`} aria-label="Classement provisoire">
+      <ol className={`mt-5 flex flex-col gap-2 ${party.settings.participation === "coop" ? "hidden" : ""}`} aria-label={t.party.provisional}>
         {ranking.map((r) => (
           <motion.li layout key={r.player.id} className="flex items-center gap-3 rounded-[20px] bg-surface p-2.5 pr-3 shadow-soft">
             <span className="w-5 text-center text-sm font-extrabold text-muted">{r.rank}</span>
@@ -179,19 +171,19 @@ export function Intermission({ party, onNext, onEnd, onDifficulty }: Intermissio
           </motion.li>
         ))}
       </ol>
-      <p className="mt-2 px-1 text-xs text-muted">Chaque manche rapporte jusqu&apos;à 100 points : tous les jeux comptent autant.</p>
+      <p className="mt-2 px-1 text-xs text-muted">{t.party.weightHint}</p>
 
       <div className="mt-5">
         <DifficultySlider value={party.settings.difficulty} onChange={onDifficulty} compact />
-        <p className="mt-1 text-xs text-muted">Le niveau s&apos;applique dès la prochaine manche.</p>
+        <p className="mt-1 text-xs text-muted">{t.difficulty.applyNext}</p>
       </div>
 
       <div className="mt-auto flex flex-col gap-3 pt-6">
         <Button onClick={onNext} autoFocus>
-          Manche suivante <Icon name="arrowRight" />
+          {t.party.nextRound} <Icon name="arrowRight" />
         </Button>
         <Button variant="ghost" size="md" onClick={onEnd}>
-          Terminer la partie
+          {t.party.endParty}
         </Button>
       </div>
     </section>
