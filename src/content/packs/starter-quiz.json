@@ -1,0 +1,323 @@
+{
+  "id": "starter-quiz",
+  "title": "Pack de démarrage · Quiz",
+  "version": 1,
+  "status": "review",
+  "items": [
+    {
+      "id": "quiz-planete-proche-soleil", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "science", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
+      "prompt": "Quelle planète est la plus proche du Soleil ?",
+      "options": ["Mercure", "Vénus", "Mars", "La Terre"], "answerIndex": 0,
+      "explanation": "Mercure tourne en moyenne à environ 58 millions de km du Soleil.",
+      "sources": [{ "label": "Wikipédia · Mercure (planète)", "url": "https://fr.wikipedia.org/wiki/Mercure_(plan%C3%A8te)" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-pattes-araignee", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "animals", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
+      "prompt": "Combien de pattes a une araignée ?",
+      "options": ["6", "8", "10", "12"], "answerIndex": 1,
+      "explanation": "Les araignées sont des arachnides : elles ont 8 pattes, contre 6 pour les insectes.",
+      "sources": [{ "label": "Wikipédia · Araignée", "url": "https://fr.wikipedia.org/wiki/Araign%C3%A9e" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-capitale-australie", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "geography", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international",
+      "prompt": "Quelle est la capitale de l'Australie ?",
+      "options": ["Sydney", "Melbourne", "Canberra", "Perth"], "answerIndex": 2,
+      "explanation": "Sydney est la plus grande ville, mais la capitale fédérale est Canberra.",
+      "sources": [{ "label": "Wikipédia · Canberra", "url": "https://fr.wikipedia.org/wiki/Canberra" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-plus-grand-ocean", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "geography", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
+      "prompt": "Quel est le plus grand océan du monde ?",
+      "options": ["L'océan Atlantique", "L'océan Indien", "L'océan Arctique", "L'océan Pacifique"], "answerIndex": 3,
+      "explanation": "Le Pacifique couvre à lui seul environ un tiers de la surface de la Terre.",
+      "sources": [{ "label": "Wikipédia · Océan Pacifique", "url": "https://fr.wikipedia.org/wiki/Oc%C3%A9an_Pacifique" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-joueurs-football", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "sport", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
+      "prompt": "Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?",
+      "options": ["9", "10", "11", "12"], "answerIndex": 2,
+      "explanation": "Onze joueurs par équipe, gardien compris.",
+      "sources": [{ "label": "Wikipédia · Football", "url": "https://fr.wikipedia.org/wiki/Football" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-joconde-peintre", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "art", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
+      "prompt": "Qui a peint La Joconde ?",
+      "options": ["Michel-Ange", "Léonard de Vinci", "Raphaël", "Claude Monet"], "answerIndex": 1,
+      "explanation": "Léonard de Vinci l'a peinte au début du XVIe siècle. Elle est exposée au Louvre.",
+      "sources": [{ "label": "Wikipédia · La Joconde", "url": "https://fr.wikipedia.org/wiki/La_Joconde" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-photosynthese-gaz", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "science", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international",
+      "prompt": "Quel gaz les plantes absorbent-elles pour faire la photosynthèse ?",
+      "options": ["L'oxygène", "Le dioxyde de carbone", "L'azote", "L'hélium"], "answerIndex": 1,
+      "explanation": "Elles captent le dioxyde de carbone et rejettent de l'oxygène.",
+      "sources": [{ "label": "Wikipédia · Photosynthèse", "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-premiers-pas-lune", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "history", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international", "decades": ["1960s"],
+      "prompt": "En quelle année un être humain a-t-il marché sur la Lune pour la première fois ?",
+      "options": ["1959", "1969", "1975", "1981"], "answerIndex": 1,
+      "explanation": "Le 21 juillet 1969 (heure de Paris), lors de la mission Apollo 11.",
+      "sources": [{ "label": "Wikipédia · Apollo 11", "url": "https://fr.wikipedia.org/wiki/Apollo_11" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-plus-grand-mammifere", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "animals", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
+      "prompt": "Quel est le plus grand animal vivant sur Terre ?",
+      "options": ["L'éléphant d'Afrique", "La girafe", "La baleine bleue", "Le requin-baleine"], "answerIndex": 2,
+      "explanation": "La baleine bleue peut dépasser 25 mètres de long.",
+      "sources": [{ "label": "Wikipédia · Rorqual bleu", "url": "https://fr.wikipedia.org/wiki/Rorqual_bleu" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-pays-botte", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "geography", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
+      "prompt": "Quel pays a la forme d'une botte sur une carte ?",
+      "options": ["L'Espagne", "La Grèce", "Le Portugal", "L'Italie"], "answerIndex": 3,
+      "explanation": "La péninsule italienne ressemble à une botte qui donne un coup de pied à la Sicile.",
+      "sources": [{ "label": "Wikipédia · Italie", "url": "https://fr.wikipedia.org/wiki/Italie" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-cotes-hexagone", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "science", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
+      "prompt": "Combien de côtés a un hexagone ?",
+      "options": ["5", "6", "7", "8"], "answerIndex": 1,
+      "explanation": "« Hexa » veut dire six. C'est aussi le surnom de la France métropolitaine.",
+      "sources": [{ "label": "Wikipédia · Hexagone", "url": "https://fr.wikipedia.org/wiki/Hexagone" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-langue-bresil", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "geography", "difficulty": 1, "minAge": 10, "rating": "family", "scope": "international",
+      "prompt": "Quelle est la langue officielle du Brésil ?",
+      "options": ["L'espagnol", "Le portugais", "Le brésilien", "L'italien"], "answerIndex": 1,
+      "explanation": "Le Brésil est le pays qui compte le plus de lusophones au monde.",
+      "sources": [{ "label": "Wikipédia · Brésil", "url": "https://fr.wikipedia.org/wiki/Br%C3%A9sil" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-touches-piano", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "music", "difficulty": 2, "minAge": 8, "rating": "family", "scope": "international",
+      "prompt": "Combien de touches compte un piano standard moderne ?",
+      "options": ["66", "76", "88", "100"], "answerIndex": 2,
+      "explanation": "52 touches blanches et 36 noires, soit 88 au total.",
+      "sources": [{ "label": "Wikipédia · Piano", "url": "https://fr.wikipedia.org/wiki/Piano" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-plus-haute-montagne", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "geography", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
+      "prompt": "Quelle est la plus haute montagne du monde ?",
+      "options": ["Le mont Blanc", "Le Kilimandjaro", "L'Everest", "L'Aconcagua"], "answerIndex": 2,
+      "explanation": "L'Everest culmine à environ 8 849 mètres, dans l'Himalaya.",
+      "sources": [{ "label": "Wikipédia · Everest", "url": "https://fr.wikipedia.org/wiki/Everest" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-metal-liquide", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "science", "difficulty": 2, "minAge": 12, "rating": "family", "scope": "international",
+      "prompt": "Quel métal est liquide à température ambiante ?",
+      "options": ["Le mercure", "Le plomb", "L'aluminium", "Le zinc"], "answerIndex": 0,
+      "explanation": "Le mercure fond à environ −39 °C : il est liquide dans une pièce chauffée.",
+      "sources": [{ "label": "Wikipédia · Mercure (chimie)", "url": "https://fr.wikipedia.org/wiki/Mercure_(chimie)" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-chute-mur-berlin", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "history", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international", "decades": ["1980s"],
+      "prompt": "En quelle année le mur de Berlin est-il tombé ?",
+      "options": ["1979", "1985", "1989", "1993"], "answerIndex": 2,
+      "explanation": "Le 9 novembre 1989, les Berlinois ont commencé à franchir librement le mur.",
+      "sources": [{ "label": "Wikipédia · Chute du mur de Berlin", "url": "https://fr.wikipedia.org/wiki/Chute_du_mur_de_Berlin" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-bebe-grenouille", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "animals", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
+      "prompt": "Comment appelle-t-on le bébé de la grenouille ?",
+      "options": ["Le têtard", "Le grenouillon", "L'alevin", "Le poussin"], "answerIndex": 0,
+      "explanation": "Le têtard vit dans l'eau et respire avec des branchies avant de devenir grenouille.",
+      "sources": [{ "label": "Wikipédia · Têtard", "url": "https://fr.wikipedia.org/wiki/T%C3%AAtard" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-symbole-or", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "science", "difficulty": 3, "minAge": 12, "rating": "family", "scope": "international",
+      "prompt": "Quel est le symbole chimique de l'or ?",
+      "options": ["Or", "Go", "Au", "Ag"], "answerIndex": 2,
+      "explanation": "Au vient du latin « aurum ». Ag est le symbole de l'argent.",
+      "sources": [{ "label": "Wikipédia · Or", "url": "https://fr.wikipedia.org/wiki/Or" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-annee-bissextile", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "culture", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
+      "prompt": "Combien de jours compte une année bissextile ?",
+      "options": ["364", "365", "366", "367"], "answerIndex": 2,
+      "explanation": "On ajoute un 29 février, environ tous les quatre ans.",
+      "sources": [{ "label": "Wikipédia · Année bissextile", "url": "https://fr.wikipedia.org/wiki/Ann%C3%A9e_bissextile" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-game-boy-fabricant", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "videogames", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international", "decades": ["1980s", "1990s"],
+      "prompt": "Quelle entreprise japonaise a créé la console portable Game Boy ?",
+      "options": ["Sony", "Sega", "Nintendo", "Atari"], "answerIndex": 2,
+      "explanation": "La Game Boy est sortie en 1989 au Japon.",
+      "sources": [{ "label": "Wikipédia · Game Boy", "url": "https://fr.wikipedia.org/wiki/Game_Boy" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-course-24-heures", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "motorsport", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "fr",
+      "prompt": "Quelle célèbre course automobile dure 24 heures dans la Sarthe ?",
+      "options": ["Le Rallye Monte-Carlo", "Les 24 Heures du Mans", "Le Grand Prix de Pau", "Le Bol d'or"], "answerIndex": 1,
+      "explanation": "Créée en 1923, elle se court sur le circuit des 24 Heures, au Mans.",
+      "sources": [{ "label": "Wikipédia · 24 Heures du Mans", "url": "https://fr.wikipedia.org/wiki/24_Heures_du_Mans" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-coupe-monde-2018", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "sport", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "fr", "decades": ["2010s"],
+      "prompt": "Quel pays a remporté la Coupe du monde de football 2018 ?",
+      "options": ["La Croatie", "Le Brésil", "L'Allemagne", "La France"], "answerIndex": 3,
+      "explanation": "La France a battu la Croatie 4 à 2 en finale, à Moscou.",
+      "sources": [{ "label": "Wikipédia · Coupe du monde de football 2018", "url": "https://fr.wikipedia.org/wiki/Coupe_du_monde_de_football_2018" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-roi-lion-simba", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "animation", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international", "decades": ["1990s"],
+      "prompt": "Dans quel film d'animation suit-on le lionceau Simba ?",
+      "options": ["Le Livre de la jungle", "Le Roi lion", "Madagascar", "Tarzan"], "answerIndex": 1,
+      "explanation": "Le film d'animation est sorti en 1994.",
+      "sources": [{ "label": "Wikipédia · Le Roi lion", "url": "https://fr.wikipedia.org/wiki/Le_Roi_lion" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-plus-long-fleuve-france", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "geography", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "fr",
+      "prompt": "Quel est le plus long fleuve de France ?",
+      "options": ["La Seine", "Le Rhône", "La Loire", "La Garonne"], "answerIndex": 2,
+      "explanation": "La Loire mesure environ 1 000 km, entièrement en France.",
+      "sources": [{ "label": "Wikipédia · Loire (fleuve)", "url": "https://fr.wikipedia.org/wiki/Loire_(fleuve)" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-cordes-guitare", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "music", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
+      "prompt": "Combien de cordes a une guitare classique ?",
+      "options": ["4", "5", "6", "8"], "answerIndex": 2,
+      "explanation": "Six cordes, accordées du grave à l'aigu : mi, la, ré, sol, si, mi.",
+      "sources": [{ "label": "Wikipédia · Guitare classique", "url": "https://fr.wikipedia.org/wiki/Guitare_classique" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-organe-sang", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "science", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
+      "prompt": "Quel organe pompe le sang dans tout le corps ?",
+      "options": ["Les poumons", "Le cœur", "Le foie", "L'estomac"], "answerIndex": 1,
+      "explanation": "Le cœur bat en moyenne 60 à 100 fois par minute au repos chez l'adulte.",
+      "sources": [{ "label": "Wikipédia · Cœur", "url": "https://fr.wikipedia.org/wiki/C%C5%93ur" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-gutenberg-invention", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "history", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international",
+      "prompt": "Quelle invention a rendu Gutenberg célèbre vers 1450 ?",
+      "options": ["La boussole", "L'imprimerie à caractères mobiles", "Le télescope", "L'horloge mécanique"], "answerIndex": 1,
+      "explanation": "Son procédé a permis d'imprimer des livres bien plus vite qu'à la main.",
+      "sources": [{ "label": "Wikipédia · Johannes Gutenberg", "url": "https://fr.wikipedia.org/wiki/Johannes_Gutenberg" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-ville-lumiere", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "culture", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "fr",
+      "prompt": "Quelle ville surnomme-t-on « la Ville Lumière » ?",
+      "options": ["Lyon", "Paris", "Marseille", "Bruxelles"], "answerIndex": 1,
+      "explanation": "Paris doit ce surnom à son rôle culturel et à son éclairage public précoce.",
+      "sources": [{ "label": "Wikipédia · Paris", "url": "https://fr.wikipedia.org/wiki/Paris" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-www-signification", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "internet", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international", "decades": ["1990s"],
+      "prompt": "Que signifie « www » au début de nombreuses adresses web ?",
+      "options": ["World Wide Web", "Web Without Wires", "World Web Window", "Wide Web Work"], "answerIndex": 0,
+      "explanation": "Le World Wide Web a été inventé au CERN au tournant des années 1990.",
+      "sources": [{ "label": "Wikipédia · World Wide Web", "url": "https://fr.wikipedia.org/wiki/World_Wide_Web" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-lumiere-soleil-terre", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "science", "difficulty": 3, "minAge": 10, "rating": "family", "scope": "international",
+      "prompt": "Combien de temps met la lumière du Soleil pour arriver jusqu'à la Terre ?",
+      "options": ["Environ 8 secondes", "Environ 8 minutes", "Environ 8 heures", "Environ 8 jours"], "answerIndex": 1,
+      "explanation": "Environ 8 minutes et 20 secondes, pour parcourir près de 150 millions de km.",
+      "sources": [{ "label": "Wikipédia · Unité astronomique", "url": "https://fr.wikipedia.org/wiki/Unit%C3%A9_astronomique" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "quiz-kangourou-poche", "game": "quiz", "kind": "single", "language": "fr",
+      "category": "animals", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
+      "prompt": "Quel animal d'Australie se déplace en faisant de grands bonds ?",
+      "options": ["Le koala", "Le kangourou", "L'ornithorynque", "Le dingo"], "answerIndex": 1,
+      "explanation": "Le kangourou se déplace en sautant sur ses puissantes pattes arrière.",
+      "sources": [{ "label": "Wikipédia · Kangourou", "url": "https://fr.wikipedia.org/wiki/Kangourou" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "vf-chauves-souris-mammiferes", "game": "quiz", "kind": "truefalse", "language": "fr",
+      "category": "animals", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
+      "prompt": "Vrai ou faux : les chauves-souris sont des mammifères.",
+      "options": ["Vrai", "Faux"], "answerIndex": 0,
+      "explanation": "Vrai. Ce sont même les seuls mammifères capables de vraiment voler.",
+      "sources": [{ "label": "Wikipédia · Chiroptera", "url": "https://fr.wikipedia.org/wiki/Chiroptera" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "vf-muraille-chine-lune", "game": "quiz", "kind": "truefalse", "language": "fr",
+      "category": "culture", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international",
+      "prompt": "Vrai ou faux : on voit la Grande Muraille de Chine à l'œil nu depuis la Lune.",
+      "options": ["Vrai", "Faux"], "answerIndex": 1,
+      "explanation": "Faux. C'est une idée reçue : elle est bien trop étroite pour être vue de si loin.",
+      "sources": [{ "label": "Wikipédia · Grande Muraille", "url": "https://fr.wikipedia.org/wiki/Grande_Muraille" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "vf-soleil-etoile", "game": "quiz", "kind": "truefalse", "language": "fr",
+      "category": "science", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
+      "prompt": "Vrai ou faux : le Soleil est une étoile.",
+      "options": ["Vrai", "Faux"], "answerIndex": 0,
+      "explanation": "Vrai. C'est l'étoile la plus proche de nous.",
+      "sources": [{ "label": "Wikipédia · Soleil", "url": "https://fr.wikipedia.org/wiki/Soleil" }],
+      "review": { "status": "review" }
+    },
+    {
+      "id": "vf-poisson-rouge-memoire", "game": "quiz", "kind": "truefalse", "language": "fr",
+      "category": "animals", "difficulty": 2, "minAge": 8, "rating": "family", "scope": "international",
+      "prompt": "Vrai ou faux : un poisson rouge oublie tout au bout de trois secondes.",
+      "options": ["Vrai", "Faux"], "answerIndex": 1,
+      "explanation": "Faux. Des expériences montrent qu'il peut retenir des informations pendant des semaines, voire des mois.",
+      "sources": [{ "label": "Wikipédia · Poisson rouge", "url": "https://fr.wikipedia.org/wiki/Poisson_rouge" }],
+      "review": { "status": "review" }
+    }
+  ]
+}

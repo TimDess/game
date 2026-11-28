@@ -9,7 +9,10 @@
   - Résultats : podium en **jauges** qui se remplissent (celle du gagnant est pleine).
   - Logo : 3 pistes simples en cours de choix (pièces lancées, lettres en vrac, jeton monogramme).
   - Prototypes : canevas privé claude.ai, jetable, hors dépôt.
-- Aucun code applicatif n'existe encore.
+- **Phase 1 livrée (28/11/2026)** : projet Next.js 16 en place. Quiz local « chacun son tour » sur un seul téléphone, accueil, ludothèque, réglages (thème clair/sombre/auto sans flash, animations réduites, grande taille de texte). 34 tests unitaires + 8 tests end-to-end au vert. Voir `docs/ARCHITECTURE.md` et `docs/GAME_ENGINE.md`.
+- Pack de démarrage : 35 questions sourcées, au statut `review` (relecture humaine à faire).
+- Logo retenu : piste 2 « le joyeux mélange » (lettres de « bazar » en vrac), composant `src/components/ui/Logo.tsx`.
+- Podium des résultats : colonnes façon B (pas de jauges).
 - Document de référence : `docs/PHASE_0_CADRAGE.md`. Suivi : `docs/ROADMAP.md`.
 - Nom de travail **provisoire** : « Grand Bazar ». Tim veut un nom parlant et fun dans l'esprit « Un joyeux mélange » ou « Grand Bazar » (Plouf a été écarté). Le nom devra vivre uniquement dans `src/config/app.ts` (jamais en dur ailleurs).
 
@@ -17,9 +20,16 @@
 
 Une boîte de jeux de société sur téléphone qui compose une soirée selon les personnes autour de la table. Elle est intergénérationnelle (de 6 à plus de 71 ans), gratuite, sans pub ni alcool, et jouable sans compte. Le mode **Mix** (enchaînement automatique de jeux variés) est le cœur du produit. Supports : un téléphone partagé, chacun son téléphone, à distance, et plus tard un écran complémentaire.
 
-## Stack prévue (à revérifier à l'installation)
+## Stack
 
-Next.js 16 (App Router), React 19, TypeScript strict, Tailwind 4, Motion, Zod 4, Supabase (Postgres, Auth, Realtime, Storage), idb, Serwist (PWA), Vitest, Playwright, Vercel.
+Installée : Next.js 16.4 (App Router, `cacheComponents`), React 19.3, TypeScript strict, Tailwind 4.3, Motion 14, Zod 4, Fontsource (Figtree, Gabarito), Vitest 5, Playwright 1.63 (aligné sur le Chromium préinstallé, `/opt/pw-browsers`).
+Prévue : Supabase (Phase 4), idb + Serwist (Phase 9), Vercel.
+
+**Attention Next 16** : lire `node_modules/next/dist/docs/` avant d'utiliser une API (voir AGENTS.md). Pas de `Date.now()` dans le rendu d'un composant client pré-rendu (erreur de build) : lire l'heure dans un effet.
+
+## Commandes
+
+`npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck` · `npm test` · `npm run e2e` (serveur de prod sur le port 3100 ; tuer tout `next-server` resté actif avant de relancer, sinon Playwright réutilise un serveur périmé).
 
 ## Décisions structurantes (validées le 28/11/2026)
 

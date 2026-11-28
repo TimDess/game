@@ -7,9 +7,9 @@ Principe : chaque phase livre une **tranche verticale utilisable** (interface, l
 
 | Phase | Contenu | Critère de sortie | Statut |
 |---|---|---|---|
-| **0. Cadrage** | Vision, risques, naming, DA, UX, architecture, modèle de données, stratégies | Décisions D1 à D4 validées (voir `PHASE_0_CADRAGE.md` §22) | ✅ D2 à D4 validées le 28/11 (D1 = choix de la DA, en cours) |
-| **0 bis. Prototypes DA** | 3 directions × 6 écrans, mobile, clair et sombre, jetables | Direction artistique choisie | 🟨 C retenue (+ simplicité et halo de B), v2 livrée ; logo à choisir |
-| **1. Fondations et quiz local** | Next.js, TS strict, Tailwind, tokens, thèmes clair/sombre/auto sans flash, navigation, accueil, `config/app.ts`, i18n, registre des jeux, moteur `core` + mécanique `answer`, parcours « Un téléphone », gestion des joueurs, **Quiz complet**, résultats, tests unitaires, CI, premier déploiement Vercel Preview | 2 à 4 joueurs terminent une vraie partie de quiz sur un téléphone et voient un classement | ⬜ |
+| **0. Cadrage** | Vision, risques, naming, DA, UX, architecture, modèle de données, stratégies | Décisions D1 à D4 validées (voir `PHASE_0_CADRAGE.md` §22) | ✅ |
+| **0 bis. Prototypes DA** | 3 directions × 6 écrans, mobile, clair et sombre, jetables | Direction artistique choisie | ✅ C « Pièces » + simplicité et halo de B ; logo 2 « joyeux mélange » |
+| **1. Fondations et quiz local** | Next.js, TS strict, Tailwind, tokens, thèmes clair/sombre/auto sans flash, navigation, accueil, `config/app.ts`, i18n, registre des jeux, moteur `core` + mécanique `answer`, parcours « Un téléphone », gestion des joueurs, **Quiz complet**, résultats, tests unitaires, CI, premier déploiement Vercel Preview | 2 à 4 joueurs terminent une vraie partie de quiz sur un téléphone et voient un classement | ✅ vérifié par tests e2e (3 joueurs) ; déploiement Vercel en attente du compte |
 | **2. Moteur local et Mix** | Machine à états de session, chronos, tours, équipes, coop, normalisation, file d'équité, compositeur Mix (rapide/standard), transitions animées, jeux : Info ou intox, Juste chiffre, Fais-le deviner (3 variantes), Qui suis-je ?, Imposteur (écran de passage). **Spike Realtime** (preuve de concept jetable) | Une partie Mix locale enchaîne 6 formats sans accroc, et le spike valide le flux action → broadcast → reconnexion | ⬜ |
 | **3. Contenus et générations** | Schémas Zod des contenus, pipeline JSON → validation, catégories visuelles, tranches d'âge, classification, stratégies générationnelles, tablées favorites (locales), bibliothèque initiale (premier lot vérifié), Chronologie, La majorité | Une partie composée pour 3 générations respecte les âges et diversifie les décennies (test automatisé + test réel) | ⬜ |
 | **4. Supabase et comptes** | Projets dev/prod, migrations, Auth (email, confirmation, reset, suppression), profils, préférences, RLS + tests pgTAP, invités anonymes, historique élémentaire, import des contenus en base, administration minimale | Un compte retrouve ses données après reconnexion, et les invités jouent sans compte | ⬜ |
@@ -22,3 +22,9 @@ Principe : chaque phase livre une **tranche verticale utilisable** (interface, l
 | **11. Production** | Audits (a11y, perfs, RLS, contenus, droits médias, âge), domaine, bêta privée | Bêta privée avec de vrais groupes | ⬜ |
 
 **En continu :** production éditoriale (objectifs §115 du brief), tests visuels sur mobile compact, standard, tablette et desktop, en clair et en sombre.
+
+## Reste à faire hors code (Phase 1)
+
+- Créer le compte Vercel et importer le dépôt (Tim, guidé pas à pas).
+- Relecture humaine des 35 questions du pack de démarrage.
+- Écart assumé : les textes de l'interface sont en français dans les composants. Leur extraction vers un dictionnaire (i18n) est reportée à la Phase 3.
