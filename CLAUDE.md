@@ -1,0 +1,61 @@
+# CLAUDE.md : mémoire de travail
+
+## État actuel
+
+- **Phase 0 validée par Tim (28/11/2026)** : 9 mécaniques, ordre local → multijoueur, Vercel (hébergement) + Supabase (comptes et backend).
+- **Direction artistique retenue : C « Pièces »** (jeu de société premium, pions et jetons, animations physiques à ressort), enrichie de la simplicité d'usage de B (création en assistant 3 étapes, gros boutons) et de son halo en dégradé d'arrière-plan.
+  - Typo v2 : **Gabarito** (titres, logo, chiffres) + **Figtree** (texte). Fraunces et Plus Jakarta abandonnées (avis de Tim).
+  - Chrono : anneau de progression + secondes en chiffres (les points n'étaient pas lisibles comme un chrono).
+  - Résultats : podium en **jauges** qui se remplissent (celle du gagnant est pleine).
+  - Logo : 3 pistes simples en cours de choix (pièces lancées, lettres en vrac, jeton monogramme).
+  - Prototypes : canevas privé claude.ai, jetable, hors dépôt.
+- **Phase 1 livrée (28/11/2026)** : projet Next.js 16 en place. Quiz local « chacun son tour » sur un seul téléphone, accueil, ludothèque, réglages (thème clair/sombre/auto sans flash, animations réduites, grande taille de texte). 34 tests unitaires + 8 tests end-to-end au vert. Voir `docs/ARCHITECTURE.md` et `docs/GAME_ENGINE.md`.
+- Pack de démarrage : 35 questions sourcées, au statut `review` (relecture humaine à faire).
+- Logo retenu : piste 2 « le joyeux mélange » (lettres de « bazar » en vrac), composant `src/components/ui/Logo.tsx`.
+- Podium des résultats : colonnes façon B (pas de jauges).
+- Document de référence : `docs/PHASE_0_CADRAGE.md`. Suivi : `docs/ROADMAP.md`.
+- Nom de travail **provisoire** : « Grand Bazar ». Tim veut un nom parlant et fun dans l'esprit « Un joyeux mélange » ou « Grand Bazar » (Plouf a été écarté). Le nom devra vivre uniquement dans `src/config/app.ts` (jamais en dur ailleurs).
+
+## Vision (résumé)
+
+Une boîte de jeux de société sur téléphone qui compose une soirée selon les personnes autour de la table. Elle est intergénérationnelle (de 6 à plus de 71 ans), gratuite, sans pub ni alcool, et jouable sans compte. Le mode **Mix** (enchaînement automatique de jeux variés) est le cœur du produit. Supports : un téléphone partagé, chacun son téléphone, à distance, et plus tard un écran complémentaire.
+
+## Stack
+
+Installée : Next.js 16.4 (App Router, `cacheComponents`), React 19.3, TypeScript strict, Tailwind 4.3, Motion 14, Zod 4, Fontsource (Figtree, Gabarito), Vitest 5, Playwright 1.63 (aligné sur le Chromium préinstallé, `/opt/pw-browsers`).
+Prévue : Supabase (Phase 4), idb + Serwist (Phase 9), Vercel.
+
+**Attention Next 16** : lire `node_modules/next/dist/docs/` avant d'utiliser une API (voir AGENTS.md). Pas de `Date.now()` dans le rendu d'un composant client pré-rendu (erreur de build) : lire l'heure dans un effet.
+
+## Commandes
+
+`npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck` · `npm test` · `npm run e2e` (serveur de prod sur le port 3100 ; tuer tout `next-server` resté actif avant de relancer, sinon Playwright réutilise un serveur périmé).
+
+## Décisions structurantes (validées le 28/11/2026)
+
+1. **9 mécaniques** (`answer`, `estimate`, `order`, `reveal`, `perform`, `deduce`, `write-vote`, `poll`, `draw`). Les jeux sont des déclinaisons de ces mécaniques.
+2. **Moteur pur** dans `src/engine` : reducers déterministes (temps et rng injectés), sans React ni réseau. Le même code sert au LocalRuntime (appareil) et au RemoteRuntime (serveur).
+3. **Le serveur fait autorité en multijoueur** : Route Handlers Next.js, transaction Postgres avec `state_version`, puis Realtime Broadcast vers des canaux privés (vue publique et vue par joueur). Postgres est la source de vérité.
+4. **Chronos** : `phase_deadline_at` côté serveur, transitions « paresseuses » idempotentes déclenchées par les clients, aucune écriture par seconde.
+5. **Projections public / privé / secret** : un client ne reçoit jamais plus que sa vue. `round_secrets` est accessible au serveur uniquement.
+6. **Invités** : authentification anonyme Supabase (identité technique, sans email).
+7. **Blind test** : mode DJ (l'organisateur joue depuis son propre service), Reconnais le son (sons originaux ou CC0), YouTube seulement pendant la révélation. Aucun contournement des lecteurs tiers.
+
+## Règles non négociables
+
+- Pas de secrets dans Git, dans les logs ou dans le navigateur. Pas de clé serveur côté client.
+- Les mots de passe sont gérés uniquement par Supabase Auth.
+- RLS sur toutes les tables exposées, et les actions sensibles sont validées côté serveur.
+- Ne jamais présenter une fonctionnalité comme faite si elle n'a pas été vérifiée. Pas de faux boutons, pas de fausses stats. Les données de démo sont identifiées comme telles.
+- After Dark est désactivé par défaut et bloqué dès qu'un mineur ou un âge inconnu est présent.
+- Contenus originaux uniquement. Les faits doivent avoir une source et une date de vérification.
+- Accessibilité : contraste AA, focus visible, alternatives au glisser-déposer, `prefers-reduced-motion`, chronos désactivables.
+
+## Workflow Git
+
+- Branche de travail : `claude/digital-board-games-app-szmzij`. Commits conventionnels (`feat:`, `fix:`, `docs:`…).
+- Pas de PR, de merge, de déploiement en production ni d'opération destructive sans l'accord de Tim.
+
+## Collaboration
+
+Tim (communication, DA, UX) n'est pas développeur expert. Il faut lui expliquer les choix techniques importants (options, recommandation, conséquences) et lui demander son accord sur le design, le nom, l'architecture, les coûts, la prod et les services externes. Après chaque étape : ce qui a été fait, ce qui a été testé, comment tester, les limites restantes, la mise à jour de la documentation et la suite proposée.
