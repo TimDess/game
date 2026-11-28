@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: { default: APP.name, template: `%s · ${APP.name}` },
   description: APP.description,
   applicationName: APP.name,
+  // Écran d'accueil iOS : nom affiché et ouverture plein écran, sans la barre de Safari.
+  appleWebApp: { capable: true, title: APP.name, statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
