@@ -16,6 +16,9 @@ const TITLES: Record<GameId, string> = {
   quiz: "Tête bien pleine",
   "info-intox": "Détecteur d'intox",
   "juste-chiffre": "Le compas dans l'œil",
+  "qui-suis-je": "Le flair",
+  "fais-le-deviner": "Le comédien",
+  imposteur: "Le stratège",
 };
 
 export function computePartyAwards(state: PartyState): PartyAward[] {

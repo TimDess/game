@@ -13,8 +13,9 @@ interface Props {
   onAction: (action: EstimateAction) => void;
 }
 
-export function formatNumber(value: number, decimals: number): string {
-  return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: decimals }).format(value);
+export function formatNumber(value: number, decimals: number, unit?: string): string {
+  // Pas de séparateur de milliers pour une année (« 1995 », pas « 1 995 »).
+  return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: decimals, useGrouping: unit !== "année" }).format(value);
 }
 
 /** Lit une saisie française : espaces ignorés, virgule acceptée. */
@@ -66,7 +67,7 @@ function EstimateInput({ state, onAction, playerName }: Props & { playerName: st
   function submit(e: FormEvent) {
     e.preventDefault();
     if (parsed === null) return setError("Écris un nombre.");
-    if (parsed < q.min || parsed > q.max) return setError(`Entre ${formatNumber(q.min, q.decimals)} et ${formatNumber(q.max, q.decimals)}.`);
+    if (parsed < q.min || parsed > q.max) return setError(`Entre ${formatNumber(q.min, q.decimals, q.unit)} et ${formatNumber(q.max, q.decimals, q.unit)}.`);
     onAction({ type: "submit", value: parsed });
   }
 
@@ -108,8 +109,8 @@ function EstimateInput({ state, onAction, playerName }: Props & { playerName: st
         className="mt-4 h-11 w-full cursor-pointer accent-(--violet)"
       />
       <div aria-hidden className="flex justify-between text-xs font-semibold text-muted">
-        <span>{formatNumber(q.min, q.decimals)}</span>
-        <span>{formatNumber(q.max, q.decimals)}</span>
+        <span>{formatNumber(q.min, q.decimals, q.unit)}</span>
+        <span>{formatNumber(q.max, q.decimals, q.unit)}</span>
       </div>
       <p role="status" className="mt-2 min-h-5 text-sm font-semibold">
         {error}
@@ -138,7 +139,7 @@ function EstimateReveal({ state, onAction }: Props) {
       >
         <p className="text-sm font-bold">La bonne réponse</p>
         <h1 id="estimate-answer" className="font-display text-5xl leading-none font-black tracking-[-0.03em] tabular-nums">
-          {formatNumber(q.answer, q.decimals)} <span className="text-2xl">{q.unit}</span>
+          {formatNumber(q.answer, q.decimals, q.unit)} <span className="text-2xl">{q.unit}</span>
         </h1>
         {q.explanation && <p className="mt-2 text-[15px] leading-relaxed">{q.explanation}</p>}
       </motion.div>
@@ -159,10 +160,10 @@ function EstimateReveal({ state, onAction }: Props) {
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block truncate font-bold">{p.name}</span>
                 <span className="block text-xs text-muted">
-                  {r.distance === 0 ? "Pile poil !" : `À ${formatNumber(r.distance, q.decimals)} ${q.unit}`}
+                  {r.distance === 0 ? "Pile poil !" : `À ${formatNumber(r.distance, q.decimals, q.unit)} ${q.unit}`}
                 </span>
               </span>
-              <span className="font-display font-extrabold tabular-nums">{formatNumber(r.guess, q.decimals)}</span>
+              <span className="font-display font-extrabold tabular-nums">{formatNumber(r.guess, q.decimals, q.unit)}</span>
               {r.points > 0 && <span className="rounded-full bg-violet px-2 py-0.5 text-xs font-extrabold text-on-violet">+{r.points}</span>}
             </motion.li>
           );

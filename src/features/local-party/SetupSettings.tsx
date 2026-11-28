@@ -2,15 +2,15 @@
 
 import { DifficultySlider } from "@/components/ui/DifficultySlider";
 import { Segmented } from "@/components/ui/Pill";
-import { Token } from "@/components/ui/Token";
-import type { GameId } from "@/engine/core/types";
+import { Token, tokenColorClass } from "@/components/ui/Token";
+import type { GameId, Player } from "@/engine/core/types";
 import { compatibleGames, FORMAT_ROUNDS, type PartyFormat } from "@/engine/mix/compose";
-import type { PartySettings } from "@/games/party";
+import { buildTeams, MIN_TEAM_PLAYERS, type Participation, type PartySettings } from "@/games/party";
 import { GAME_LIST } from "@/games/registry";
 import { GAME_TOKEN_COLOR } from "@/games/colors";
 
 interface Props {
-  playerCount: number;
+  players: Player[];
   settings: PartySettings;
   onChange: (settings: PartySettings) => void;
 }
@@ -18,7 +18,10 @@ interface Props {
 
 const FORMAT_LABEL: Record<PartyFormat, string> = { quick: "Rapide", standard: "Standard", evening: "Soirée", free: "Libre" };
 
-export function SetupSettings({ playerCount, settings, onChange }: Props) {
+export function SetupSettings({ players, settings, onChange }: Props) {
+  const playerCount = players.length;
+  const participation: Participation = settings.participation ?? "solo";
+  const teams = participation === "teams" ? buildTeams(players) : [];
   const games = compatibleGames(
     GAME_LIST.map((g) => ({ id: g.id, family: g.meta.family, players: g.capabilities.players, supports: g.capabilities.supports })),
     playerCount,
@@ -102,6 +105,38 @@ export function SetupSettings({ playerCount, settings, onChange }: Props) {
             onChange={(v) => onChange({ ...settings, timerSeconds: v === "off" ? null : Number(v) })}
           />
         </>
+      )}
+
+      <h2 className="mt-5 mb-2 text-sm font-bold">Comment on compte ?</h2>
+      <Segmented
+        label="Comment on compte ?"
+        value={participation}
+        options={[
+          { value: "solo", label: "Individuel" },
+          { value: "teams", label: "En équipes" },
+          { value: "coop", label: "Tous ensemble" },
+        ]}
+        onChange={(v) => onChange({ ...settings, participation: v })}
+      />
+      {participation === "coop" && (
+        <p className="mt-2 px-2 text-sm text-muted">Pas de gagnant : toute la tablée additionne ses points pour battre son record.</p>
+      )}
+      {participation === "teams" && playerCount < MIN_TEAM_PLAYERS && (
+        <p className="mt-2 px-2 text-sm font-semibold">Il faut au moins {MIN_TEAM_PLAYERS} joueurs pour jouer en équipes : la partie se jouera chacun pour soi.</p>
+      )}
+      {teams.length > 0 && (
+        <ul className="mt-3 flex flex-col gap-2" aria-label="Équipes">
+          {teams.map((t) => (
+            <li key={t.id} className="flex items-center gap-3 rounded-[20px] bg-surface p-3 shadow-soft">
+              <span aria-hidden className={`${tokenColorClass(GAME_TOKEN_COLOR[t.color])} size-4 shrink-0 rotate-45 rounded-[4px]`} />
+              <span className="font-display font-extrabold">{t.name}</span>
+              <span className="min-w-0 flex-1 truncate text-right text-sm text-muted">
+                {t.memberIds.map((id) => players.find((p) => p.id === id)?.name).join(", ")}
+              </span>
+            </li>
+          ))}
+          <li className="px-2 text-xs text-muted">Équipes équilibrées automatiquement entre les générations.</li>
+        </ul>
       )}
 
       <div className="mt-6 rounded-[22px] bg-table p-4 text-sm leading-relaxed">

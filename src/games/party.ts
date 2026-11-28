@@ -1,4 +1,5 @@
 import type { DifficultyLevel } from "@/content/select";
+import { bandMinAge } from "@/engine/core/age";
 import { createRng } from "@/engine/core/rng";
 import type { ActionContext, GameId, Player, PlayerId, ReduceResult } from "@/engine/core/types";
 import { compatibleGames, FORMAT_ROUNDS, pickNextGame, type MixCandidate, type PartyFormat } from "@/engine/mix/compose";
@@ -11,11 +12,51 @@ import { createRound, isRoundFinished, reduceRound, roundContentIds, roundMaxSco
  * entre deux manches sans toucher à la manche en cours.
  */
 
+export type Participation = "solo" | "teams" | "coop";
+
 export interface PartySettings {
   mode: "mix" | GameId;
   format: PartyFormat;
   difficulty: DifficultyLevel;
   timerSeconds: number | null;
+  /** Individuel, en équipes, ou tous ensemble contre le jeu. Absent = individuel. */
+  participation?: Participation;
+}
+
+export interface Team {
+  id: string;
+  name: string;
+  color: "violet" | "apricot" | "sage";
+  memberIds: PlayerId[];
+}
+
+const TEAM_PRESETS: Omit<Team, "memberIds">[] = [
+  { id: "t1", name: "Les Comètes", color: "violet" },
+  { id: "t2", name: "Les Lucioles", color: "apricot" },
+  { id: "t3", name: "Les Pirates", color: "sage" },
+];
+
+/** Minimum de joueurs pour jouer en équipes (au moins 2 par équipe). */
+export const MIN_TEAM_PLAYERS = 4;
+
+/**
+ * Équipes équilibrées par génération : on trie par âge puis on distribue en « serpent »
+ * (1-2-2-1…), pour que chaque équipe mélange petits et grands. Déterministe.
+ */
+export function buildTeams(players: readonly Player[]): Team[] {
+  if (players.length < MIN_TEAM_PLAYERS) return [];
+  const count = players.length >= 9 ? 3 : 2;
+  const sorted = players
+    .map((p, index) => ({ p, index }))
+    .sort((a, b) => bandMinAge(a.p.ageBand) - bandMinAge(b.p.ageBand) || a.index - b.index)
+    .map((x) => x.p);
+  const teams = TEAM_PRESETS.slice(0, count).map((t) => ({ ...t, memberIds: [] as PlayerId[] }));
+  sorted.forEach((p, i) => {
+    const lap = Math.floor(i / count);
+    const slot = i % count;
+    teams[lap % 2 === 0 ? slot : count - 1 - slot].memberIds.push(p.id);
+  });
+  return teams;
 }
 
 export interface RoundRecord {
@@ -40,6 +81,7 @@ export interface PartyState {
   history: RoundRecord[];
   totals: Record<PlayerId, number>;
   usedIds: string[];
+  teams: Team[];
 }
 
 export type PartyAction =
@@ -104,7 +146,28 @@ export function createParty(input: { players: Player[]; settings: PartySettings;
     round,
     totals,
     usedIds: round ? roundContentIds(round) : [],
+    teams: input.settings.participation === "teams" ? buildTeams(input.players) : [],
   };
+}
+
+/** Score d'équipe par manche = moyenne de ses membres (une grande équipe n'est pas avantagée). */
+export function teamTotals(state: Pick<PartyState, "teams" | "history">): Record<string, number> {
+  const totals: Record<string, number> = {};
+  state.teams.forEach((t) => {
+    totals[t.id] = state.history.reduce((sum, h) => {
+      const avg = t.memberIds.reduce((s2, id) => s2 + (h.normalized[id] ?? 0), 0) / Math.max(1, t.memberIds.length);
+      return sum + Math.round(avg);
+    }, 0);
+  });
+  return totals;
+}
+
+/** Mode coopératif : score de la tablée = moyenne de tous les joueurs, manche par manche. */
+export function collectiveScore(state: Pick<PartyState, "players" | "history">): { score: number; max: number; perRound: number[] } {
+  const perRound = state.history.map((h) =>
+    Math.round(state.players.reduce((sum, p) => sum + (h.normalized[p.id] ?? 0), 0) / Math.max(1, state.players.length)),
+  );
+  return { score: perRound.reduce((a, b) => a + b, 0), max: state.history.length * 100, perRound };
 }
 
 const ok = (state: PartyState): ReduceResult<PartyState> => ({ ok: true, state: { ...state, version: state.version + 1 } });

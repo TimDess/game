@@ -6,7 +6,7 @@ import type { Player } from "@/engine/core/types";
 import { createTableState, reduceTable } from "@/engine/mechanics/answer/table";
 import { createEstimateState, estimateResults, reduceEstimate, type EstimateState } from "@/engine/mechanics/estimate/reducer";
 import { compatibleGames, pickNextGame, type MixCandidate } from "@/engine/mix/compose";
-import { createParty, normalize, reduceParty, type PartyAction, type PartyState } from "@/games/party";
+import { buildTeams, collectiveScore, createParty, normalize, reduceParty, teamTotals, type PartyAction, type PartyState } from "@/games/party";
 import type { RoundAction } from "@/games/rounds";
 
 const players: Player[] = [
@@ -118,9 +118,21 @@ describe("partie complète", () => {
         step({ gameId: "quiz", action: ph === "handoff" ? { type: "begin_turn" } : ph === "question" ? { type: "answer", choice: 0 } : { type: "next" } });
       } else if (round.gameId === "info-intox") {
         step({ gameId: "info-intox", action: round.state.phase === "statement" ? { type: "reveal" } : { type: "validate", correctPlayerIds: ["lea"] } });
-      } else {
+      } else if (round.gameId === "juste-chiffre") {
         const ph = round.state.phase;
         step({ gameId: "juste-chiffre", action: ph === "handoff" ? { type: "begin_turn" } : ph === "input" ? { type: "submit", value: round.state.question.min } : { type: "finish" } });
+      } else if (round.gameId === "qui-suis-je") {
+        const st = round.state;
+        const guesser = st.players.find((p) => p.id !== st.readers[st.index])!.id;
+        step({ gameId: "qui-suis-je", action: st.phase === "handoff" ? { type: "begin" } : st.phase === "reading" ? { type: "found", playerId: guesser } : { type: "next" } });
+      } else if (round.gameId === "fais-le-deviner") {
+        const ph = round.state.phase;
+        step({ gameId: "fais-le-deviner", action: ph === "handoff" ? { type: "begin" } : ph === "active" ? { type: "found" } : { type: "next" } });
+      } else {
+        const st = round.state;
+        const action =
+          st.phase === "roles" ? { type: st.roleVisible ? "hide_role" : "show_role" } : st.phase === "clues" ? { type: "start_vote" } : st.phase === "vote" ? { type: "accuse", playerId: st.impostorId } : { type: "last_chance", guessed: false };
+        step({ gameId: "imposteur", action } as RoundAction);
       }
     }
     return s;
@@ -135,11 +147,34 @@ describe("partie complète", () => {
       if (s.phase === "intermission") s = (reduceParty(s, { type: "next_round" }, ctx) as { ok: true; state: PartyState }).state;
     }
     expect(s.history).toHaveLength(6);
-    expect(new Set(games).size).toBe(3);
+    expect(new Set(games).size).toBeGreaterThanOrEqual(4);
     for (let i = 1; i < games.length; i++) expect(games[i]).not.toBe(games[i - 1]);
     expect(new Set(s.usedIds).size).toBe(s.usedIds.length);
     // Chaque manche rapporte au plus 100 points par joueur.
     Object.values(s.totals).forEach((t) => expect(t).toBeLessThanOrEqual(600));
+  });
+
+  it("à 4 joueurs, une soirée Mix fait tourner les 6 jeux", () => {
+    const four: Player[] = [...players, { id: "dan", name: "Dan", avatar: { shape: "tile", color: "sky" }, ageBand: "41-55" }];
+    let s = createParty({ players: four, settings: { mode: "mix", format: "evening", difficulty: 4, timerSeconds: 20 }, seed: 99 });
+    const games: string[] = [];
+    while (s.phase !== "finished") {
+      games.push(s.round!.gameId);
+      s = finishRound(s);
+      if (s.phase === "intermission") s = (reduceParty(s, { type: "next_round" }, ctx) as { ok: true; state: PartyState }).state;
+    }
+    expect(s.history).toHaveLength(10);
+    expect(new Set(games).size).toBe(6);
+    for (let i = 1; i < games.length; i++) expect(games[i]).not.toBe(games[i - 1]);
+  });
+
+  it("à 3 joueurs, l'Imposteur (4 minimum) n'est jamais tiré", () => {
+    let s = createParty({ players, settings: { mode: "mix", format: "evening", difficulty: 3, timerSeconds: null }, seed: 5 });
+    while (s.phase !== "finished") {
+      expect(s.round!.gameId).not.toBe("imposteur");
+      s = finishRound(s);
+      if (s.phase === "intermission") s = (reduceParty(s, { type: "next_round" }, ctx) as { ok: true; state: PartyState }).state;
+    }
   });
 
   it("une partie à la carte ne joue qu'un seul jeu", () => {
@@ -158,5 +193,37 @@ describe("partie complète", () => {
     expect(reduceParty(s, { type: "update_settings", settings: { difficulty: 5 } }, ctx)).toEqual({ ok: false, error: "round_in_progress" });
     const ended = reduceParty(s, { type: "end_party" }, ctx);
     expect(ended.ok && ended.state.phase).toBe("finished");
+  });
+});
+
+describe("équipes et coopératif", () => {
+  const family: Player[] = [
+    { id: "kid", name: "Kid", avatar: { shape: "round", color: "apricot" }, ageBand: "6-10" },
+    { id: "ado", name: "Ado", avatar: { shape: "round", color: "sage" }, ageBand: "15-17" },
+    { id: "papa", name: "Papa", avatar: { shape: "round", color: "rose" }, ageBand: "41-55" },
+    { id: "mamie", name: "Mamie", avatar: { shape: "round", color: "sky" }, ageBand: "71+" },
+  ];
+  it("équilibre les équipes entre générations (le plus jeune et le plus âgé ensemble)", () => {
+    const teams = buildTeams(family);
+    expect(teams).toHaveLength(2);
+    expect(teams[0].memberIds).toEqual(["kid", "mamie"]);
+    expect(teams[1].memberIds).toEqual(["ado", "papa"]);
+  });
+  it("pas d'équipes à moins de 4 joueurs, 3 équipes à partir de 9", () => {
+    expect(buildTeams(family.slice(0, 3))).toEqual([]);
+    const nine = Array.from({ length: 9 }, (_, i) => ({ ...family[0], id: `p${i}` }));
+    expect(buildTeams(nine)).toHaveLength(3);
+  });
+  it("score d'équipe = moyenne de ses membres, score collectif = moyenne de tous", () => {
+    const teams = buildTeams(family);
+    const history = [{ gameId: "quiz" as const, raw: {}, max: {}, normalized: { kid: 100, mamie: 0, ado: 50, papa: 50 } }];
+    expect(teamTotals({ teams, history })).toEqual({ t1: 50, t2: 50 });
+    expect(collectiveScore({ players: family, history })).toEqual({ score: 50, max: 100, perRound: [50] });
+  });
+  it("les équipes sont créées seulement en mode équipes", () => {
+    const solo = createParty({ players: family, settings: { mode: "quiz", format: "quick", difficulty: 2, timerSeconds: null }, seed: 1 });
+    const teams = createParty({ players: family, settings: { mode: "quiz", format: "quick", difficulty: 2, timerSeconds: null, participation: "teams" }, seed: 1 });
+    expect(solo.teams).toEqual([]);
+    expect(teams.teams).toHaveLength(2);
   });
 });

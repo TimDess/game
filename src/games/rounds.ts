@@ -2,7 +2,13 @@ import type { DifficultyLevel } from "@/content/select";
 import type { ActionContext, GameId, Player, PlayerId, ReduceResult } from "@/engine/core/types";
 import { reduceAnswer, type AnswerAction, type AnswerState } from "@/engine/mechanics/answer/reducer";
 import { reduceTable, tableMaxScores, type TableAction, type TableState } from "@/engine/mechanics/answer/table";
+import { deduceScores, reduceDeduce, type DeduceAction, type DeduceState } from "@/engine/mechanics/deduce/reducer";
 import { estimateScores, reduceEstimate, type EstimateAction, type EstimateState } from "@/engine/mechanics/estimate/reducer";
+import { performMaxScores, performScores, reducePerform, type PerformAction, type PerformState } from "@/engine/mechanics/perform/reducer";
+import { reduceReveal, revealMaxScores, type RevealAction, type RevealState } from "@/engine/mechanics/reveal/reducer";
+import { createFaisLeDevinerRound, PERFORM_VARIANTS } from "./fais-le-deviner/setup";
+import { createImposteurRound } from "./imposteur/setup";
+import { createQuiSuisJeRound } from "./qui-suis-je/setup";
 import { createInfoIntoxRound } from "./info-intox/setup";
 import { createJusteChiffreRound } from "./juste-chiffre/setup";
 import { createQuizRound } from "./quiz/setup";
@@ -14,12 +20,18 @@ import { createQuizRound } from "./quiz/setup";
 export type RoundState =
   | { gameId: "quiz"; state: AnswerState }
   | { gameId: "info-intox"; state: TableState }
-  | { gameId: "juste-chiffre"; state: EstimateState };
+  | { gameId: "juste-chiffre"; state: EstimateState }
+  | { gameId: "qui-suis-je"; state: RevealState }
+  | { gameId: "fais-le-deviner"; state: PerformState }
+  | { gameId: "imposteur"; state: DeduceState };
 
 export type RoundAction =
   | { gameId: "quiz"; action: AnswerAction }
   | { gameId: "info-intox"; action: TableAction }
-  | { gameId: "juste-chiffre"; action: EstimateAction };
+  | { gameId: "juste-chiffre"; action: EstimateAction }
+  | { gameId: "qui-suis-je"; action: RevealAction }
+  | { gameId: "fais-le-deviner"; action: PerformAction }
+  | { gameId: "imposteur"; action: DeduceAction };
 
 export interface RoundContext {
   players: Player[];
@@ -55,6 +67,21 @@ export function createRound(gameId: GameId, ctx: RoundContext): RoundState | nul
       const state = createJusteChiffreRound({ players: ctx.players, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
       return state ? { gameId, state } : null;
     }
+    case "qui-suis-je": {
+      const cards = ctx.size === "carte" ? Math.max(4, n) : Math.min(3, n);
+      const state = createQuiSuisJeRound({ players: ctx.players, cards, seed: ctx.seed, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      return state ? { gameId, state } : null;
+    }
+    case "fais-le-deviner": {
+      const variant = PERFORM_VARIANTS[ctx.roundIndex % PERFORM_VARIANTS.length];
+      const turnSeconds = ctx.timerSeconds === null ? 60 : 45;
+      const state = createFaisLeDevinerRound({ players: ctx.players, seed: ctx.seed, variant, turnSeconds, difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      return state ? { gameId, state } : null;
+    }
+    case "imposteur": {
+      const state = createImposteurRound({ players: ctx.players, seed: ctx.seed, variant: ctx.roundIndex % 2 === 0 ? "blank" : "close", difficulty: ctx.difficulty, startOffset, recentIds: ctx.recentIds });
+      return state ? { gameId, state } : null;
+    }
   }
 }
 
@@ -73,6 +100,18 @@ export function reduceRound(round: RoundState, action: RoundAction, ctx: ActionC
       const r = reduceEstimate(round.state, action.action as EstimateAction, ctx);
       return r.ok ? { ok: true, state: { gameId: "juste-chiffre", state: r.state } } : r;
     }
+    case "qui-suis-je": {
+      const r = reduceReveal(round.state, action.action as RevealAction, ctx);
+      return r.ok ? { ok: true, state: { gameId: "qui-suis-je", state: r.state } } : r;
+    }
+    case "fais-le-deviner": {
+      const r = reducePerform(round.state, action.action as PerformAction, ctx);
+      return r.ok ? { ok: true, state: { gameId: "fais-le-deviner", state: r.state } } : r;
+    }
+    case "imposteur": {
+      const r = reduceDeduce(round.state, action.action as DeduceAction, ctx);
+      return r.ok ? { ok: true, state: { gameId: "imposteur", state: r.state } } : r;
+    }
   }
 }
 
@@ -88,6 +127,12 @@ export function roundRawScores(round: RoundState): Record<PlayerId, number> {
       return { ...round.state.scores };
     case "juste-chiffre":
       return estimateScores(round.state);
+    case "qui-suis-je":
+      return { ...round.state.scores };
+    case "fais-le-deviner":
+      return performScores(round.state);
+    case "imposteur":
+      return deduceScores(round.state);
   }
 }
 
@@ -101,8 +146,13 @@ export function roundMaxScores(round: RoundState): Record<PlayerId, number> {
     case "info-intox":
       return tableMaxScores(round.state);
     case "juste-chiffre":
+    case "imposteur":
       round.state.players.forEach((p) => (max[p.id] = 100));
       return max;
+    case "qui-suis-je":
+      return revealMaxScores(round.state);
+    case "fais-le-deviner":
+      return performMaxScores(round.state);
   }
 }
 
@@ -114,5 +164,11 @@ export function roundContentIds(round: RoundState): string[] {
       return round.state.items.map((i) => i.id);
     case "juste-chiffre":
       return [round.state.question.id];
+    case "qui-suis-je":
+      return round.state.cards.map((c) => c.id);
+    case "fais-le-deviner":
+      return round.state.deck.slice(0, round.state.deckIndex + round.state.players.length * 3).map((c) => c.id);
+    case "imposteur":
+      return [round.state.contentId];
   }
 }

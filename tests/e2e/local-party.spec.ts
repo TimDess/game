@@ -11,7 +11,7 @@ async function expectNoHorizontalScroll(page: Page) {
   expect(overflow).toBeLessThanOrEqual(0);
 }
 
-async function setup(page: Page, names: string[], options: { mode?: string; format?: string; timer?: string } = {}) {
+async function setup(page: Page, names: string[], options: { mode?: string; format?: string; timer?: string; count?: string } = {}) {
   await page.goto("/jouer");
   await page.waitForLoadState("networkidle");
   for (const n of names) await addPlayer(page, n);
@@ -19,6 +19,7 @@ async function setup(page: Page, names: string[], options: { mode?: string; form
   if (options.mode) await page.getByRole("radiogroup", { name: "Mode de jeu" }).getByRole("radio", { name: new RegExp(options.mode) }).click();
   if (options.format) await page.getByRole("radiogroup", { name: "Durée" }).getByRole("radio", { name: options.format }).click();
   if (options.timer) await page.getByRole("radiogroup", { name: "Chrono du quiz" }).getByRole("radio", { name: options.timer }).click();
+  if (options.count) await page.getByRole("radiogroup", { name: "Comment on compte ?" }).getByRole("radio", { name: options.count }).click();
   await page.getByRole("button", { name: new RegExp(`C'est parti · ${names.length} joueurs`) }).click();
 }
 
@@ -27,7 +28,7 @@ async function playUntilResults(page: Page) {
   const seen = new Set<string>();
   for (let i = 0; i < 120; i++) {
     await page.waitForTimeout(320);
-    if (await page.getByRole("list", { name: "Podium" }).isVisible()) return seen;
+    if (await page.getByText(/^Partie terminée ·/).isVisible()) return seen;
     const intro = page.getByRole("button", { name: /^C'est parti/ });
     if (await intro.isVisible()) {
       seen.add((await page.locator("#round-title").textContent()) ?? "");
@@ -46,10 +47,26 @@ async function playUntilResults(page: Page) {
     if (await validate.isVisible()) { await validate.click(); continue; }
     const estimate = page.getByLabel(/^Ton estimation/);
     if (await estimate.isVisible()) {
-      await estimate.fill(String(10 + i));
+      await estimate.fill(await page.getByRole("slider", { name: "Ajuster avec le curseur" }).inputValue());
       await page.getByRole("button", { name: /Valider et cacher/ }).click();
       continue;
     }
+    const nobody = page.getByRole("button", { name: "Personne n'a trouvé" });
+    if (await nobody.isVisible()) { await nobody.click(); continue; }
+    const nextCard = page.getByRole("button", { name: /^Personnage suivant/ });
+    if (await nextCard.isVisible()) { await nextCard.click(); continue; }
+    const found = page.getByRole("button", { name: /Trouvé !/ });
+    if (await found.isVisible()) { await found.click(); continue; }
+    const hideRole = page.getByRole("button", { name: "J'ai vu, je cache" });
+    if (await hideRole.isVisible()) { await hideRole.click(); continue; }
+    const toVote = page.getByRole("button", { name: /Passer au vote/ });
+    if (await toVote.isVisible()) { await toVote.click(); continue; }
+    const accuse = page.getByRole("list", { name: "Joueur désigné" }).getByRole("button").first();
+    if (await accuse.isVisible()) { await accuse.click(); continue; }
+    const revealWord = page.getByRole("button", { name: "Révéler le mot" });
+    if (await revealWord.isVisible()) { await revealWord.click(); continue; }
+    const missed = page.getByRole("button", { name: /Mot pas trouvé|remporte la manche/ });
+    if (await missed.isVisible()) { await missed.click(); continue; }
     const nextRound = page.getByRole("button", { name: "Manche suivante" });
     if (await nextRound.isVisible()) { await nextRound.click(); continue; }
   }
@@ -103,17 +120,19 @@ test.describe("Partie locale sur un seul téléphone", () => {
     await page.getByLabel(/^Ton estimation/).fill("-999999999");
     await page.getByRole("button", { name: /Valider et cacher/ }).click();
     await expect(page.getByRole("status")).toContainText("Entre");
-    await page.getByLabel(/^Ton estimation/).fill("12");
+    const valid = () => page.getByRole("slider", { name: "Ajuster avec le curseur" }).inputValue();
+    await page.getByLabel(/^Ton estimation/).fill(await valid());
     await page.getByRole("button", { name: /Valider et cacher/ }).click();
     // L'estimation d'Ana n'est plus visible pour Bob.
     await expect(page.getByRole("button", { name: "C'est moi, Bob" })).toBeVisible();
     await page.getByRole("button", { name: "C'est moi, Bob" }).click();
     await expect(page.getByLabel(/^Ton estimation/)).toHaveValue("");
-    await page.getByLabel(/^Ton estimation/).fill("40");
+    await page.getByLabel(/^Ton estimation/).fill(await valid());
     await page.getByRole("button", { name: /Valider et cacher/ }).click();
     await expect(page.getByText("La bonne réponse")).toBeVisible();
     await expect(page.getByRole("list", { name: /Estimations/ }).getByRole("listitem")).toHaveCount(2);
-    await expect(page.getByText("+100")).toBeVisible();
+    // Mêmes estimations : les deux joueurs sont ex æquo au premier rang.
+    await expect(page.getByText("+100")).toHaveCount(2);
     await page.getByRole("button", { name: "Continuer" }).click();
     await expect(page.getByRole("heading", { name: /remporte la manche|Manche partagée/ })).toBeVisible();
   });
@@ -150,6 +169,74 @@ test.describe("Partie locale sur un seul téléphone", () => {
     const label = await handoff.textContent();
     await page.reload();
     await expect(page.getByRole("button", { name: label ?? "" })).toBeVisible();
+  });
+});
+
+test.describe("Nouveaux jeux, équipes et coopératif", () => {
+  test("Qui suis-je ? : le lecteur voit la réponse et désigne qui a trouvé", async ({ page }) => {
+    await setup(page, ["Ana", "Bob", "Chloé"], { mode: "Qui suis-je", format: "Rapide" });
+    await page.getByRole("button", { name: /^C'est parti/ }).click();
+    await expect(page.getByText(/^Personnage 1 sur \d+ · lecteur$/)).toBeVisible();
+    await page.getByRole("button", { name: /^C'est moi, / }).click();
+    await expect(page.getByText("Réponse secrète, ne la dis pas !")).toBeVisible();
+    await expect(page.getByText("+100 points")).toBeVisible();
+    await page.getByRole("button", { name: "Indice suivant (2/4)" }).click();
+    await expect(page.getByText("+75 points")).toBeVisible();
+    await page.getByRole("list", { name: "Joueur ayant trouvé" }).getByRole("button").first().click();
+    await expect(page.getByText(/trouve au 2e indice/)).toBeVisible();
+  });
+
+  test("L'Imposteur : un seul imposteur parmi les rôles distribués en secret", async ({ page }) => {
+    await setup(page, ["Ana", "Bob", "Chloé", "Dan"], { mode: "L'Imposteur" });
+    await page.getByRole("button", { name: /^C'est parti/ }).click();
+    let impostors = 0;
+    for (let i = 0; i < 4; i++) {
+      await page.getByRole("button", { name: /voir mon rôle/ }).click();
+      await expect(page.getByRole("button", { name: "J'ai vu, je cache" })).toBeVisible();
+      if (await page.getByRole("heading", { name: "L'imposteur" }).isVisible()) impostors++;
+      await page.getByRole("button", { name: "J'ai vu, je cache" }).click();
+    }
+    // Le premier tour est en variante « sans mot » : l'imposteur sait qu'il l'est.
+    expect(impostors).toBe(1);
+    await expect(page.getByRole("heading", { name: "Tour des indices" })).toBeVisible();
+    await page.getByRole("button", { name: /Passer au vote/ }).click();
+    await page.getByRole("list", { name: "Joueur désigné" }).getByRole("button").first().click();
+    await expect(page.getByText(/Démasqué|Raté/)).toBeVisible();
+  });
+
+  test("Fais-le deviner : chrono, Trouvé et récapitulatif du tour", async ({ page }) => {
+    await setup(page, ["Ana", "Bob", "Chloé"], { mode: "Fais-le deviner", format: "Rapide" });
+    await expect(page.getByText(/Variante/)).toBeVisible();
+    await page.getByRole("button", { name: /^C'est parti/ }).click();
+    await page.getByRole("button", { name: /^C'est moi, / }).click();
+    await expect(page.getByRole("timer")).toBeVisible();
+    await page.getByRole("button", { name: /Trouvé !/ }).click();
+    await page.getByRole("button", { name: /Trouvé !/ }).click();
+    await expect(page.getByText("2 trouvés")).toBeVisible();
+  });
+
+  test("en équipes à 4 : équipes équilibrées affichées, classement par équipe à la fin", async ({ page }) => {
+    await page.goto("/jouer");
+    await page.waitForLoadState("networkidle");
+    for (const [n, a] of [["Kid", "6-10"], ["Ado", "15-17"], ["Papa", "41-55"], ["Mamie", "71+"]]) {
+      await addPlayer(page, n);
+      await page.getByLabel(`Génération de ${n}`).selectOption(a);
+    }
+    await page.getByRole("button", { name: /Continuer/ }).click();
+    await page.getByRole("radiogroup", { name: "Mode de jeu" }).getByRole("radio", { name: /Info ou intox/ }).click();
+    await page.getByRole("radiogroup", { name: "Durée" }).getByRole("radio", { name: "Rapide" }).click();
+    await page.getByRole("radiogroup", { name: "Comment on compte ?" }).getByRole("radio", { name: "En équipes" }).click();
+    await expect(page.getByRole("list", { name: "Équipes" })).toContainText("Kid, Mamie");
+    await page.getByRole("button", { name: /C'est parti · 4 joueurs/ }).click();
+    await playUntilResults(page);
+    await expect(page.getByRole("list", { name: "Classement des équipes" }).getByRole("listitem")).toHaveCount(2);
+  });
+
+  test("tous ensemble : un score collectif, pas de gagnant", async ({ page }) => {
+    await setup(page, ["Ana", "Bob"], { mode: "Juste chiffre", format: "Rapide", count: "Tous ensemble" });
+    await playUntilResults(page);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("La tablée décroche");
+    await expect(page.getByRole("meter", { name: /points possibles/ })).toBeVisible();
   });
 });
 

@@ -9,18 +9,22 @@ import { LOCAL_PARTY_LIMITS } from "@/config/app";
 import { randomSeed } from "@/engine/core/rng";
 import type { Player } from "@/engine/core/types";
 import { remainingMs as computeRemaining, type AnswerAction } from "@/engine/mechanics/answer/reducer";
+import { performRemainingMs, type PerformAction } from "@/engine/mechanics/perform/reducer";
 import { useMotionPreference } from "@/features/theme/usePreferences";
 import { createParty, reduceParty, type PartyAction, type PartySettings } from "@/games/party";
 import { roundContentIds, type RoundAction } from "@/games/rounds";
 import { EstimateRound } from "./EstimateRound";
 import { GameBar, Handoff, PauseDialog, QuestionScreen } from "./GameScreens";
+import { ImpostorRound } from "./ImpostorRound";
 import { InfoIntoxRound } from "./InfoIntoxRound";
 import { Intermission, PartyBar, PartyRoundIntro } from "./PartyScreens";
+import { PerformRound } from "./PerformRound";
 import { Results } from "./Results";
 import { SetupPlayers } from "./SetupPlayers";
 import { SetupSettings } from "./SetupSettings";
 import { clearParty, loadParty, loadRecentIds, rememberIds, saveParty, type StoredParty } from "./storage";
 import { useNow } from "./useNow";
+import { WhoAmIRound } from "./WhoAmIRound";
 
 const DEFAULT_SETTINGS: PartySettings = { mode: "mix", format: "standard", difficulty: 3, timerSeconds: 20 };
 
@@ -48,10 +52,19 @@ export function LocalParty() {
   const party = stored.party;
   const round = party?.phase === "playing" ? party.round : null;
   const quiz = round?.gameId === "quiz" ? round.state : null;
-  const timerActive = quiz?.phase === "question" && quiz.deadline !== null;
+  const perform = round?.gameId === "fais-le-deviner" ? round.state : null;
+  const timerActive = (quiz?.phase === "question" && quiz.deadline !== null) || (perform?.phase === "active" && perform.deadline !== null);
   const now = useNow(Boolean(timerActive));
-  const totalMs = (quiz?.settings.timerSeconds ?? 0) * 1000;
-  const rawRemaining = quiz ? (now > 0 ? computeRemaining(quiz, now) : quiz.pausedRemainingMs) : null;
+  const totalMs = quiz ? (quiz.settings.timerSeconds ?? 0) * 1000 : perform ? perform.turnSeconds * 1000 : 0;
+  const rawRemaining = quiz
+    ? now > 0
+      ? computeRemaining(quiz, now)
+      : quiz.pausedRemainingMs
+    : perform
+      ? now > 0
+        ? performRemainingMs(perform, now)
+        : perform.pausedRemainingMs
+      : null;
   const remaining = rawRemaining === null ? (timerActive ? totalMs : null) : Math.min(rawRemaining, totalMs);
 
   const dispatch = useCallback((action: PartyAction) => {
@@ -68,6 +81,7 @@ export function LocalParty() {
   }, []);
   const dispatchRound = useCallback((action: RoundAction) => dispatch({ type: "round", action }), [dispatch]);
   const dispatchQuiz = useCallback((action: AnswerAction) => dispatchRound({ gameId: "quiz", action }), [dispatchRound]);
+  const dispatchPerform = useCallback((action: PerformAction) => dispatchRound({ gameId: "fais-le-deviner", action }), [dispatchRound]);
 
   // Fin du chrono : une seule demande de fin par question.
   useEffect(() => {
@@ -77,6 +91,13 @@ export function LocalParty() {
       dispatchQuiz({ type: "timeout" });
     }
   }, [quiz, remaining, dispatchQuiz]);
+  useEffect(() => {
+    if (!perform || perform.phase !== "active" || perform.deadline === null) return;
+    if (remaining === 0 && timeoutSent.current !== perform.version + 100000) {
+      timeoutSent.current = perform.version + 100000;
+      dispatchPerform({ type: "timeout" });
+    }
+  }, [perform, remaining, dispatchPerform]);
 
   const startParty = useCallback((players: Player[], settings: PartySettings) => {
     const p = createParty({ players, settings, seed: randomSeed(), recentIds: loadRecentIds() });
@@ -86,10 +107,12 @@ export function LocalParty() {
 
   const openMenu = () => {
     if (quiz?.phase === "question" && quiz.deadline !== null) dispatchQuiz({ type: "pause" });
+    if (perform?.phase === "active" && perform.deadline !== null) dispatchPerform({ type: "pause" });
     setMenuOpen(true);
   };
   const closeMenu = () => {
     if (quiz && quiz.pausedRemainingMs !== null) dispatchQuiz({ type: "resume" });
+    if (perform && perform.pausedRemainingMs !== null) dispatchPerform({ type: "resume" });
     setMenuOpen(false);
   };
   const backToSetup = () => {
@@ -130,7 +153,7 @@ export function LocalParty() {
           {step === 0 ? (
             <SetupPlayers players={stored.players} onChange={(players) => setStored({ ...stored, players })} />
           ) : (
-            <SetupSettings playerCount={stored.players.length} settings={stored.settings} onChange={(settings) => setStored({ ...stored, settings })} />
+            <SetupSettings players={stored.players} settings={stored.settings} onChange={(settings) => setStored({ ...stored, settings })} />
           )}
         </main>
 
@@ -158,6 +181,9 @@ export function LocalParty() {
   if (round?.gameId === "quiz") screenKey += `-${quiz!.phase === "reveal" ? "question" : quiz!.phase}-${quiz!.turnIndex}`;
   if (round?.gameId === "info-intox") screenKey += `-${round.state.index}`;
   if (round?.gameId === "juste-chiffre") screenKey += `-${round.state.phase}-${round.state.turn}`;
+  if (round?.gameId === "qui-suis-je") screenKey += `-${round.state.phase === "reading" ? "r" : round.state.phase}-${round.state.index}`;
+  if (round?.gameId === "fais-le-deviner") screenKey += `-${round.state.phase}-${round.state.turn}`;
+  if (round?.gameId === "imposteur") screenKey += `-${round.state.phase}-${round.state.revealIndex}-${round.state.roleVisible}`;
 
   let content: React.ReactNode = null;
   if (party.phase === "round_intro") content = <PartyRoundIntro party={party} onStart={() => dispatch({ type: "begin_round" })} />;
@@ -185,6 +211,9 @@ export function LocalParty() {
       );
   } else if (round?.gameId === "info-intox") content = <InfoIntoxRound state={round.state} onAction={(action) => dispatchRound({ gameId: "info-intox", action })} />;
   else if (round?.gameId === "juste-chiffre") content = <EstimateRound state={round.state} onAction={(action) => dispatchRound({ gameId: "juste-chiffre", action })} />;
+  else if (round?.gameId === "qui-suis-je") content = <WhoAmIRound state={round.state} onAction={(action) => dispatchRound({ gameId: "qui-suis-je", action })} />;
+  else if (round?.gameId === "fais-le-deviner") content = <PerformRound state={round.state} remainingMs={remaining} onAction={dispatchPerform} />;
+  else if (round?.gameId === "imposteur") content = <ImpostorRound state={round.state} onAction={(action) => dispatchRound({ gameId: "imposteur", action })} />;
 
   return (
     <MotionConfig reducedMotion={motionPref === "reduced" ? "always" : "user"}>
@@ -207,7 +236,7 @@ export function LocalParty() {
         </main>
         {menuOpen && (
           <PauseDialog
-            timed={Boolean(quiz && quiz.pausedRemainingMs !== null)}
+            timed={Boolean((quiz && quiz.pausedRemainingMs !== null) || (perform && perform.pausedRemainingMs !== null))}
             onResume={closeMenu}
             onQuit={quit}
             onEnd={

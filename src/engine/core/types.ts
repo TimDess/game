@@ -52,7 +52,7 @@ export interface ActionContext {
   now: number;
 }
 
-export type GameId = "quiz" | "info-intox" | "juste-chiffre";
+export type GameId = "quiz" | "info-intox" | "juste-chiffre" | "qui-suis-je" | "fais-le-deviner" | "imposteur";
 export type MechanicId =
   | "answer"
   | "estimate"

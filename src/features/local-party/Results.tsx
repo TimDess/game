@@ -5,8 +5,9 @@ import { Button, LinkButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Token, tokenColorClass } from "@/components/ui/Token";
 import { rankPlayers, winners, type RankedPlayer } from "@/engine/scoring/ranking";
-import type { PartyState } from "@/games/party";
+import { collectiveScore, teamTotals, type PartyState } from "@/games/party";
 import { computePartyAwards, roundsWon } from "@/games/partyAwards";
+import { CollectiveScore, TeamStandings } from "./PartyScreens";
 
 const PODIUM_HEIGHT: Record<number, number> = { 1: 176, 2: 128, 3: 96 };
 
@@ -27,12 +28,20 @@ export function Results({ party, onRematch, onChangePlayers }: Props) {
   const podium = ranking.slice(0, 3);
   const ordered = [podium[1], podium[0], podium[2]].filter((x): x is RankedPlayer => Boolean(x));
 
-  const title =
-    played === 0
-      ? "Partie terminée avant la fin de la première manche."
-      : top.length > 1
-        ? `Victoire partagée entre ${top.map((t) => t.player.name).join(" et ")} !`
-        : `Bravo ${top[0].player.name}, la tablée s'incline.`;
+  const participation = party.settings.participation ?? "solo";
+  const teams = party.teams ?? [];
+  const teamMode = participation === "teams" && teams.length > 0;
+  const coop = participation === "coop";
+  const tTotals = teamTotals({ teams, history: party.history });
+  const bestTeam = Math.max(0, ...Object.values(tTotals));
+  const winningTeams = teams.filter((t) => tTotals[t.id] === bestTeam);
+  const collective = collectiveScore(party);
+
+  let title: string;
+  if (played === 0) title = "Partie terminée avant la fin de la première manche.";
+  else if (coop) title = `La tablée décroche ${collective.score} points sur ${collective.max} !`;
+  else if (teamMode) title = winningTeams.length > 1 ? "Égalité parfaite entre les équipes !" : `Victoire des ${winningTeams[0].name.replace(/^Les /, "")} !`;
+  else title = top.length > 1 ? `Victoire partagée entre ${top.map((t) => t.player.name).join(" et ")} !` : `Bravo ${top[0].player.name}, la tablée s'incline.`;
 
   return (
     <section className="flex flex-1 flex-col" aria-labelledby="results-title">
@@ -43,7 +52,18 @@ export function Results({ party, onRematch, onChangePlayers }: Props) {
         {title}
       </h1>
 
-      {played > 0 && (
+      {played > 0 && coop && (
+        <div className="mt-5">
+          <CollectiveScore party={party} />
+        </div>
+      )}
+      {played > 0 && teamMode && (
+        <div className="mt-5">
+          <TeamStandings party={party} />
+          <h2 className="mt-5 text-sm font-bold">Meilleurs joueurs</h2>
+        </div>
+      )}
+      {played > 0 && !coop && (
         <ol aria-label="Podium" className="mt-6 flex items-end justify-center gap-2.5">
           {ordered.map((r, i) => {
             const height = PODIUM_HEIGHT[Math.min(r.rank, 3)] ?? 96;
@@ -91,7 +111,7 @@ export function Results({ party, onRematch, onChangePlayers }: Props) {
         </ul>
       )}
 
-      <ol className="mt-3" aria-label="Classement complet">
+      <ol className={`mt-3 ${coop ? "hidden" : ""}`} aria-label="Classement complet">
         {ranking.map((r) => (
           <li key={r.player.id} className="flex items-center gap-3 border-b border-edge px-1 py-2.5">
             <span className="w-5 text-sm font-extrabold text-muted">{r.rank}</span>

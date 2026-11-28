@@ -107,3 +107,39 @@ export const estimatePackSchema = z.object({
   status: z.enum(["draft", "review", "published"]),
   items: z.array(estimateItemSchema).min(1),
 });
+
+/** Personnage, personnalité, objet ou lieu à deviner par indices, jeu « Qui suis-je ? ». */
+export const revealItemSchema = contentBaseSchema.extend({
+  game: z.literal("qui-suis-je"),
+  answer: z.string().min(1).max(60),
+  /** Indices du plus difficile au plus facile. */
+  clues: z.array(z.string().min(5).max(120)).min(3).max(4),
+  sources: z.array(z.object({ label: z.string().min(1), url: z.url() })).min(1),
+});
+export type RevealItem = z.infer<typeof revealItemSchema>;
+
+/** Carte à faire deviner, jeu « Fais-le deviner » (description, mots interdits, mime). */
+export const performCardSchema = contentBaseSchema.extend({
+  game: z.literal("fais-le-deviner"),
+  word: z.string().min(1).max(40),
+  /** Quatre mots interdits pour la variante « mots interdits ». */
+  forbidden: z.array(z.string().min(1).max(30)).length(4),
+  /** La carte peut être mimée sans difficulté ni contact physique. */
+  mimable: z.boolean(),
+});
+export type PerformCard = z.infer<typeof performCardSchema>;
+
+/** Paire de mots, jeu « L'Imposteur » (le mot proche sert à la variante « mot différent »). */
+export const impostorPairSchema = contentBaseSchema.extend({
+  game: z.literal("imposteur"),
+  word: z.string().min(1).max(30),
+  closeWord: z.string().min(1).max(30),
+});
+export type ImpostorPair = z.infer<typeof impostorPairSchema>;
+
+const packOf = <T extends z.ZodTypeAny>(item: T) =>
+  z.object({ id: z.string(), title: z.string(), version: z.number().int().min(1), status: z.enum(["draft", "review", "published"]), items: z.array(item).min(1) });
+
+export const revealPackSchema = packOf(revealItemSchema);
+export const performPackSchema = packOf(performCardSchema);
+export const impostorPackSchema = packOf(impostorPairSchema);

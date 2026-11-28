@@ -1,10 +1,10 @@
 # Moteur de jeux
 
-> État réel (Phase 2, premier incrément) : deux mécaniques (`answer`, `estimate`), trois jeux (Quiz, Info ou intox, Juste chiffre) et le mode **Mix**, sur un seul téléphone.
+> État réel (fin de Phase 2) : cinq mécaniques (`answer`, `estimate`, `reveal`, `perform`, `deduce`), six jeux et le mode **Mix**, en individuel, en équipes ou en coopératif, sur un seul téléphone.
 
 ## Concepts
 
-- **Mécanique** (`src/engine/mechanics/*`) : les règles réutilisables. 9 sont prévues (`answer`, `estimate`, `order`, `reveal`, `perform`, `deduce`, `write-vote`, `poll`, `draw`). Existent : `answer` (deux variantes : « chacun son tour » et « à la table ») et `estimate`.
+- **Mécanique** (`src/engine/mechanics/*`) : les règles réutilisables. 9 sont prévues (`answer`, `estimate`, `order`, `reveal`, `perform`, `deduce`, `write-vote`, `poll`, `draw`). Existent : `answer` (variantes « chacun son tour » et « à la table »), `estimate`, `reveal`, `perform` et `deduce`.
 - **Jeu** (`src/games/*`) : une déclinaison d'une mécanique (nom, règle en une phrase, couleur, capacités, préparation des contenus). Le registre `src/games/registry.ts` ne liste que les jeux jouables.
 - **Reducer pur** : `reduce(state, action, { now })` renvoie `{ ok: true, state }` ou `{ ok: false, error }`. Il ne lit jamais l'heure ni `Math.random`, ce qui le rend testable et réutilisable côté serveur (Phase 5).
 
@@ -69,6 +69,24 @@ Chacun saisit son estimation en secret, à son tour (écran de passage entre cha
 
 Échelle de 1 à 5 sur chaque contenu (très facile, facile, moyen, difficile, expert). Le groupe choisit un niveau. La sélection vise ce niveau, avec de légères variations (+1, −1) pour le rythme. Les joueurs de 10 ans et moins reçoivent automatiquement un niveau en dessous. Quand toute la table répond au même contenu (Info ou intox, Juste chiffre), on se cale sur le plus jeune joueur pour l'âge minimal.
 
+## Qui suis-je ? · `reveal` (`mechanics/reveal/reducer.ts`)
+
+À chaque personnage, un lecteur différent (rotation) tient le téléphone : il voit la réponse en secret et lit les indices un à un, du plus difficile au plus facile. Il désigne le premier qui a trouvé. Points selon le nombre d'indices lus (4 indices : 100, 75, 50, 25). Le lecteur ne marque pas sur sa propre carte : son maximum possible est ajusté en conséquence.
+
+## Fais-le deviner · `perform` (`mechanics/perform/reducer.ts`)
+
+Chaque joueur, à son tour, fait deviner un maximum de cartes avant la fin du chrono (45 s, ou 60 s si l'option « sans chrono » est choisie). Validation humaine : « Trouvé » ou « Passer ». Trois variantes qui tournent d'une manche à l'autre : description libre, mots interdits (4 mots par carte), mime (cartes mimables uniquement). Un appui après la fin du chrono (au-delà de 500 ms) ne compte pas. Normalisation : le meilleur de la manche obtient 100.
+
+## L'Imposteur · `deduce` (`mechanics/deduce/reducer.ts`)
+
+Distribution secrète des rôles de main en main (confirmation d'identité, puis « J'ai vu, je cache »). Variante « sans mot » (l'imposteur le sait) et variante « mot proche » (il l'ignore), en alternance. Tour d'indices oral, discussion, vote au doigt (l'animateur saisit le joueur désigné), révélation. Non démasqué : 100 pour l'imposteur. Démasqué : 100 pour chacun des autres, et 50 pour l'imposteur s'il devine le mot ; le mot reste caché tant qu'il n'a pas répondu. `roleOf()` est la seule source de ce qu'un joueur a le droit de voir. Minimum 4 joueurs.
+
+## Équipes et coopératif (`src/games/party.ts`)
+
+- **Équipes** (4 joueurs minimum) : 2 équipes (3 à partir de 9 joueurs), équilibrées par génération (tri par âge puis distribution en serpent). Score d'équipe par manche = moyenne de ses membres.
+- **Coopératif** : pas de gagnant ; score de la tablée = moyenne de tous les joueurs, manche par manche, sur un maximum de 100 par manche.
+- Les jeux restent joués individuellement : les équipes et le coopératif changent la façon de compter, pas encore les règles internes (par exemple, faire deviner seulement à son équipe).
+
 ## Tests
 
-50 tests unitaires (mécaniques, partie Mix complète simulée, compositeur, normalisation, difficulté, contenus) et 12 tests de bout en bout.
+66 tests unitaires (6 jeux, partie Mix simulée à 3 et 4 joueurs, compositeur, normalisation, difficulté, équipes, coopératif, contenus) et 22 tests de bout en bout (11 scénarios × 2 tailles d'écran).

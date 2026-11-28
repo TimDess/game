@@ -18,7 +18,7 @@ const PAWNS: { avatar: Avatar; left: string; top: string; delay: number }[] = [
   { avatar: { shape: "round", color: "lilac" }, left: "68%", top: "76%", delay: 0.55 },
 ];
 
-const COMING = ["Qui suis-je ?", "Fais-le deviner", "L'Imposteur", "Équipes", "Chacun son téléphone"];
+const COMING = ["Chacun son téléphone", "À distance", "Blind test", "Conversation", "Packs perso"];
 
 export default function HomePage() {
   return (
