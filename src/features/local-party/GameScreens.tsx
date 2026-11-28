@@ -7,46 +7,18 @@ import { Token } from "@/components/ui/Token";
 import { CATEGORIES, type CategoryId } from "@/content/categories";
 import type { Player } from "@/engine/core/types";
 import type { AnswerState } from "@/engine/mechanics/answer/reducer";
-import { getGame } from "@/games/registry";
 import { verdictFor } from "./messages";
 
-/* ─── Introduction de manche ─────────────────────────────────────────── */
-export function RoundIntro({ state, onStart }: { state: AnswerState; onStart: () => void }) {
-  const quiz = getGame("quiz");
-  return (
-    <section className="flex flex-1 flex-col items-center justify-center text-center" aria-labelledby="intro-title">
-      <div className="anim-fade-up flex w-full max-w-sm flex-col items-center rounded-[32px] bg-surface px-6 py-10 shadow-soft">
-        <Token avatar={{ shape: quiz.meta.shape, color: "lilac" }} size={84} drop />
-        <p className="mt-6 text-sm font-bold text-muted">Manche 1 · {state.turns.length} questions</p>
-        <h1 id="intro-title" className="mt-1 font-display text-5xl font-black tracking-[-0.04em]">
-          {quiz.meta.name}
-        </h1>
-        <p className="mt-4 text-lg leading-snug font-semibold">{quiz.meta.oneLineRule}</p>
-        <p className="mt-3 text-sm text-muted">
-          {state.settings.timerSeconds === null
-            ? "Pas de chrono : prenez le temps qu'il faut."
-            : `${state.settings.timerSeconds} secondes par question.`}{" "}
-          Une bonne réponse rapporte 100 points.
-        </p>
-      </div>
-      <Button className="mt-8 w-full max-w-sm" onClick={onStart} autoFocus>
-        C&apos;est parti <Icon name="arrowRight" />
-      </Button>
-    </section>
-  );
-}
-
 /* ─── Passage du téléphone ───────────────────────────────────────────── */
-export function Handoff({ player, index, total, onReady }: { player: Player; index: number; total: number; onReady: () => void }) {
+export function Handoff({ player, label, onReady, hint }: { player: Player; label: string; onReady: () => void; hint?: string }) {
   return (
     <section className="flex flex-1 flex-col items-center justify-center text-center" aria-live="polite">
       <div className="anim-fade-up flex flex-col items-center">
         <Token avatar={player.avatar} size={112} drop />
-        <p className="mt-8 text-base font-bold text-muted">
-          Question {index + 1} sur {total}
-        </p>
+        <p className="mt-8 text-base font-bold text-muted">{label}</p>
         <p className="mt-1 text-lg font-bold">Passe le téléphone à</p>
         <h1 className="mt-1 font-display text-6xl leading-none font-black tracking-[-0.04em] break-words">{player.name}</h1>
+        {hint && <p className="mt-4 max-w-xs text-sm text-muted">{hint}</p>}
       </div>
       <Button className="mt-10 w-full max-w-sm" onClick={onReady} autoFocus>
         C&apos;est moi, {player.name}
@@ -142,7 +114,7 @@ export function QuestionScreen({ state, remainingMs, onAnswer, onNext, nextPlaye
       <div className="mt-auto pt-5">
         {revealed ? (
           <Button className="w-full" onClick={onNext} autoFocus>
-            {nextPlayer ? `Au tour de ${nextPlayer.name}` : "Voir les résultats"} <Icon name="arrowRight" />
+            {nextPlayer ? `Au tour de ${nextPlayer.name}` : "Continuer"} <Icon name="arrowRight" />
           </Button>
         ) : (
           <p className="py-4 text-center text-sm font-semibold text-muted">
@@ -197,7 +169,7 @@ export function GameBar({ state, remainingMs, onMenu }: GameBarProps) {
 }
 
 /* ─── Menu pause / quitter ───────────────────────────────────────────── */
-export function PauseDialog({ timed, onResume, onQuit }: { timed: boolean; onResume: () => void; onQuit: () => void }) {
+export function PauseDialog({ timed, onResume, onQuit, onEnd }: { timed: boolean; onResume: () => void; onQuit: () => void; onEnd?: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-6" onKeyDown={(e) => e.key === "Escape" && onResume()}>
       <div role="dialog" aria-modal="true" aria-labelledby="pause-title" className="anim-fade-up w-full max-w-xs rounded-[28px] bg-surface p-6 text-center shadow-soft">
@@ -210,8 +182,13 @@ export function PauseDialog({ timed, onResume, onQuit }: { timed: boolean; onRes
         <Button className="mt-6 w-full" onClick={onResume} autoFocus>
           Reprendre
         </Button>
+        {onEnd && (
+          <Button variant="secondary" size="md" className="mt-3 w-full" onClick={onEnd}>
+            Terminer et voir les scores
+          </Button>
+        )}
         <Button variant="ghost" size="md" className="mt-3 w-full" onClick={onQuit}>
-          Quitter la partie
+          Quitter sans scores
         </Button>
       </div>
     </div>

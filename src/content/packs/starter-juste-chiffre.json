@@ -1,0 +1,675 @@
+{
+ "id": "starter-juste-chiffre",
+ "title": "Pack de démarrage · Juste chiffre",
+ "version": 1,
+ "status": "review",
+ "items": [
+  {
+   "id": "jc-hauteur-tour-eiffel",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Quelle est la hauteur de la tour Eiffel, antennes comprises ?",
+   "answer": 330,
+   "unit": "mètres",
+   "min": 0,
+   "max": 1000,
+   "decimals": 0,
+   "referenceDate": "depuis 2022",
+   "explanation": "Environ 330 mètres depuis l'installation d'une nouvelle antenne en 2022.",
+   "sources": [
+    {
+     "label": "Wikipédia · Tour Eiffel",
+     "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-annee-toy-story",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "prompt": "En quelle année est sorti le premier film Toy Story ?",
+   "answer": 1995,
+   "unit": "année",
+   "min": 1960,
+   "max": 2020,
+   "decimals": 0,
+   "explanation": "1995 : c'est le premier long métrage entièrement réalisé en images de synthèse.",
+   "sources": [
+    {
+     "label": "Wikipédia · Toy Story",
+     "url": "https://fr.wikipedia.org/wiki/Toy_Story"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-os-corps-humain",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien d'os compte le squelette d'un adulte ?",
+   "answer": 206,
+   "unit": "os",
+   "min": 0,
+   "max": 1000,
+   "decimals": 0,
+   "explanation": "206 os. Un bébé en a davantage : certains se soudent en grandissant.",
+   "sources": [
+    {
+     "label": "Wikipédia · Squelette humain",
+     "url": "https://fr.wikipedia.org/wiki/Squelette_humain"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-paris-marseille",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Quelle distance sépare Paris de Marseille à vol d'oiseau ?",
+   "answer": 660,
+   "unit": "km",
+   "min": 0,
+   "max": 2000,
+   "decimals": 0,
+   "explanation": "Environ 660 km en ligne droite, un peu plus de 770 km par la route.",
+   "sources": [
+    {
+     "label": "Wikipédia · Marseille",
+     "url": "https://fr.wikipedia.org/wiki/Marseille"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-cases-echiquier",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de cases y a-t-il sur un échiquier ?",
+   "answer": 64,
+   "unit": "cases",
+   "min": 0,
+   "max": 200,
+   "decimals": 0,
+   "explanation": "8 lignes de 8 cases, soit 64.",
+   "sources": [
+    {
+     "label": "Wikipédia · Échiquier",
+     "url": "https://fr.wikipedia.org/wiki/%C3%89chiquier"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-pays-ue",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Combien de pays sont membres de l'Union européenne ?",
+   "answer": 27,
+   "unit": "pays",
+   "min": 0,
+   "max": 60,
+   "decimals": 0,
+   "referenceDate": "depuis 2020",
+   "explanation": "27 pays depuis la sortie du Royaume-Uni en 2020.",
+   "sources": [
+    {
+     "label": "Wikipédia · Union européenne",
+     "url": "https://fr.wikipedia.org/wiki/Union_europ%C3%A9enne"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-dents-adulte",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de dents a un adulte, dents de sagesse comprises ?",
+   "answer": 32,
+   "unit": "dents",
+   "min": 0,
+   "max": 60,
+   "decimals": 0,
+   "explanation": "32 dents, contre 20 dents de lait chez l'enfant.",
+   "sources": [
+    {
+     "label": "Wikipédia · Dent",
+     "url": "https://fr.wikipedia.org/wiki/Dent"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-premiere-coupe-monde",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "En quelle année s'est jouée la première Coupe du monde de football ?",
+   "answer": 1930,
+   "unit": "année",
+   "min": 1880,
+   "max": 1980,
+   "decimals": 0,
+   "explanation": "En 1930, en Uruguay, qui l'a remportée.",
+   "sources": [
+    {
+     "label": "Wikipédia · Coupe du monde de football 1930",
+     "url": "https://fr.wikipedia.org/wiki/Coupe_du_monde_de_football_1930"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-etats-onu",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien d'États sont membres de l'ONU ?",
+   "answer": 193,
+   "unit": "États",
+   "min": 0,
+   "max": 400,
+   "decimals": 0,
+   "referenceDate": "depuis 2011",
+   "explanation": "193 États membres depuis l'admission du Soudan du Sud en 2011.",
+   "sources": [
+    {
+     "label": "Wikipédia · États membres de l'Organisation des Nations unies",
+     "url": "https://fr.wikipedia.org/wiki/%C3%89tats_membres_de_l%27Organisation_des_Nations_unies"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-cartes-tarot",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Combien de cartes compte un jeu de tarot ?",
+   "answer": 78,
+   "unit": "cartes",
+   "min": 0,
+   "max": 150,
+   "decimals": 0,
+   "explanation": "78 cartes : 56 cartes de couleur, 21 atouts et l'Excuse.",
+   "sources": [
+    {
+     "label": "Wikipédia · Jeu de tarot",
+     "url": "https://fr.wikipedia.org/wiki/Jeu_de_tarot"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-annee-bastille",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "En quelle année a eu lieu la prise de la Bastille ?",
+   "answer": 1789,
+   "unit": "année",
+   "min": 1600,
+   "max": 1950,
+   "decimals": 0,
+   "explanation": "Le 14 juillet 1789, au début de la Révolution française.",
+   "sources": [
+    {
+     "label": "Wikipédia · Prise de la Bastille",
+     "url": "https://fr.wikipedia.org/wiki/Prise_de_la_Bastille"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-population-france",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Combien de millions d'habitants compte la France ?",
+   "answer": 68,
+   "unit": "millions d'habitants",
+   "min": 0,
+   "max": 200,
+   "decimals": 0,
+   "referenceDate": "estimation Insee au 1er janvier 2024",
+   "explanation": "Environ 68 millions d'habitants au 1er janvier 2024, selon l'Insee.",
+   "sources": [
+    {
+     "label": "Insee · Bilan démographique 2023",
+     "url": "https://www.insee.fr/fr/statistiques/7746154"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-secondes-heure",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de secondes y a-t-il dans une heure ?",
+   "answer": 3600,
+   "unit": "secondes",
+   "min": 0,
+   "max": 10000,
+   "decimals": 0,
+   "explanation": "60 minutes × 60 secondes = 3 600 secondes.",
+   "sources": [
+    {
+     "label": "Wikipédia · Heure (unité)",
+     "url": "https://fr.wikipedia.org/wiki/Heure_(unit%C3%A9)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-annee-premier-iphone",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2000s"
+   ],
+   "prompt": "En quelle année le premier iPhone a-t-il été présenté ?",
+   "answer": 2007,
+   "unit": "année",
+   "min": 1990,
+   "max": 2020,
+   "decimals": 0,
+   "explanation": "Il a été présenté en janvier 2007.",
+   "sources": [
+    {
+     "label": "Wikipédia · iPhone (1re génération)",
+     "url": "https://fr.wikipedia.org/wiki/IPhone_(1re_g%C3%A9n%C3%A9ration)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-etoiles-drapeau-usa",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien d'étoiles y a-t-il sur le drapeau des États-Unis ?",
+   "answer": 50,
+   "unit": "étoiles",
+   "min": 0,
+   "max": 100,
+   "decimals": 0,
+   "explanation": "Une étoile par État, soit 50.",
+   "sources": [
+    {
+     "label": "Wikipédia · Drapeau des États-Unis",
+     "url": "https://fr.wikipedia.org/wiki/Drapeau_des_%C3%89tats-Unis"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-distance-terre-lune",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est la distance moyenne entre la Terre et la Lune ?",
+   "answer": 384400,
+   "unit": "km",
+   "min": 0,
+   "max": 1000000,
+   "decimals": 0,
+   "explanation": "Environ 384 400 km en moyenne : la lumière met un peu plus d'une seconde pour la parcourir.",
+   "sources": [
+    {
+     "label": "Wikipédia · Lune",
+     "url": "https://fr.wikipedia.org/wiki/Lune"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-premier-site-web",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "internet",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "prompt": "En quelle année le tout premier site web a-t-il été mis en ligne ?",
+   "answer": 1991,
+   "unit": "année",
+   "min": 1960,
+   "max": 2010,
+   "decimals": 0,
+   "explanation": "En 1991, au CERN, par Tim Berners-Lee.",
+   "sources": [
+    {
+     "label": "Wikipédia · World Wide Web",
+     "url": "https://fr.wikipedia.org/wiki/World_Wide_Web"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-distance-marathon",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est la distance officielle d'un marathon ?",
+   "answer": 42.195,
+   "unit": "km",
+   "min": 0,
+   "max": 100,
+   "decimals": 3,
+   "explanation": "42,195 km, distance fixée en 1921.",
+   "sources": [
+    {
+     "label": "Wikipédia · Marathon (sport)",
+     "url": "https://fr.wikipedia.org/wiki/Marathon_(sport)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-pattes-araignee-total",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de pattes ont, au total, trois araignées ?",
+   "answer": 24,
+   "unit": "pattes",
+   "min": 0,
+   "max": 60,
+   "decimals": 0,
+   "explanation": "Une araignée a 8 pattes : 3 × 8 = 24.",
+   "sources": [
+    {
+     "label": "Wikipédia · Araignée",
+     "url": "https://fr.wikipedia.org/wiki/Araign%C3%A9e"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-tour-equateur",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est la longueur de l'équateur terrestre ?",
+   "answer": 40075,
+   "unit": "km",
+   "min": 0,
+   "max": 100000,
+   "decimals": 0,
+   "explanation": "Environ 40 075 km : à l'origine, le mètre a été défini à partir des dimensions de la Terre.",
+   "sources": [
+    {
+     "label": "Wikipédia · Équateur terrestre",
+     "url": "https://fr.wikipedia.org/wiki/%C3%89quateur_terrestre"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-tunnel-manche",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "En quelle année le tunnel sous la Manche a-t-il été inauguré ?",
+   "answer": 1994,
+   "unit": "année",
+   "min": 1950,
+   "max": 2020,
+   "decimals": 0,
+   "explanation": "Le 6 mai 1994.",
+   "sources": [
+    {
+     "label": "Wikipédia · Tunnel sous la Manche",
+     "url": "https://fr.wikipedia.org/wiki/Tunnel_sous_la_Manche"
+    }
+   ],
+   "review": {
+    "status": "review"
+   },
+   "decades": [
+    "1990s"
+   ]
+  },
+  {
+   "id": "jc-pays-danube",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de pays le Danube traverse-t-il ou longe-t-il ?",
+   "answer": 10,
+   "unit": "pays",
+   "min": 0,
+   "max": 30,
+   "decimals": 0,
+   "explanation": "Dix : Allemagne, Autriche, Slovaquie, Hongrie, Croatie, Serbie, Roumanie, Bulgarie, Moldavie et Ukraine.",
+   "sources": [
+    {
+     "label": "Wikipédia · Danube",
+     "url": "https://fr.wikipedia.org/wiki/Danube"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-touches-noires-piano",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de touches noires compte un piano standard de 88 touches ?",
+   "answer": 36,
+   "unit": "touches",
+   "min": 0,
+   "max": 88,
+   "decimals": 0,
+   "explanation": "36 touches noires et 52 blanches.",
+   "sources": [
+    {
+     "label": "Wikipédia · Piano",
+     "url": "https://fr.wikipedia.org/wiki/Piano"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-annee-mort-louis-xiv",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "En quelle année est mort Louis XIV ?",
+   "answer": 1715,
+   "unit": "année",
+   "min": 1500,
+   "max": 1900,
+   "decimals": 0,
+   "explanation": "En 1715, après 72 ans de règne, le plus long de l'histoire de France.",
+   "sources": [
+    {
+     "label": "Wikipédia · Louis XIV",
+     "url": "https://fr.wikipedia.org/wiki/Louis_XIV"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-altitude-mont-blanc",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est l'altitude du mont Blanc ?",
+   "answer": 4806,
+   "unit": "mètres",
+   "min": 0,
+   "max": 9000,
+   "decimals": 0,
+   "explanation": "Environ 4 806 mètres. Elle varie de quelques mètres selon l'épaisseur de neige au sommet.",
+   "sources": [
+    {
+     "label": "Wikipédia · Mont Blanc",
+     "url": "https://fr.wikipedia.org/wiki/Mont_Blanc"
+    }
+   ],
+   "review": {
+    "status": "review"
+   },
+   "referenceDate": "mesures récentes (2021-2023)"
+  }
+ ]
+}

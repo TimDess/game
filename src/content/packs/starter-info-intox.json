@@ -1,0 +1,778 @@
+{
+ "id": "starter-info-intox",
+ "title": "Pack de démarrage · Info ou intox",
+ "version": 1,
+ "status": "review",
+ "items": [
+  {
+   "id": "ii-pieuvre-trois-coeurs",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Une pieuvre a trois cœurs.",
+   "isTrue": true,
+   "explanation": "Info ! Deux cœurs envoient le sang vers les branchies, le troisième vers le reste du corps.",
+   "sources": [
+    {
+     "label": "Wikipédia · Octopoda",
+     "url": "https://fr.wikipedia.org/wiki/Octopoda"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-autruche-tete-sable",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Quand elle a peur, l'autruche cache sa tête dans le sable.",
+   "isTrue": false,
+   "explanation": "Intox ! C'est une légende. Elle se couche parfois au sol, ce qui a pu faire croire qu'elle s'enterrait la tête.",
+   "sources": [
+    {
+     "label": "Wikipédia · Autruche d'Afrique",
+     "url": "https://fr.wikipedia.org/wiki/Autruche_d%27Afrique"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-tour-eiffel-ete",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "statement": "La tour Eiffel est un peu plus haute en été qu'en hiver.",
+   "isTrue": true,
+   "explanation": "Info ! Le métal se dilate avec la chaleur : la tour peut gagner une dizaine de centimètres.",
+   "sources": [
+    {
+     "label": "Wikipédia · Tour Eiffel",
+     "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-cerveau-10-pourcent",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Nous n'utilisons que 10 % de notre cerveau.",
+   "isTrue": false,
+   "explanation": "Intox ! L'imagerie médicale montre que toutes les zones du cerveau servent, pas en même temps mais au fil de la journée.",
+   "sources": [
+    {
+     "label": "Wikipédia · Mythe des 10 % du cerveau",
+     "url": "https://fr.wikipedia.org/wiki/Mythe_des_10_%25_du_cerveau"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-flamant-rose-couleur",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Les flamants roses doivent leur couleur à ce qu'ils mangent.",
+   "isTrue": true,
+   "explanation": "Info ! Les pigments de leurs petites crevettes et algues colorent leurs plumes.",
+   "sources": [
+    {
+     "label": "Wikipédia · Phoenicopteridae",
+     "url": "https://fr.wikipedia.org/wiki/Phoenicopteridae"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-foudre-deux-fois",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "statement": "La foudre ne tombe jamais deux fois au même endroit.",
+   "isTrue": false,
+   "explanation": "Intox ! Les points élevés, comme les grandes tours, sont frappés de nombreuses fois chaque année.",
+   "sources": [
+    {
+     "label": "Wikipédia · Foudre",
+     "url": "https://fr.wikipedia.org/wiki/Foudre"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-koala-sommeil",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Un koala peut dormir près de 20 heures par jour.",
+   "isTrue": true,
+   "explanation": "Info ! Les feuilles d'eucalyptus apportent très peu d'énergie : il économise ses forces.",
+   "sources": [
+    {
+     "label": "Wikipédia · Koala",
+     "url": "https://fr.wikipedia.org/wiki/Koala"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-cameleon-camouflage",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Le caméléon change de couleur uniquement pour se camoufler.",
+   "isTrue": false,
+   "explanation": "Intox ! Il change surtout de couleur pour communiquer et selon la température ou son humeur.",
+   "sources": [
+    {
+     "label": "Wikipédia · Chamaeleonidae",
+     "url": "https://fr.wikipedia.org/wiki/Chamaeleonidae"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-arbres-etoiles",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Il y a plus d'arbres sur Terre que d'étoiles dans notre galaxie.",
+   "isTrue": true,
+   "explanation": "Info ! Une étude de 2015 estime environ 3 000 milliards d'arbres, contre quelques centaines de milliards d'étoiles dans la Voie lactée.",
+   "sources": [
+    {
+     "label": "Nature (2015) · Mapping tree density at a global scale",
+     "url": "https://www.nature.com/articles/nature14967"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-chauve-souris-aveugle",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Les chauves-souris sont aveugles.",
+   "isTrue": false,
+   "explanation": "Intox ! Elles voient, mais beaucoup utilisent aussi l'écho de leurs cris pour se repérer dans le noir.",
+   "sources": [
+    {
+     "label": "Wikipédia · Chiroptera",
+     "url": "https://fr.wikipedia.org/wiki/Chiroptera"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-loutres-main",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Les loutres de mer se tiennent parfois par la patte pour ne pas dériver en dormant.",
+   "isTrue": true,
+   "explanation": "Info ! On les voit aussi s'enrouler dans les algues pour rester sur place.",
+   "sources": [
+    {
+     "label": "Wikipédia · Loutre de mer",
+     "url": "https://fr.wikipedia.org/wiki/Loutre_de_mer"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-napoleon-petit",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "statement": "Napoléon était particulièrement petit pour son époque.",
+   "isTrue": false,
+   "explanation": "Intox ! Il mesurait environ 1,69 m, une taille moyenne pour l'époque. La légende vient en partie de caricatures anglaises.",
+   "sources": [
+    {
+     "label": "Wikipédia · Napoléon Ier",
+     "url": "https://fr.wikipedia.org/wiki/Napol%C3%A9on_Ier"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-terre-aplatie",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "La Terre n'est pas parfaitement ronde : elle est un peu aplatie aux pôles.",
+   "isTrue": true,
+   "explanation": "Info ! Sa rotation la fait légèrement gonfler à l'équateur.",
+   "sources": [
+    {
+     "label": "Wikipédia · Figure de la Terre",
+     "url": "https://fr.wikipedia.org/wiki/Figure_de_la_Terre"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-banane-radioactive",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Les bananes sont très légèrement radioactives.",
+   "isTrue": true,
+   "explanation": "Info ! Elles contiennent du potassium, dont une infime partie est radioactive. C'est sans aucun danger.",
+   "sources": [
+    {
+     "label": "Wikipédia · Dose équivalente en banane",
+     "url": "https://fr.wikipedia.org/wiki/Dose_%C3%A9quivalente_en_banane"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-chewing-gum-sept-ans",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Un chewing-gum avalé reste sept ans dans l'estomac.",
+   "isTrue": false,
+   "explanation": "Intox ! Il n'est pas digéré, mais il est évacué naturellement en quelques jours.",
+   "sources": [
+    {
+     "label": "Wikipédia · Gomme à mâcher",
+     "url": "https://fr.wikipedia.org/wiki/Gomme_%C3%A0_m%C3%A2cher"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-abeilles-danse",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Les abeilles s'indiquent le chemin des fleurs en dansant.",
+   "isTrue": true,
+   "explanation": "Info ! La « danse frétillante » indique la direction et la distance de la nourriture.",
+   "sources": [
+    {
+     "label": "Wikipédia · Danse des abeilles",
+     "url": "https://fr.wikipedia.org/wiki/Danse_des_abeilles"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-venus-sens-inverse",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Vénus tourne sur elle-même dans le sens inverse de la plupart des planètes.",
+   "isTrue": true,
+   "explanation": "Info ! Sur Vénus, le Soleil se lèverait à l'ouest.",
+   "sources": [
+    {
+     "label": "Wikipédia · Vénus (planète)",
+     "url": "https://fr.wikipedia.org/wiki/V%C3%A9nus_(plan%C3%A8te)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-sang-bleu",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Dans nos veines, le sang est bleu.",
+   "isTrue": false,
+   "explanation": "Intox ! Il est toujours rouge, plus foncé dans les veines. Les veines paraissent bleues à travers la peau.",
+   "sources": [
+    {
+     "label": "Wikipédia · Sang",
+     "url": "https://fr.wikipedia.org/wiki/Sang"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-mot-robot-theatre",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Le mot « robot » vient d'une pièce de théâtre tchèque.",
+   "isTrue": true,
+   "explanation": "Info ! Il apparaît en 1920 dans la pièce R.U.R. de Karel Čapek.",
+   "sources": [
+    {
+     "label": "Wikipédia · R. U. R.",
+     "url": "https://fr.wikipedia.org/wiki/R._U._R."
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-taureau-rouge",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Le taureau fonce sur la cape parce qu'elle est rouge.",
+   "isTrue": false,
+   "explanation": "Intox ! Il distingue mal le rouge : c'est le mouvement de la cape qui l'attire.",
+   "sources": [
+    {
+     "label": "Wikipédia · Taureau",
+     "url": "https://fr.wikipedia.org/wiki/Taureau"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-venus-jour-annee",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Sur Vénus, une journée dure plus longtemps qu'une année.",
+   "isTrue": true,
+   "explanation": "Info ! Elle met environ 243 jours terrestres à tourner sur elle-même et environ 225 à faire le tour du Soleil.",
+   "sources": [
+    {
+     "label": "Wikipédia · Vénus (planète)",
+     "url": "https://fr.wikipedia.org/wiki/V%C3%A9nus_(plan%C3%A8te)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-miel-conservation",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Bien fermé, le miel peut se conserver pendant des siècles.",
+   "isTrue": true,
+   "explanation": "Info ! Très sucré et pauvre en eau, il empêche presque tous les microbes de se développer.",
+   "sources": [
+    {
+     "label": "Wikipédia · Miel",
+     "url": "https://fr.wikipedia.org/wiki/Miel"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-escargot-dormir",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Un escargot peut rester endormi plusieurs mois dans sa coquille.",
+   "isTrue": true,
+   "explanation": "Info ! Il ferme sa coquille et ralentit tout pour passer l'hiver ou une période trop sèche.",
+   "sources": [
+    {
+     "label": "Wikipédia · Escargot",
+     "url": "https://fr.wikipedia.org/wiki/Escargot"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-cleopatre-iphone",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Cléopâtre a vécu plus près de l'invention de l'iPhone que de la construction de la grande pyramide de Gizeh.",
+   "isTrue": true,
+   "explanation": "Info ! La grande pyramide date d'environ 2560 av. J.-C., Cléopâtre est morte en 30 av. J.-C. : environ 2 500 ans d'écart, contre environ 2 040 ans jusqu'à 2007.",
+   "sources": [
+    {
+     "label": "Wikipédia · Cléopâtre VII",
+     "url": "https://fr.wikipedia.org/wiki/Cl%C3%A9op%C3%A2tre_VII"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-oxford-azteques",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "statement": "L'université d'Oxford existait déjà avant la fondation de Tenochtitlan, la capitale aztèque.",
+   "isTrue": true,
+   "explanation": "Info ! On enseigne à Oxford depuis la fin du XIe siècle ; Tenochtitlan a été fondée vers 1325.",
+   "sources": [
+    {
+     "label": "Wikipédia · Université d'Oxford",
+     "url": "https://fr.wikipedia.org/wiki/Universit%C3%A9_d%27Oxford"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-requins-arbres",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Les requins sont apparus sur Terre avant les arbres.",
+   "isTrue": true,
+   "explanation": "Info ! Les premiers requins remontent à environ 450 millions d'années, les premiers arbres à environ 385 millions d'années.",
+   "sources": [
+    {
+     "label": "Wikipédia · Selachimorpha",
+     "url": "https://fr.wikipedia.org/wiki/Selachimorpha"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-diamant-graphite",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Le diamant et la mine d'un crayon sont faits du même élément chimique.",
+   "isTrue": true,
+   "explanation": "Info ! Les deux sont du carbone pur, organisé différemment : le graphite de la mine et le diamant.",
+   "sources": [
+    {
+     "label": "Wikipédia · Carbone",
+     "url": "https://fr.wikipedia.org/wiki/Carbone"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-eclair-soleil",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Un éclair est plus chaud que la surface du Soleil.",
+   "isTrue": true,
+   "explanation": "Info ! Un éclair peut atteindre environ 30 000 °C, contre environ 5 500 °C à la surface du Soleil.",
+   "sources": [
+    {
+     "label": "Wikipédia · Éclair (météorologie)",
+     "url": "https://fr.wikipedia.org/wiki/%C3%89clair_(m%C3%A9t%C3%A9orologie)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-verre-liquide",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Les vitraux anciens sont plus épais en bas parce que le verre coule très lentement avec les siècles.",
+   "isTrue": false,
+   "explanation": "Intox ! Le verre ne coule pas à température ambiante. Les vitres anciennes étaient irrégulières dès leur fabrication.",
+   "sources": [
+    {
+     "label": "Wikipédia · Verre",
+     "url": "https://fr.wikipedia.org/wiki/Verre"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-koala-empreintes",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 4,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Les empreintes digitales des koalas ressemblent beaucoup à celles des humains.",
+   "isTrue": true,
+   "explanation": "Info ! Elles sont si proches des nôtres qu'elles sont difficiles à distinguer, même au microscope.",
+   "sources": [
+    {
+     "label": "Wikipédia · Koala",
+     "url": "https://fr.wikipedia.org/wiki/Koala"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-saturne-flotte",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Saturne est moins dense que l'eau.",
+   "isTrue": true,
+   "explanation": "Info ! Sa densité moyenne est d'environ 0,7 : dans une baignoire géante, elle flotterait.",
+   "sources": [
+    {
+     "label": "Wikipédia · Saturne (planète)",
+     "url": "https://fr.wikipedia.org/wiki/Saturne_(plan%C3%A8te)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-einstein-nobel-relativite",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Einstein a reçu le prix Nobel de physique pour sa théorie de la relativité.",
+   "isTrue": false,
+   "explanation": "Intox ! Il l'a reçu en 1921 pour ses travaux sur l'effet photoélectrique.",
+   "sources": [
+    {
+     "label": "Wikipédia · Albert Einstein",
+     "url": "https://fr.wikipedia.org/wiki/Albert_Einstein"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-mars-deux-lunes",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Mars possède deux lunes.",
+   "isTrue": true,
+   "explanation": "Info ! Phobos et Deimos, deux petits satellites à la forme irrégulière.",
+   "sources": [
+    {
+     "label": "Wikipédia · Mars (planète)",
+     "url": "https://fr.wikipedia.org/wiki/Mars_(plan%C3%A8te)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-jeu-cartes-atomes",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Il y a plus de façons de mélanger un jeu de 52 cartes que d'atomes sur Terre.",
+   "isTrue": true,
+   "explanation": "Info ! On compte environ 8 × 10⁶⁷ ordres possibles, contre environ 10⁵⁰ atomes pour toute la Terre.",
+   "sources": [
+    {
+     "label": "Wikipédia · Factorielle",
+     "url": "https://fr.wikipedia.org/wiki/Factorielle"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-muraille-plus-vieille-romains",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Les premières portions de la Grande Muraille de Chine sont plus anciennes que l'Empire romain.",
+   "isTrue": true,
+   "explanation": "Info ! Des murs défensifs y sont construits dès le VIIe siècle av. J.-C. ; l'Empire romain commence en 27 av. J.-C.",
+   "sources": [
+    {
+     "label": "Wikipédia · Grande Muraille",
+     "url": "https://fr.wikipedia.org/wiki/Grande_Muraille"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  }
+ ]
+}

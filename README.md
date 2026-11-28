@@ -2,7 +2,7 @@
 
 Le jeu qui s'adapte aux personnes autour de la table : une boîte de jeux de société sur téléphone pour les amis, les couples et les familles. Gratuit, sans compte, sans publicité.
 
-**Statut : Phase 1 livrée.** Il est possible de jouer un vrai quiz local, chacun son tour, sur un seul téléphone (2 à 8 joueurs), avec les thèmes clair et sombre.
+**Statut : Phase 2 en cours.** Sur un seul téléphone (2 à 8 joueurs), on peut jouer au mode Mix ou à l'un des trois jeux (Quiz, Info ou intox, Juste chiffre), avec un niveau réglable de 1 à 5, en clair ou en sombre.
 
 ## Démarrer
 

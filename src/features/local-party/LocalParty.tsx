@@ -8,98 +8,111 @@ import { Icon } from "@/components/ui/Icon";
 import { LOCAL_PARTY_LIMITS } from "@/config/app";
 import { randomSeed } from "@/engine/core/rng";
 import type { Player } from "@/engine/core/types";
-import { reduceAnswer, remainingMs as computeRemaining, type AnswerAction, type AnswerState } from "@/engine/mechanics/answer/reducer";
+import { remainingMs as computeRemaining, type AnswerAction } from "@/engine/mechanics/answer/reducer";
 import { useMotionPreference } from "@/features/theme/usePreferences";
-import { createQuizRound } from "@/games/quiz/setup";
-import { GameBar, Handoff, PauseDialog, QuestionScreen, RoundIntro } from "./GameScreens";
+import { createParty, reduceParty, type PartyAction, type PartySettings } from "@/games/party";
+import { roundContentIds, type RoundAction } from "@/games/rounds";
+import { EstimateRound } from "./EstimateRound";
+import { GameBar, Handoff, PauseDialog, QuestionScreen } from "./GameScreens";
+import { InfoIntoxRound } from "./InfoIntoxRound";
+import { Intermission, PartyBar, PartyRoundIntro } from "./PartyScreens";
 import { Results } from "./Results";
 import { SetupPlayers } from "./SetupPlayers";
 import { SetupSettings } from "./SetupSettings";
-import { clearParty, loadParty, loadRecentIds, rememberIds, saveParty, type PartySettings, type StoredParty } from "./storage";
+import { clearParty, loadParty, loadRecentIds, rememberIds, saveParty, type StoredParty } from "./storage";
 import { useNow } from "./useNow";
 
-const DEFAULT_SETTINGS: PartySettings = { questionsPerPlayer: 3, timerSeconds: 20 };
+const DEFAULT_SETTINGS: PartySettings = { mode: "mix", format: "standard", difficulty: 3, timerSeconds: 20 };
 
-const INITIAL: StoredParty = { v: 1, stage: "setup", setupStep: 0, players: [], settings: DEFAULT_SETTINGS, game: null };
+const INITIAL: StoredParty = { v: 2, stage: "setup", setupStep: 0, players: [], settings: DEFAULT_SETTINGS, party: null };
 
 export function LocalParty() {
   const router = useRouter();
   const { motion: motionPref } = useMotionPreference();
-  const [party, setParty] = useState<StoredParty>(INITIAL);
+  const [stored, setStored] = useState<StoredParty>(INITIAL);
   const [restored, setRestored] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
   const timeoutSent = useRef<number | null>(null);
 
   // Reprise d'une partie en cours (rechargement, téléphone verrouillé).
   useEffect(() => {
     const saved = loadParty();
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (saved) setParty(saved);
+    if (saved) setStored(saved);
     setRestored(true);
   }, []);
   useEffect(() => {
-    if (restored) saveParty(party);
-  }, [party, restored]);
+    if (restored) saveParty(stored);
+  }, [stored, restored]);
 
-  const game = party.game;
-  const timerActive = game?.phase === "question" && game.deadline !== null;
+  const party = stored.party;
+  const round = party?.phase === "playing" ? party.round : null;
+  const quiz = round?.gameId === "quiz" ? round.state : null;
+  const timerActive = quiz?.phase === "question" && quiz.deadline !== null;
   const now = useNow(Boolean(timerActive));
-  const rawRemaining = game && now > 0 ? computeRemaining(game, now) : game?.pausedRemainingMs ?? null;
-  const totalMs = (game?.settings.timerSeconds ?? 0) * 1000;
+  const totalMs = (quiz?.settings.timerSeconds ?? 0) * 1000;
+  const rawRemaining = quiz ? (now > 0 ? computeRemaining(quiz, now) : quiz.pausedRemainingMs) : null;
   const remaining = rawRemaining === null ? (timerActive ? totalMs : null) : Math.min(rawRemaining, totalMs);
 
-  const dispatch = useCallback((action: AnswerAction) => {
-    setParty((current) => {
-      if (!current.game) return current;
-      const result = reduceAnswer(current.game, action, { now: Date.now() });
-      return result.ok ? { ...current, game: result.state } : current;
+  const dispatch = useCallback((action: PartyAction) => {
+    setStored((current) => {
+      if (!current.party) return current;
+      const result = reduceParty(current.party, action, { now: Date.now() }, loadRecentIds());
+      if (!result.ok) return current;
+      // Mémorise les contenus de chaque nouvelle manche pour éviter de les revoir trop tôt.
+      if (action.type === "next_round" && result.state.round && result.state.round !== current.party.round) {
+        rememberIds(roundContentIds(result.state.round));
+      }
+      return { ...current, party: result.state };
     });
   }, []);
+  const dispatchRound = useCallback((action: RoundAction) => dispatch({ type: "round", action }), [dispatch]);
+  const dispatchQuiz = useCallback((action: AnswerAction) => dispatchRound({ gameId: "quiz", action }), [dispatchRound]);
 
   // Fin du chrono : une seule demande de fin par question.
   useEffect(() => {
-    if (!game || game.phase !== "question" || game.deadline === null) return;
-    if (remaining === 0 && timeoutSent.current !== game.version) {
-      timeoutSent.current = game.version;
-      dispatch({ type: "timeout" });
+    if (!quiz || quiz.phase !== "question" || quiz.deadline === null) return;
+    if (remaining === 0 && timeoutSent.current !== quiz.version) {
+      timeoutSent.current = quiz.version;
+      dispatchQuiz({ type: "timeout" });
     }
-  }, [game, remaining, dispatch]);
+  }, [quiz, remaining, dispatchQuiz]);
 
-  const startGame = useCallback((players: Player[], settings: PartySettings, previous?: AnswerState | null) => {
-    const recent = loadRecentIds();
-    previous?.turns.forEach((t) => recent.add(t.question.id));
-    const round = createQuizRound({ players, questionsPerPlayer: settings.questionsPerPlayer, timerSeconds: settings.timerSeconds, seed: randomSeed(), recentIds: recent });
-    rememberIds(round.turns.map((t) => t.question.id));
-    setNotice(round.turns.length < players.length * settings.questionsPerPlayer ? "La bibliothèque est encore petite : la manche a été raccourcie pour éviter les répétitions." : null);
-    setParty({ v: 1, stage: "playing", setupStep: 1, players, settings, game: round });
+  const startParty = useCallback((players: Player[], settings: PartySettings) => {
+    const p = createParty({ players, settings, seed: randomSeed(), recentIds: loadRecentIds() });
+    if (p.round) rememberIds(roundContentIds(p.round));
+    setStored({ v: 2, stage: "playing", setupStep: 1, players, settings, party: p });
   }, []);
 
   const openMenu = () => {
-    if (game?.phase === "question" && game.deadline !== null) dispatch({ type: "pause" });
+    if (quiz?.phase === "question" && quiz.deadline !== null) dispatchQuiz({ type: "pause" });
     setMenuOpen(true);
   };
   const closeMenu = () => {
-    if (game?.pausedRemainingMs !== null) dispatch({ type: "resume" });
+    if (quiz && quiz.pausedRemainingMs !== null) dispatchQuiz({ type: "resume" });
     setMenuOpen(false);
+  };
+  const backToSetup = () => {
+    clearParty();
+    setStored({ ...INITIAL, players: stored.players, settings: stored.settings, setupStep: 1 });
   };
   const quit = () => {
     setMenuOpen(false);
     clearParty();
-    setParty({ ...INITIAL, players: party.players, settings: party.settings });
+    setStored({ ...INITIAL, players: stored.players, settings: stored.settings });
     router.push("/");
   };
 
   /* ─── Préparation ─────────────────────────────────────────────────── */
-  if (party.stage === "setup" || !game) {
-    const step = party.setupStep;
-    const canContinue = party.players.length >= LOCAL_PARTY_LIMITS.minPlayers;
+  if (stored.stage === "setup" || !party) {
+    const step = stored.setupStep;
+    const canContinue = stored.players.length >= LOCAL_PARTY_LIMITS.minPlayers;
     return (
       <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <header className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => (step === 0 ? router.push("/") : setParty({ ...party, setupStep: 0 }))}
+            onClick={() => (step === 0 ? router.push("/") : setStored({ ...stored, setupStep: 0 }))}
             aria-label={step === 0 ? "Retour à l'accueil" : "Étape précédente"}
             className="press inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface shadow-soft"
           >
@@ -115,25 +128,23 @@ export function LocalParty() {
 
         <main className="flex-1 pt-6">
           {step === 0 ? (
-            <SetupPlayers players={party.players} onChange={(players) => setParty({ ...party, players })} />
+            <SetupPlayers players={stored.players} onChange={(players) => setStored({ ...stored, players })} />
           ) : (
-            <SetupSettings playerCount={party.players.length} settings={party.settings} onChange={(settings) => setParty({ ...party, settings })} />
+            <SetupSettings playerCount={stored.players.length} settings={stored.settings} onChange={(settings) => setStored({ ...stored, settings })} />
           )}
         </main>
 
         <div className="sticky bottom-0 -mx-5 bg-linear-to-t from-bg from-70% to-transparent px-5 pt-6 pb-1">
           {step === 0 ? (
             <>
-              {!canContinue && (
-                <p className="mb-2 text-center text-sm font-semibold text-muted">Ajoute au moins {LOCAL_PARTY_LIMITS.minPlayers} joueurs.</p>
-              )}
-              <Button className="w-full" disabled={!canContinue} onClick={() => setParty({ ...party, setupStep: 1 })}>
+              {!canContinue && <p className="mb-2 text-center text-sm font-semibold text-muted">Ajoute au moins {LOCAL_PARTY_LIMITS.minPlayers} joueurs.</p>}
+              <Button className="w-full" disabled={!canContinue} onClick={() => setStored({ ...stored, setupStep: 1 })}>
                 Continuer <Icon name="arrowRight" />
               </Button>
             </>
           ) : (
-            <Button className="w-full" onClick={() => startGame(party.players, party.settings)}>
-              C&apos;est parti · {party.players.length} joueurs
+            <Button className="w-full" disabled={!canContinue} onClick={() => startParty(stored.players, stored.settings)}>
+              C&apos;est parti · {stored.players.length} joueurs
             </Button>
           )}
         </div>
@@ -142,21 +153,44 @@ export function LocalParty() {
   }
 
   /* ─── Partie ──────────────────────────────────────────────────────── */
-  const turn = game.turns[game.turnIndex];
-  const currentPlayer = game.players.find((p) => p.id === turn.playerId)!;
-  const nextTurn = game.turns[game.turnIndex + 1];
-  const nextPlayer = nextTurn ? game.players.find((p) => p.id === nextTurn.playerId) ?? null : null;
-  const screenKey = game.phase === "question" || game.phase === "reveal" ? `question-${game.turnIndex}` : `${game.phase}-${game.turnIndex}`;
+  const quizPlaying = quiz && (quiz.phase === "question" || quiz.phase === "reveal");
+  let screenKey: string = `${party.phase}-${party.roundIndex}`;
+  if (round?.gameId === "quiz") screenKey += `-${quiz!.phase === "reveal" ? "question" : quiz!.phase}-${quiz!.turnIndex}`;
+  if (round?.gameId === "info-intox") screenKey += `-${round.state.index}`;
+  if (round?.gameId === "juste-chiffre") screenKey += `-${round.state.phase}-${round.state.turn}`;
+
+  let content: React.ReactNode = null;
+  if (party.phase === "round_intro") content = <PartyRoundIntro party={party} onStart={() => dispatch({ type: "begin_round" })} />;
+  else if (party.phase === "intermission")
+    content = (
+      <Intermission
+        party={party}
+        onNext={() => dispatch({ type: "next_round" })}
+        onEnd={() => dispatch({ type: "end_party" })}
+        onDifficulty={(difficulty) => dispatch({ type: "update_settings", settings: { difficulty } })}
+      />
+    );
+  else if (party.phase === "finished")
+    content = <Results party={party} onRematch={() => startParty(stored.players, stored.settings)} onChangePlayers={backToSetup} />;
+  else if (round?.gameId === "quiz" && quiz) {
+    const turn = quiz.turns[quiz.turnIndex];
+    const current = quiz.players.find((p) => p.id === turn.playerId)!;
+    const nextTurn = quiz.turns[quiz.turnIndex + 1];
+    const nextPlayer = nextTurn ? quiz.players.find((p) => p.id === nextTurn.playerId) ?? null : null;
+    content =
+      quiz.phase === "handoff" ? (
+        <Handoff player={current} label={`Question ${quiz.turnIndex + 1} sur ${quiz.turns.length}`} onReady={() => dispatchQuiz({ type: "begin_turn" })} />
+      ) : (
+        <QuestionScreen state={quiz} remainingMs={remaining} onAnswer={(choice) => dispatchQuiz({ type: "answer", choice })} onNext={() => dispatchQuiz({ type: "next" })} nextPlayer={nextPlayer} />
+      );
+  } else if (round?.gameId === "info-intox") content = <InfoIntoxRound state={round.state} onAction={(action) => dispatchRound({ gameId: "info-intox", action })} />;
+  else if (round?.gameId === "juste-chiffre") content = <EstimateRound state={round.state} onAction={(action) => dispatchRound({ gameId: "juste-chiffre", action })} />;
 
   return (
     <MotionConfig reducedMotion={motionPref === "reduced" ? "always" : "user"}>
       <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col overflow-x-clip px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-        {game.phase !== "finished" && <GameBar state={game} remainingMs={remaining} onMenu={openMenu} />}
-        {notice && game.phase === "intro" && (
-          <p role="status" className="mt-2 rounded-2xl bg-table px-4 py-3 text-sm">
-            {notice}
-          </p>
-        )}
+        {party.phase !== "finished" &&
+          (quizPlaying ? <GameBar state={quiz!} remainingMs={remaining} onMenu={openMenu} /> : <PartyBar party={party} onMenu={openMenu} />)}
         <main className="flex flex-1 flex-col pt-3">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -167,33 +201,25 @@ export function LocalParty() {
               exit={{ opacity: 0, x: -28 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
             >
-              {game.phase === "intro" && <RoundIntro state={game} onStart={() => dispatch({ type: "start" })} />}
-              {game.phase === "handoff" && (
-                <Handoff player={currentPlayer} index={game.turnIndex} total={game.turns.length} onReady={() => dispatch({ type: "begin_turn" })} />
-              )}
-              {(game.phase === "question" || game.phase === "reveal") && (
-                <QuestionScreen
-                  state={game}
-                  remainingMs={remaining}
-                  onAnswer={(choice) => dispatch({ type: "answer", choice })}
-                  onNext={() => dispatch({ type: "next" })}
-                  nextPlayer={nextPlayer}
-                />
-              )}
-              {game.phase === "finished" && (
-                <Results
-                  state={game}
-                  onRematch={() => startGame(party.players, party.settings, game)}
-                  onChangePlayers={() => {
-                    clearParty();
-                    setParty({ ...INITIAL, players: party.players, settings: party.settings });
-                  }}
-                />
-              )}
+              {content}
             </motion.div>
           </AnimatePresence>
         </main>
-        {menuOpen && <PauseDialog timed={game.pausedRemainingMs !== null} onResume={closeMenu} onQuit={quit} />}
+        {menuOpen && (
+          <PauseDialog
+            timed={Boolean(quiz && quiz.pausedRemainingMs !== null)}
+            onResume={closeMenu}
+            onQuit={quit}
+            onEnd={
+              party.history.length > 0
+                ? () => {
+                    setMenuOpen(false);
+                    dispatch({ type: "end_party" });
+                  }
+                : undefined
+            }
+          />
+        )}
       </div>
     </MotionConfig>
   );

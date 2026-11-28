@@ -1,4 +1,6 @@
 import type { GameId } from "@/engine/core/types";
+import { infoIntoxDefinition } from "./info-intox/definition";
+import { justeChiffreDefinition } from "./juste-chiffre/definition";
 import { quizDefinition } from "./quiz/definition";
 import type { GameDefinition } from "./types";
 
@@ -8,6 +10,8 @@ import type { GameDefinition } from "./types";
  */
 export const GAMES: Record<GameId, GameDefinition> = {
   quiz: quizDefinition,
+  "info-intox": infoIntoxDefinition,
+  "juste-chiffre": justeChiffreDefinition,
 };
 
 export const GAME_LIST: GameDefinition[] = Object.values(GAMES);

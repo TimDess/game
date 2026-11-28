@@ -1,323 +1,2146 @@
 {
-  "id": "starter-quiz",
-  "title": "Pack de démarrage · Quiz",
-  "version": 1,
-  "status": "review",
-  "items": [
+ "id": "starter-quiz",
+ "title": "Pack de démarrage · Quiz",
+ "version": 1,
+ "status": "review",
+ "items": [
+  {
+   "id": "quiz-planete-proche-soleil",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle planète est la plus proche du Soleil ?",
+   "options": [
+    "Mercure",
+    "Vénus",
+    "Mars",
+    "La Terre"
+   ],
+   "answerIndex": 0,
+   "explanation": "Mercure tourne en moyenne à environ 58 millions de km du Soleil.",
+   "sources": [
     {
-      "id": "quiz-planete-proche-soleil", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "science", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
-      "prompt": "Quelle planète est la plus proche du Soleil ?",
-      "options": ["Mercure", "Vénus", "Mars", "La Terre"], "answerIndex": 0,
-      "explanation": "Mercure tourne en moyenne à environ 58 millions de km du Soleil.",
-      "sources": [{ "label": "Wikipédia · Mercure (planète)", "url": "https://fr.wikipedia.org/wiki/Mercure_(plan%C3%A8te)" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-pattes-araignee", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "animals", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
-      "prompt": "Combien de pattes a une araignée ?",
-      "options": ["6", "8", "10", "12"], "answerIndex": 1,
-      "explanation": "Les araignées sont des arachnides : elles ont 8 pattes, contre 6 pour les insectes.",
-      "sources": [{ "label": "Wikipédia · Araignée", "url": "https://fr.wikipedia.org/wiki/Araign%C3%A9e" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-capitale-australie", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "geography", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international",
-      "prompt": "Quelle est la capitale de l'Australie ?",
-      "options": ["Sydney", "Melbourne", "Canberra", "Perth"], "answerIndex": 2,
-      "explanation": "Sydney est la plus grande ville, mais la capitale fédérale est Canberra.",
-      "sources": [{ "label": "Wikipédia · Canberra", "url": "https://fr.wikipedia.org/wiki/Canberra" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-plus-grand-ocean", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "geography", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
-      "prompt": "Quel est le plus grand océan du monde ?",
-      "options": ["L'océan Atlantique", "L'océan Indien", "L'océan Arctique", "L'océan Pacifique"], "answerIndex": 3,
-      "explanation": "Le Pacifique couvre à lui seul environ un tiers de la surface de la Terre.",
-      "sources": [{ "label": "Wikipédia · Océan Pacifique", "url": "https://fr.wikipedia.org/wiki/Oc%C3%A9an_Pacifique" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-joueurs-football", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "sport", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
-      "prompt": "Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?",
-      "options": ["9", "10", "11", "12"], "answerIndex": 2,
-      "explanation": "Onze joueurs par équipe, gardien compris.",
-      "sources": [{ "label": "Wikipédia · Football", "url": "https://fr.wikipedia.org/wiki/Football" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-joconde-peintre", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "art", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
-      "prompt": "Qui a peint La Joconde ?",
-      "options": ["Michel-Ange", "Léonard de Vinci", "Raphaël", "Claude Monet"], "answerIndex": 1,
-      "explanation": "Léonard de Vinci l'a peinte au début du XVIe siècle. Elle est exposée au Louvre.",
-      "sources": [{ "label": "Wikipédia · La Joconde", "url": "https://fr.wikipedia.org/wiki/La_Joconde" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-photosynthese-gaz", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "science", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international",
-      "prompt": "Quel gaz les plantes absorbent-elles pour faire la photosynthèse ?",
-      "options": ["L'oxygène", "Le dioxyde de carbone", "L'azote", "L'hélium"], "answerIndex": 1,
-      "explanation": "Elles captent le dioxyde de carbone et rejettent de l'oxygène.",
-      "sources": [{ "label": "Wikipédia · Photosynthèse", "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-premiers-pas-lune", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "history", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international", "decades": ["1960s"],
-      "prompt": "En quelle année un être humain a-t-il marché sur la Lune pour la première fois ?",
-      "options": ["1959", "1969", "1975", "1981"], "answerIndex": 1,
-      "explanation": "Le 21 juillet 1969 (heure de Paris), lors de la mission Apollo 11.",
-      "sources": [{ "label": "Wikipédia · Apollo 11", "url": "https://fr.wikipedia.org/wiki/Apollo_11" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-plus-grand-mammifere", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "animals", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
-      "prompt": "Quel est le plus grand animal vivant sur Terre ?",
-      "options": ["L'éléphant d'Afrique", "La girafe", "La baleine bleue", "Le requin-baleine"], "answerIndex": 2,
-      "explanation": "La baleine bleue peut dépasser 25 mètres de long.",
-      "sources": [{ "label": "Wikipédia · Rorqual bleu", "url": "https://fr.wikipedia.org/wiki/Rorqual_bleu" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-pays-botte", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "geography", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
-      "prompt": "Quel pays a la forme d'une botte sur une carte ?",
-      "options": ["L'Espagne", "La Grèce", "Le Portugal", "L'Italie"], "answerIndex": 3,
-      "explanation": "La péninsule italienne ressemble à une botte qui donne un coup de pied à la Sicile.",
-      "sources": [{ "label": "Wikipédia · Italie", "url": "https://fr.wikipedia.org/wiki/Italie" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-cotes-hexagone", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "science", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
-      "prompt": "Combien de côtés a un hexagone ?",
-      "options": ["5", "6", "7", "8"], "answerIndex": 1,
-      "explanation": "« Hexa » veut dire six. C'est aussi le surnom de la France métropolitaine.",
-      "sources": [{ "label": "Wikipédia · Hexagone", "url": "https://fr.wikipedia.org/wiki/Hexagone" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-langue-bresil", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "geography", "difficulty": 1, "minAge": 10, "rating": "family", "scope": "international",
-      "prompt": "Quelle est la langue officielle du Brésil ?",
-      "options": ["L'espagnol", "Le portugais", "Le brésilien", "L'italien"], "answerIndex": 1,
-      "explanation": "Le Brésil est le pays qui compte le plus de lusophones au monde.",
-      "sources": [{ "label": "Wikipédia · Brésil", "url": "https://fr.wikipedia.org/wiki/Br%C3%A9sil" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-touches-piano", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "music", "difficulty": 2, "minAge": 8, "rating": "family", "scope": "international",
-      "prompt": "Combien de touches compte un piano standard moderne ?",
-      "options": ["66", "76", "88", "100"], "answerIndex": 2,
-      "explanation": "52 touches blanches et 36 noires, soit 88 au total.",
-      "sources": [{ "label": "Wikipédia · Piano", "url": "https://fr.wikipedia.org/wiki/Piano" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-plus-haute-montagne", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "geography", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
-      "prompt": "Quelle est la plus haute montagne du monde ?",
-      "options": ["Le mont Blanc", "Le Kilimandjaro", "L'Everest", "L'Aconcagua"], "answerIndex": 2,
-      "explanation": "L'Everest culmine à environ 8 849 mètres, dans l'Himalaya.",
-      "sources": [{ "label": "Wikipédia · Everest", "url": "https://fr.wikipedia.org/wiki/Everest" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-metal-liquide", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "science", "difficulty": 2, "minAge": 12, "rating": "family", "scope": "international",
-      "prompt": "Quel métal est liquide à température ambiante ?",
-      "options": ["Le mercure", "Le plomb", "L'aluminium", "Le zinc"], "answerIndex": 0,
-      "explanation": "Le mercure fond à environ −39 °C : il est liquide dans une pièce chauffée.",
-      "sources": [{ "label": "Wikipédia · Mercure (chimie)", "url": "https://fr.wikipedia.org/wiki/Mercure_(chimie)" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-chute-mur-berlin", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "history", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international", "decades": ["1980s"],
-      "prompt": "En quelle année le mur de Berlin est-il tombé ?",
-      "options": ["1979", "1985", "1989", "1993"], "answerIndex": 2,
-      "explanation": "Le 9 novembre 1989, les Berlinois ont commencé à franchir librement le mur.",
-      "sources": [{ "label": "Wikipédia · Chute du mur de Berlin", "url": "https://fr.wikipedia.org/wiki/Chute_du_mur_de_Berlin" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-bebe-grenouille", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "animals", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
-      "prompt": "Comment appelle-t-on le bébé de la grenouille ?",
-      "options": ["Le têtard", "Le grenouillon", "L'alevin", "Le poussin"], "answerIndex": 0,
-      "explanation": "Le têtard vit dans l'eau et respire avec des branchies avant de devenir grenouille.",
-      "sources": [{ "label": "Wikipédia · Têtard", "url": "https://fr.wikipedia.org/wiki/T%C3%AAtard" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-symbole-or", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "science", "difficulty": 3, "minAge": 12, "rating": "family", "scope": "international",
-      "prompt": "Quel est le symbole chimique de l'or ?",
-      "options": ["Or", "Go", "Au", "Ag"], "answerIndex": 2,
-      "explanation": "Au vient du latin « aurum ». Ag est le symbole de l'argent.",
-      "sources": [{ "label": "Wikipédia · Or", "url": "https://fr.wikipedia.org/wiki/Or" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-annee-bissextile", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "culture", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
-      "prompt": "Combien de jours compte une année bissextile ?",
-      "options": ["364", "365", "366", "367"], "answerIndex": 2,
-      "explanation": "On ajoute un 29 février, environ tous les quatre ans.",
-      "sources": [{ "label": "Wikipédia · Année bissextile", "url": "https://fr.wikipedia.org/wiki/Ann%C3%A9e_bissextile" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-game-boy-fabricant", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "videogames", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international", "decades": ["1980s", "1990s"],
-      "prompt": "Quelle entreprise japonaise a créé la console portable Game Boy ?",
-      "options": ["Sony", "Sega", "Nintendo", "Atari"], "answerIndex": 2,
-      "explanation": "La Game Boy est sortie en 1989 au Japon.",
-      "sources": [{ "label": "Wikipédia · Game Boy", "url": "https://fr.wikipedia.org/wiki/Game_Boy" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-course-24-heures", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "motorsport", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "fr",
-      "prompt": "Quelle célèbre course automobile dure 24 heures dans la Sarthe ?",
-      "options": ["Le Rallye Monte-Carlo", "Les 24 Heures du Mans", "Le Grand Prix de Pau", "Le Bol d'or"], "answerIndex": 1,
-      "explanation": "Créée en 1923, elle se court sur le circuit des 24 Heures, au Mans.",
-      "sources": [{ "label": "Wikipédia · 24 Heures du Mans", "url": "https://fr.wikipedia.org/wiki/24_Heures_du_Mans" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-coupe-monde-2018", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "sport", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "fr", "decades": ["2010s"],
-      "prompt": "Quel pays a remporté la Coupe du monde de football 2018 ?",
-      "options": ["La Croatie", "Le Brésil", "L'Allemagne", "La France"], "answerIndex": 3,
-      "explanation": "La France a battu la Croatie 4 à 2 en finale, à Moscou.",
-      "sources": [{ "label": "Wikipédia · Coupe du monde de football 2018", "url": "https://fr.wikipedia.org/wiki/Coupe_du_monde_de_football_2018" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-roi-lion-simba", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "animation", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international", "decades": ["1990s"],
-      "prompt": "Dans quel film d'animation suit-on le lionceau Simba ?",
-      "options": ["Le Livre de la jungle", "Le Roi lion", "Madagascar", "Tarzan"], "answerIndex": 1,
-      "explanation": "Le film d'animation est sorti en 1994.",
-      "sources": [{ "label": "Wikipédia · Le Roi lion", "url": "https://fr.wikipedia.org/wiki/Le_Roi_lion" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-plus-long-fleuve-france", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "geography", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "fr",
-      "prompt": "Quel est le plus long fleuve de France ?",
-      "options": ["La Seine", "Le Rhône", "La Loire", "La Garonne"], "answerIndex": 2,
-      "explanation": "La Loire mesure environ 1 000 km, entièrement en France.",
-      "sources": [{ "label": "Wikipédia · Loire (fleuve)", "url": "https://fr.wikipedia.org/wiki/Loire_(fleuve)" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-cordes-guitare", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "music", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
-      "prompt": "Combien de cordes a une guitare classique ?",
-      "options": ["4", "5", "6", "8"], "answerIndex": 2,
-      "explanation": "Six cordes, accordées du grave à l'aigu : mi, la, ré, sol, si, mi.",
-      "sources": [{ "label": "Wikipédia · Guitare classique", "url": "https://fr.wikipedia.org/wiki/Guitare_classique" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-organe-sang", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "science", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
-      "prompt": "Quel organe pompe le sang dans tout le corps ?",
-      "options": ["Les poumons", "Le cœur", "Le foie", "L'estomac"], "answerIndex": 1,
-      "explanation": "Le cœur bat en moyenne 60 à 100 fois par minute au repos chez l'adulte.",
-      "sources": [{ "label": "Wikipédia · Cœur", "url": "https://fr.wikipedia.org/wiki/C%C5%93ur" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-gutenberg-invention", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "history", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international",
-      "prompt": "Quelle invention a rendu Gutenberg célèbre vers 1450 ?",
-      "options": ["La boussole", "L'imprimerie à caractères mobiles", "Le télescope", "L'horloge mécanique"], "answerIndex": 1,
-      "explanation": "Son procédé a permis d'imprimer des livres bien plus vite qu'à la main.",
-      "sources": [{ "label": "Wikipédia · Johannes Gutenberg", "url": "https://fr.wikipedia.org/wiki/Johannes_Gutenberg" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-ville-lumiere", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "culture", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "fr",
-      "prompt": "Quelle ville surnomme-t-on « la Ville Lumière » ?",
-      "options": ["Lyon", "Paris", "Marseille", "Bruxelles"], "answerIndex": 1,
-      "explanation": "Paris doit ce surnom à son rôle culturel et à son éclairage public précoce.",
-      "sources": [{ "label": "Wikipédia · Paris", "url": "https://fr.wikipedia.org/wiki/Paris" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-www-signification", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "internet", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international", "decades": ["1990s"],
-      "prompt": "Que signifie « www » au début de nombreuses adresses web ?",
-      "options": ["World Wide Web", "Web Without Wires", "World Web Window", "Wide Web Work"], "answerIndex": 0,
-      "explanation": "Le World Wide Web a été inventé au CERN au tournant des années 1990.",
-      "sources": [{ "label": "Wikipédia · World Wide Web", "url": "https://fr.wikipedia.org/wiki/World_Wide_Web" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-lumiere-soleil-terre", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "science", "difficulty": 3, "minAge": 10, "rating": "family", "scope": "international",
-      "prompt": "Combien de temps met la lumière du Soleil pour arriver jusqu'à la Terre ?",
-      "options": ["Environ 8 secondes", "Environ 8 minutes", "Environ 8 heures", "Environ 8 jours"], "answerIndex": 1,
-      "explanation": "Environ 8 minutes et 20 secondes, pour parcourir près de 150 millions de km.",
-      "sources": [{ "label": "Wikipédia · Unité astronomique", "url": "https://fr.wikipedia.org/wiki/Unit%C3%A9_astronomique" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "quiz-kangourou-poche", "game": "quiz", "kind": "single", "language": "fr",
-      "category": "animals", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
-      "prompt": "Quel animal d'Australie se déplace en faisant de grands bonds ?",
-      "options": ["Le koala", "Le kangourou", "L'ornithorynque", "Le dingo"], "answerIndex": 1,
-      "explanation": "Le kangourou se déplace en sautant sur ses puissantes pattes arrière.",
-      "sources": [{ "label": "Wikipédia · Kangourou", "url": "https://fr.wikipedia.org/wiki/Kangourou" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "vf-chauves-souris-mammiferes", "game": "quiz", "kind": "truefalse", "language": "fr",
-      "category": "animals", "difficulty": 1, "minAge": 8, "rating": "family", "scope": "international",
-      "prompt": "Vrai ou faux : les chauves-souris sont des mammifères.",
-      "options": ["Vrai", "Faux"], "answerIndex": 0,
-      "explanation": "Vrai. Ce sont même les seuls mammifères capables de vraiment voler.",
-      "sources": [{ "label": "Wikipédia · Chiroptera", "url": "https://fr.wikipedia.org/wiki/Chiroptera" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "vf-muraille-chine-lune", "game": "quiz", "kind": "truefalse", "language": "fr",
-      "category": "culture", "difficulty": 2, "minAge": 10, "rating": "family", "scope": "international",
-      "prompt": "Vrai ou faux : on voit la Grande Muraille de Chine à l'œil nu depuis la Lune.",
-      "options": ["Vrai", "Faux"], "answerIndex": 1,
-      "explanation": "Faux. C'est une idée reçue : elle est bien trop étroite pour être vue de si loin.",
-      "sources": [{ "label": "Wikipédia · Grande Muraille", "url": "https://fr.wikipedia.org/wiki/Grande_Muraille" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "vf-soleil-etoile", "game": "quiz", "kind": "truefalse", "language": "fr",
-      "category": "science", "difficulty": 1, "minAge": 6, "rating": "family", "scope": "international",
-      "prompt": "Vrai ou faux : le Soleil est une étoile.",
-      "options": ["Vrai", "Faux"], "answerIndex": 0,
-      "explanation": "Vrai. C'est l'étoile la plus proche de nous.",
-      "sources": [{ "label": "Wikipédia · Soleil", "url": "https://fr.wikipedia.org/wiki/Soleil" }],
-      "review": { "status": "review" }
-    },
-    {
-      "id": "vf-poisson-rouge-memoire", "game": "quiz", "kind": "truefalse", "language": "fr",
-      "category": "animals", "difficulty": 2, "minAge": 8, "rating": "family", "scope": "international",
-      "prompt": "Vrai ou faux : un poisson rouge oublie tout au bout de trois secondes.",
-      "options": ["Vrai", "Faux"], "answerIndex": 1,
-      "explanation": "Faux. Des expériences montrent qu'il peut retenir des informations pendant des semaines, voire des mois.",
-      "sources": [{ "label": "Wikipédia · Poisson rouge", "url": "https://fr.wikipedia.org/wiki/Poisson_rouge" }],
-      "review": { "status": "review" }
+     "label": "Wikipédia · Mercure (planète)",
+     "url": "https://fr.wikipedia.org/wiki/Mercure_(plan%C3%A8te)"
     }
-  ]
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-pattes-araignee",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de pattes a une araignée ?",
+   "options": [
+    "6",
+    "8",
+    "10",
+    "12"
+   ],
+   "answerIndex": 1,
+   "explanation": "Les araignées sont des arachnides : elles ont 8 pattes, contre 6 pour les insectes.",
+   "sources": [
+    {
+     "label": "Wikipédia · Araignée",
+     "url": "https://fr.wikipedia.org/wiki/Araign%C3%A9e"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-capitale-australie",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est la capitale de l'Australie ?",
+   "options": [
+    "Sydney",
+    "Melbourne",
+    "Canberra",
+    "Perth"
+   ],
+   "answerIndex": 2,
+   "explanation": "Sydney est la plus grande ville, mais la capitale fédérale est Canberra.",
+   "sources": [
+    {
+     "label": "Wikipédia · Canberra",
+     "url": "https://fr.wikipedia.org/wiki/Canberra"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-plus-grand-ocean",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel est le plus grand océan du monde ?",
+   "options": [
+    "L'océan Atlantique",
+    "L'océan Indien",
+    "L'océan Arctique",
+    "L'océan Pacifique"
+   ],
+   "answerIndex": 3,
+   "explanation": "Le Pacifique couvre à lui seul environ un tiers de la surface de la Terre.",
+   "sources": [
+    {
+     "label": "Wikipédia · Océan Pacifique",
+     "url": "https://fr.wikipedia.org/wiki/Oc%C3%A9an_Pacifique"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-joueurs-football",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?",
+   "options": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "answerIndex": 2,
+   "explanation": "Onze joueurs par équipe, gardien compris.",
+   "sources": [
+    {
+     "label": "Wikipédia · Football",
+     "url": "https://fr.wikipedia.org/wiki/Football"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-joconde-peintre",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Qui a peint La Joconde ?",
+   "options": [
+    "Michel-Ange",
+    "Léonard de Vinci",
+    "Raphaël",
+    "Claude Monet"
+   ],
+   "answerIndex": 1,
+   "explanation": "Léonard de Vinci l'a peinte au début du XVIe siècle. Elle est exposée au Louvre.",
+   "sources": [
+    {
+     "label": "Wikipédia · La Joconde",
+     "url": "https://fr.wikipedia.org/wiki/La_Joconde"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-photosynthese-gaz",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel gaz les plantes absorbent-elles pour faire la photosynthèse ?",
+   "options": [
+    "L'oxygène",
+    "Le dioxyde de carbone",
+    "L'azote",
+    "L'hélium"
+   ],
+   "answerIndex": 1,
+   "explanation": "Elles captent le dioxyde de carbone et rejettent de l'oxygène.",
+   "sources": [
+    {
+     "label": "Wikipédia · Photosynthèse",
+     "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-premiers-pas-lune",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s"
+   ],
+   "prompt": "En quelle année un être humain a-t-il marché sur la Lune pour la première fois ?",
+   "options": [
+    "1959",
+    "1969",
+    "1975",
+    "1981"
+   ],
+   "answerIndex": 1,
+   "explanation": "Le 21 juillet 1969 (heure de Paris), lors de la mission Apollo 11.",
+   "sources": [
+    {
+     "label": "Wikipédia · Apollo 11",
+     "url": "https://fr.wikipedia.org/wiki/Apollo_11"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-plus-grand-mammifere",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel est le plus grand animal vivant sur Terre ?",
+   "options": [
+    "L'éléphant d'Afrique",
+    "La girafe",
+    "La baleine bleue",
+    "Le requin-baleine"
+   ],
+   "answerIndex": 2,
+   "explanation": "La baleine bleue peut dépasser 25 mètres de long.",
+   "sources": [
+    {
+     "label": "Wikipédia · Rorqual bleu",
+     "url": "https://fr.wikipedia.org/wiki/Rorqual_bleu"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-pays-botte",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel pays a la forme d'une botte sur une carte ?",
+   "options": [
+    "L'Espagne",
+    "La Grèce",
+    "Le Portugal",
+    "L'Italie"
+   ],
+   "answerIndex": 3,
+   "explanation": "La péninsule italienne ressemble à une botte qui donne un coup de pied à la Sicile.",
+   "sources": [
+    {
+     "label": "Wikipédia · Italie",
+     "url": "https://fr.wikipedia.org/wiki/Italie"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-cotes-hexagone",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de côtés a un hexagone ?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answerIndex": 1,
+   "explanation": "« Hexa » veut dire six. C'est aussi le surnom de la France métropolitaine.",
+   "sources": [
+    {
+     "label": "Wikipédia · Hexagone",
+     "url": "https://fr.wikipedia.org/wiki/Hexagone"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-langue-bresil",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 1,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est la langue officielle du Brésil ?",
+   "options": [
+    "L'espagnol",
+    "Le portugais",
+    "Le brésilien",
+    "L'italien"
+   ],
+   "answerIndex": 1,
+   "explanation": "Le Brésil est le pays qui compte le plus de lusophones au monde.",
+   "sources": [
+    {
+     "label": "Wikipédia · Brésil",
+     "url": "https://fr.wikipedia.org/wiki/Br%C3%A9sil"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-touches-piano",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de touches compte un piano standard moderne ?",
+   "options": [
+    "66",
+    "76",
+    "88",
+    "100"
+   ],
+   "answerIndex": 2,
+   "explanation": "52 touches blanches et 36 noires, soit 88 au total.",
+   "sources": [
+    {
+     "label": "Wikipédia · Piano",
+     "url": "https://fr.wikipedia.org/wiki/Piano"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-plus-haute-montagne",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est la plus haute montagne du monde ?",
+   "options": [
+    "Le mont Blanc",
+    "Le Kilimandjaro",
+    "L'Everest",
+    "L'Aconcagua"
+   ],
+   "answerIndex": 2,
+   "explanation": "L'Everest culmine à environ 8 849 mètres, dans l'Himalaya.",
+   "sources": [
+    {
+     "label": "Wikipédia · Everest",
+     "url": "https://fr.wikipedia.org/wiki/Everest"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-metal-liquide",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel métal est liquide à température ambiante ?",
+   "options": [
+    "Le mercure",
+    "Le plomb",
+    "L'aluminium",
+    "Le zinc"
+   ],
+   "answerIndex": 0,
+   "explanation": "Le mercure fond à environ −39 °C : il est liquide dans une pièce chauffée.",
+   "sources": [
+    {
+     "label": "Wikipédia · Mercure (chimie)",
+     "url": "https://fr.wikipedia.org/wiki/Mercure_(chimie)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-chute-mur-berlin",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "prompt": "En quelle année le mur de Berlin est-il tombé ?",
+   "options": [
+    "1979",
+    "1985",
+    "1989",
+    "1993"
+   ],
+   "answerIndex": 2,
+   "explanation": "Le 9 novembre 1989, les Berlinois ont commencé à franchir librement le mur.",
+   "sources": [
+    {
+     "label": "Wikipédia · Chute du mur de Berlin",
+     "url": "https://fr.wikipedia.org/wiki/Chute_du_mur_de_Berlin"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-bebe-grenouille",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Comment appelle-t-on le bébé de la grenouille ?",
+   "options": [
+    "Le têtard",
+    "Le grenouillon",
+    "L'alevin",
+    "Le poussin"
+   ],
+   "answerIndex": 0,
+   "explanation": "Le têtard vit dans l'eau et respire avec des branchies avant de devenir grenouille.",
+   "sources": [
+    {
+     "label": "Wikipédia · Têtard",
+     "url": "https://fr.wikipedia.org/wiki/T%C3%AAtard"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-symbole-or",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel est le symbole chimique de l'or ?",
+   "options": [
+    "Or",
+    "Go",
+    "Au",
+    "Ag"
+   ],
+   "answerIndex": 2,
+   "explanation": "Au vient du latin « aurum ». Ag est le symbole de l'argent.",
+   "sources": [
+    {
+     "label": "Wikipédia · Or",
+     "url": "https://fr.wikipedia.org/wiki/Or"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-annee-bissextile",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de jours compte une année bissextile ?",
+   "options": [
+    "364",
+    "365",
+    "366",
+    "367"
+   ],
+   "answerIndex": 2,
+   "explanation": "On ajoute un 29 février, environ tous les quatre ans.",
+   "sources": [
+    {
+     "label": "Wikipédia · Année bissextile",
+     "url": "https://fr.wikipedia.org/wiki/Ann%C3%A9e_bissextile"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-game-boy-fabricant",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s",
+    "1990s"
+   ],
+   "prompt": "Quelle entreprise japonaise a créé la console portable Game Boy ?",
+   "options": [
+    "Sony",
+    "Sega",
+    "Nintendo",
+    "Atari"
+   ],
+   "answerIndex": 2,
+   "explanation": "La Game Boy est sortie en 1989 au Japon.",
+   "sources": [
+    {
+     "label": "Wikipédia · Game Boy",
+     "url": "https://fr.wikipedia.org/wiki/Game_Boy"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-course-24-heures",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Quelle célèbre course automobile dure 24 heures dans la Sarthe ?",
+   "options": [
+    "Le Rallye Monte-Carlo",
+    "Les 24 Heures du Mans",
+    "Le Grand Prix de Pau",
+    "Le Bol d'or"
+   ],
+   "answerIndex": 1,
+   "explanation": "Créée en 1923, elle se court sur le circuit des 24 Heures, au Mans.",
+   "sources": [
+    {
+     "label": "Wikipédia · 24 Heures du Mans",
+     "url": "https://fr.wikipedia.org/wiki/24_Heures_du_Mans"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-coupe-monde-2018",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2010s"
+   ],
+   "prompt": "Quel pays a remporté la Coupe du monde de football 2018 ?",
+   "options": [
+    "La Croatie",
+    "Le Brésil",
+    "L'Allemagne",
+    "La France"
+   ],
+   "answerIndex": 3,
+   "explanation": "La France a battu la Croatie 4 à 2 en finale, à Moscou.",
+   "sources": [
+    {
+     "label": "Wikipédia · Coupe du monde de football 2018",
+     "url": "https://fr.wikipedia.org/wiki/Coupe_du_monde_de_football_2018"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-roi-lion-simba",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "prompt": "Dans quel film d'animation suit-on le lionceau Simba ?",
+   "options": [
+    "Le Livre de la jungle",
+    "Le Roi lion",
+    "Madagascar",
+    "Tarzan"
+   ],
+   "answerIndex": 1,
+   "explanation": "Le film d'animation est sorti en 1994.",
+   "sources": [
+    {
+     "label": "Wikipédia · Le Roi lion",
+     "url": "https://fr.wikipedia.org/wiki/Le_Roi_lion"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-plus-long-fleuve-france",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Quel est le plus long fleuve de France ?",
+   "options": [
+    "La Seine",
+    "Le Rhône",
+    "La Loire",
+    "La Garonne"
+   ],
+   "answerIndex": 2,
+   "explanation": "La Loire mesure environ 1 000 km, entièrement en France.",
+   "sources": [
+    {
+     "label": "Wikipédia · Loire (fleuve)",
+     "url": "https://fr.wikipedia.org/wiki/Loire_(fleuve)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-cordes-guitare",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de cordes a une guitare classique ?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "8"
+   ],
+   "answerIndex": 2,
+   "explanation": "Six cordes, accordées du grave à l'aigu : mi, la, ré, sol, si, mi.",
+   "sources": [
+    {
+     "label": "Wikipédia · Guitare classique",
+     "url": "https://fr.wikipedia.org/wiki/Guitare_classique"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-organe-sang",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel organe pompe le sang dans tout le corps ?",
+   "options": [
+    "Les poumons",
+    "Le cœur",
+    "Le foie",
+    "L'estomac"
+   ],
+   "answerIndex": 1,
+   "explanation": "Le cœur bat en moyenne 60 à 100 fois par minute au repos chez l'adulte.",
+   "sources": [
+    {
+     "label": "Wikipédia · Cœur",
+     "url": "https://fr.wikipedia.org/wiki/C%C5%93ur"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-gutenberg-invention",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle invention a rendu Gutenberg célèbre vers 1450 ?",
+   "options": [
+    "La boussole",
+    "L'imprimerie à caractères mobiles",
+    "Le télescope",
+    "L'horloge mécanique"
+   ],
+   "answerIndex": 1,
+   "explanation": "Son procédé a permis d'imprimer des livres bien plus vite qu'à la main.",
+   "sources": [
+    {
+     "label": "Wikipédia · Johannes Gutenberg",
+     "url": "https://fr.wikipedia.org/wiki/Johannes_Gutenberg"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-ville-lumiere",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Quelle ville surnomme-t-on « la Ville Lumière » ?",
+   "options": [
+    "Lyon",
+    "Paris",
+    "Marseille",
+    "Bruxelles"
+   ],
+   "answerIndex": 1,
+   "explanation": "Paris doit ce surnom à son rôle culturel et à son éclairage public précoce.",
+   "sources": [
+    {
+     "label": "Wikipédia · Paris",
+     "url": "https://fr.wikipedia.org/wiki/Paris"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-www-signification",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "internet",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "prompt": "Que signifie « www » au début de nombreuses adresses web ?",
+   "options": [
+    "World Wide Web",
+    "Web Without Wires",
+    "World Web Window",
+    "Wide Web Work"
+   ],
+   "answerIndex": 0,
+   "explanation": "Le World Wide Web a été inventé au CERN au tournant des années 1990.",
+   "sources": [
+    {
+     "label": "Wikipédia · World Wide Web",
+     "url": "https://fr.wikipedia.org/wiki/World_Wide_Web"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-lumiere-soleil-terre",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de temps met la lumière du Soleil pour arriver jusqu'à la Terre ?",
+   "options": [
+    "Environ 8 secondes",
+    "Environ 8 minutes",
+    "Environ 8 heures",
+    "Environ 8 jours"
+   ],
+   "answerIndex": 1,
+   "explanation": "Environ 8 minutes et 20 secondes, pour parcourir près de 150 millions de km.",
+   "sources": [
+    {
+     "label": "Wikipédia · Unité astronomique",
+     "url": "https://fr.wikipedia.org/wiki/Unit%C3%A9_astronomique"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-kangourou-poche",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel animal d'Australie se déplace en faisant de grands bonds ?",
+   "options": [
+    "Le koala",
+    "Le kangourou",
+    "L'ornithorynque",
+    "Le dingo"
+   ],
+   "answerIndex": 1,
+   "explanation": "Le kangourou se déplace en sautant sur ses puissantes pattes arrière.",
+   "sources": [
+    {
+     "label": "Wikipédia · Kangourou",
+     "url": "https://fr.wikipedia.org/wiki/Kangourou"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "vf-chauves-souris-mammiferes",
+   "game": "quiz",
+   "kind": "truefalse",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Vrai ou faux : les chauves-souris sont des mammifères.",
+   "options": [
+    "Vrai",
+    "Faux"
+   ],
+   "answerIndex": 0,
+   "explanation": "Vrai. Ce sont même les seuls mammifères capables de vraiment voler.",
+   "sources": [
+    {
+     "label": "Wikipédia · Chiroptera",
+     "url": "https://fr.wikipedia.org/wiki/Chiroptera"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "vf-muraille-chine-lune",
+   "game": "quiz",
+   "kind": "truefalse",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Vrai ou faux : on voit la Grande Muraille de Chine à l'œil nu depuis la Lune.",
+   "options": [
+    "Vrai",
+    "Faux"
+   ],
+   "answerIndex": 1,
+   "explanation": "Faux. C'est une idée reçue : elle est bien trop étroite pour être vue de si loin.",
+   "sources": [
+    {
+     "label": "Wikipédia · Grande Muraille",
+     "url": "https://fr.wikipedia.org/wiki/Grande_Muraille"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "vf-soleil-etoile",
+   "game": "quiz",
+   "kind": "truefalse",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Vrai ou faux : le Soleil est une étoile.",
+   "options": [
+    "Vrai",
+    "Faux"
+   ],
+   "answerIndex": 0,
+   "explanation": "Vrai. C'est l'étoile la plus proche de nous.",
+   "sources": [
+    {
+     "label": "Wikipédia · Soleil",
+     "url": "https://fr.wikipedia.org/wiki/Soleil"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "vf-poisson-rouge-memoire",
+   "game": "quiz",
+   "kind": "truefalse",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Vrai ou faux : un poisson rouge oublie tout au bout de trois secondes.",
+   "options": [
+    "Vrai",
+    "Faux"
+   ],
+   "answerIndex": 1,
+   "explanation": "Faux. Des expériences montrent qu'il peut retenir des informations pendant des semaines, voire des mois.",
+   "sources": [
+    {
+     "label": "Wikipédia · Poisson rouge",
+     "url": "https://fr.wikipedia.org/wiki/Poisson_rouge"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-fuseaux-horaires",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Quel pays compte le plus de fuseaux horaires, territoires d'outre-mer compris ?",
+   "options": [
+    "La Russie",
+    "Les États-Unis",
+    "La France",
+    "La Chine"
+   ],
+   "answerIndex": 2,
+   "explanation": "La France, grâce à ses territoires d'outre-mer, en utilise 12 : plus que n'importe quel autre pays.",
+   "sources": [
+    {
+     "label": "Wikipédia · Heure en France",
+     "url": "https://fr.wikipedia.org/wiki/Heure_en_France"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-symbole-w",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel élément chimique a pour symbole W ?",
+   "options": [
+    "Le tungstène",
+    "Le vanadium",
+    "Le germanium",
+    "Le xénon"
+   ],
+   "answerIndex": 0,
+   "explanation": "W vient de son autre nom, le wolfram. C'est le métal qui fond à la plus haute température.",
+   "sources": [
+    {
+     "label": "Wikipédia · Tungstène",
+     "url": "https://fr.wikipedia.org/wiki/Tungst%C3%A8ne"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-capitale-canada",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est la capitale du Canada ?",
+   "options": [
+    "Toronto",
+    "Montréal",
+    "Vancouver",
+    "Ottawa"
+   ],
+   "answerIndex": 3,
+   "explanation": "Ottawa, en Ontario, au bord de la rivière des Outaouais.",
+   "sources": [
+    {
+     "label": "Wikipédia · Ottawa",
+     "url": "https://fr.wikipedia.org/wiki/Ottawa"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-capitale-nouvelle-zelande",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est la capitale de la Nouvelle-Zélande ?",
+   "options": [
+    "Auckland",
+    "Wellington",
+    "Christchurch",
+    "Queenstown"
+   ],
+   "answerIndex": 1,
+   "explanation": "Wellington. Auckland est la plus grande ville, mais pas la capitale.",
+   "sources": [
+    {
+     "label": "Wikipédia · Wellington",
+     "url": "https://fr.wikipedia.org/wiki/Wellington"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-plus-petit-pays",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel est le plus petit pays du monde par sa superficie ?",
+   "options": [
+    "Monaco",
+    "Saint-Marin",
+    "Le Vatican",
+    "Le Liechtenstein"
+   ],
+   "answerIndex": 2,
+   "explanation": "Le Vatican couvre moins d'un demi-kilomètre carré, en plein cœur de Rome.",
+   "sources": [
+    {
+     "label": "Wikipédia · Vatican",
+     "url": "https://fr.wikipedia.org/wiki/Vatican"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-quatre-saisons",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Qui a composé « Les Quatre Saisons » ?",
+   "options": [
+    "Mozart",
+    "Vivaldi",
+    "Bach",
+    "Chopin"
+   ],
+   "answerIndex": 1,
+   "explanation": "Antonio Vivaldi, compositeur vénitien, vers 1720.",
+   "sources": [
+    {
+     "label": "Wikipédia · Les Quatre Saisons",
+     "url": "https://fr.wikipedia.org/wiki/Les_Quatre_Saisons"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-traite-versailles",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "En quelle année a été signé le traité de Versailles, après la Première Guerre mondiale ?",
+   "options": [
+    "1918",
+    "1919",
+    "1920",
+    "1923"
+   ],
+   "answerIndex": 1,
+   "explanation": "Le 28 juin 1919. L'armistice, lui, avait été signé le 11 novembre 1918.",
+   "sources": [
+    {
+     "label": "Wikipédia · Traité de Versailles",
+     "url": "https://fr.wikipedia.org/wiki/Trait%C3%A9_de_Versailles"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-os-plus-long",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel est l'os le plus long du corps humain ?",
+   "options": [
+    "Le tibia",
+    "L'humérus",
+    "Le fémur",
+    "La colonne vertébrale"
+   ],
+   "answerIndex": 2,
+   "explanation": "Le fémur, l'os de la cuisse.",
+   "sources": [
+    {
+     "label": "Wikipédia · Fémur",
+     "url": "https://fr.wikipedia.org/wiki/F%C3%A9mur"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-os-plus-petit",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Comment s'appelle le plus petit os du corps humain ?",
+   "options": [
+    "L'étrier",
+    "Le marteau",
+    "La rotule",
+    "Le coccyx"
+   ],
+   "answerIndex": 0,
+   "explanation": "L'étrier, dans l'oreille moyenne : il mesure environ 3 millimètres.",
+   "sources": [
+    {
+     "label": "Wikipédia · Étrier (anatomie)",
+     "url": "https://fr.wikipedia.org/wiki/%C3%89trier_(anatomie)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-olympus-mons",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Sur quelle planète se trouve Olympus Mons, le plus grand volcan connu du Système solaire ?",
+   "options": [
+    "Vénus",
+    "Mars",
+    "Jupiter",
+    "Mercure"
+   ],
+   "answerIndex": 1,
+   "explanation": "Sur Mars. Il culmine à plus de 20 km d'altitude.",
+   "sources": [
+    {
+     "label": "Wikipédia · Olympus Mons",
+     "url": "https://fr.wikipedia.org/wiki/Olympus_Mons"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-musee-prado",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Dans quelle ville se trouve le musée du Prado ?",
+   "options": [
+    "Barcelone",
+    "Lisbonne",
+    "Madrid",
+    "Séville"
+   ],
+   "answerIndex": 2,
+   "explanation": "À Madrid. Il abrite notamment de nombreuses œuvres de Vélasquez et de Goya.",
+   "sources": [
+    {
+     "label": "Wikipédia · Musée du Prado",
+     "url": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Prado"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-monte-cristo",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 3,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Qui a écrit « Le Comte de Monte-Cristo » ?",
+   "options": [
+    "Victor Hugo",
+    "Jules Verne",
+    "Alexandre Dumas",
+    "Émile Zola"
+   ],
+   "answerIndex": 2,
+   "explanation": "Alexandre Dumas, publié en feuilleton à partir de 1844.",
+   "sources": [
+    {
+     "label": "Wikipédia · Le Comte de Monte-Cristo",
+     "url": "https://fr.wikipedia.org/wiki/Le_Comte_de_Monte-Cristo"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-schumacher-titres",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de titres de champion du monde de Formule 1 Michael Schumacher a-t-il remportés ?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answerIndex": 2,
+   "explanation": "Sept titres : 1994, 1995, puis cinq d'affilée de 2000 à 2004.",
+   "sources": [
+    {
+     "label": "Wikipédia · Michael Schumacher",
+     "url": "https://fr.wikipedia.org/wiki/Michael_Schumacher"
+    }
+   ],
+   "review": {
+    "status": "review"
+   },
+   "decades": [
+    "1990s",
+    "2000s"
+   ]
+  },
+  {
+   "id": "quiz-nuit-etoilee",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel peintre a réalisé « La Nuit étoilée » ?",
+   "options": [
+    "Claude Monet",
+    "Vincent van Gogh",
+    "Paul Cézanne",
+    "Pablo Picasso"
+   ],
+   "answerIndex": 1,
+   "explanation": "Vincent van Gogh, en 1889, depuis sa chambre à Saint-Rémy-de-Provence.",
+   "sources": [
+    {
+     "label": "Wikipédia · La Nuit étoilée",
+     "url": "https://fr.wikipedia.org/wiki/La_Nuit_%C3%A9toil%C3%A9e"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-gaz-atmosphere",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel est le gaz le plus abondant dans l'air que nous respirons ?",
+   "options": [
+    "L'oxygène",
+    "Le dioxyde de carbone",
+    "L'azote",
+    "L'argon"
+   ],
+   "answerIndex": 2,
+   "explanation": "L'azote, environ 78 % de l'air. L'oxygène n'en représente qu'environ 21 %.",
+   "sources": [
+    {
+     "label": "Wikipédia · Atmosphère terrestre",
+     "url": "https://fr.wikipedia.org/wiki/Atmosph%C3%A8re_terrestre"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-plus-grande-ile",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est la plus grande île du monde, si l'on ne compte pas les continents ?",
+   "options": [
+    "Madagascar",
+    "Bornéo",
+    "Le Groenland",
+    "La Nouvelle-Guinée"
+   ],
+   "answerIndex": 2,
+   "explanation": "Le Groenland, avec plus de 2 millions de km².",
+   "sources": [
+    {
+     "label": "Wikipédia · Groenland",
+     "url": "https://fr.wikipedia.org/wiki/Groenland"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-colomb-amerique",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "En quelle année Christophe Colomb a-t-il atteint l'Amérique pour la première fois ?",
+   "options": [
+    "1453",
+    "1492",
+    "1515",
+    "1532"
+   ],
+   "answerIndex": 1,
+   "explanation": "En octobre 1492, aux Bahamas.",
+   "sources": [
+    {
+     "label": "Wikipédia · Christophe Colomb",
+     "url": "https://fr.wikipedia.org/wiki/Christophe_Colomb"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-symphonies-beethoven",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de symphonies Beethoven a-t-il composées ?",
+   "options": [
+    "5",
+    "7",
+    "9",
+    "12"
+   ],
+   "answerIndex": 2,
+   "explanation": "Neuf. La dernière contient l'« Ode à la joie », devenue l'hymne de l'Europe.",
+   "sources": [
+    {
+     "label": "Wikipédia · Ludwig van Beethoven",
+     "url": "https://fr.wikipedia.org/wiki/Ludwig_van_Beethoven"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-mitochondrie",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 5,
+   "minAge": 14,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle partie de la cellule est surnommée sa « centrale énergétique » ?",
+   "options": [
+    "Le noyau",
+    "La mitochondrie",
+    "Le ribosome",
+    "La membrane"
+   ],
+   "answerIndex": 1,
+   "explanation": "La mitochondrie produit l'essentiel de l'énergie utilisée par la cellule.",
+   "sources": [
+    {
+     "label": "Wikipédia · Mitochondrie",
+     "url": "https://fr.wikipedia.org/wiki/Mitochondrie"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-ouagadougou",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Ouagadougou est la capitale de quel pays ?",
+   "options": [
+    "Le Mali",
+    "Le Niger",
+    "Le Burkina Faso",
+    "Le Sénégal"
+   ],
+   "answerIndex": 2,
+   "explanation": "Le Burkina Faso, en Afrique de l'Ouest.",
+   "sources": [
+    {
+     "label": "Wikipédia · Ouagadougou",
+     "url": "https://fr.wikipedia.org/wiki/Ouagadougou"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-numero-atomique-carbone",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 5,
+   "minAge": 14,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel est le numéro atomique du carbone ?",
+   "options": [
+    "4",
+    "6",
+    "8",
+    "12"
+   ],
+   "answerIndex": 1,
+   "explanation": "6 : un atome de carbone possède 6 protons.",
+   "sources": [
+    {
+     "label": "Wikipédia · Carbone",
+     "url": "https://fr.wikipedia.org/wiki/Carbone"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-kubrick-2001",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Qui a réalisé le film « 2001, l'Odyssée de l'espace » (1968) ?",
+   "options": [
+    "Steven Spielberg",
+    "George Lucas",
+    "Stanley Kubrick",
+    "Ridley Scott"
+   ],
+   "answerIndex": 2,
+   "explanation": "Stanley Kubrick, sur un scénario écrit avec Arthur C. Clarke.",
+   "sources": [
+    {
+     "label": "Wikipédia · 2001, l'Odyssée de l'espace",
+     "url": "https://fr.wikipedia.org/wiki/2001,_l%27Odyss%C3%A9e_de_l%27espace"
+    }
+   ],
+   "review": {
+    "status": "review"
+   },
+   "decades": [
+    "1960s"
+   ]
+  },
+  {
+   "id": "quiz-odessa-mer",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Au bord de quelle mer se trouve la ville d'Odessa ?",
+   "options": [
+    "La mer Baltique",
+    "La mer Noire",
+    "La mer Caspienne",
+    "La mer Adriatique"
+   ],
+   "answerIndex": 1,
+   "explanation": "La mer Noire, dont Odessa est l'un des plus grands ports.",
+   "sources": [
+    {
+     "label": "Wikipédia · Odessa",
+     "url": "https://fr.wikipedia.org/wiki/Odessa"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-kilimandjaro",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel est le plus haut sommet d'Afrique ?",
+   "options": [
+    "Le mont Kenya",
+    "Le Kilimandjaro",
+    "Le Toubkal",
+    "Le Ruwenzori"
+   ],
+   "answerIndex": 1,
+   "explanation": "Le Kilimandjaro, en Tanzanie, culmine à environ 5 890 mètres.",
+   "sources": [
+    {
+     "label": "Wikipédia · Kilimandjaro",
+     "url": "https://fr.wikipedia.org/wiki/Kilimandjaro"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-euro-circulation",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "En quelle année les pièces et billets en euros sont-ils entrés en circulation ?",
+   "options": [
+    "1999",
+    "2000",
+    "2002",
+    "2004"
+   ],
+   "answerIndex": 2,
+   "explanation": "Le 1er janvier 2002. L'euro existait déjà depuis 1999, mais seulement sur les comptes.",
+   "sources": [
+    {
+     "label": "Wikipédia · Euro",
+     "url": "https://fr.wikipedia.org/wiki/Euro"
+    }
+   ],
+   "review": {
+    "status": "review"
+   },
+   "decades": [
+    "2000s"
+   ]
+  },
+  {
+   "id": "quiz-vitesse-lumiere",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est, à peu près, la vitesse de la lumière dans le vide ?",
+   "options": [
+    "300 km/s",
+    "30 000 km/s",
+    "300 000 km/s",
+    "3 000 000 km/s"
+   ],
+   "answerIndex": 2,
+   "explanation": "Environ 300 000 km par seconde (299 792 km/s précisément).",
+   "sources": [
+    {
+     "label": "Wikipédia · Vitesse de la lumière",
+     "url": "https://fr.wikipedia.org/wiki/Vitesse_de_la_lumi%C3%A8re"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-machu-picchu",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Dans quel pays se trouve le site inca du Machu Picchu ?",
+   "options": [
+    "Le Mexique",
+    "Le Pérou",
+    "La Bolivie",
+    "Le Chili"
+   ],
+   "answerIndex": 1,
+   "explanation": "Au Pérou, perché dans les Andes à environ 2 400 mètres.",
+   "sources": [
+    {
+     "label": "Wikipédia · Machu Picchu",
+     "url": "https://fr.wikipedia.org/wiki/Machu_Picchu"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-elisabeth-ii-regne",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel souverain a régné le plus longtemps sur le Royaume-Uni ?",
+   "options": [
+    "Victoria",
+    "Élisabeth II",
+    "George III",
+    "Henri VIII"
+   ],
+   "answerIndex": 1,
+   "explanation": "Élisabeth II, pendant plus de 70 ans, de 1952 à 2022.",
+   "sources": [
+    {
+     "label": "Wikipédia · Élisabeth II",
+     "url": "https://fr.wikipedia.org/wiki/%C3%89lisabeth_II"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-faces-dodecaedre",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de faces a un dodécaèdre ?",
+   "options": [
+    "8",
+    "10",
+    "12",
+    "20"
+   ],
+   "answerIndex": 2,
+   "explanation": "Douze, comme l'indique « dodéca ». Le dé à 20 faces est un icosaèdre.",
+   "sources": [
+    {
+     "label": "Wikipédia · Dodécaèdre",
+     "url": "https://fr.wikipedia.org/wiki/Dod%C3%A9ca%C3%A8dre"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-symbole-sodium",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel est le symbole chimique du sodium ?",
+   "options": [
+    "So",
+    "Sd",
+    "Na",
+    "S"
+   ],
+   "answerIndex": 2,
+   "explanation": "Na, du latin « natrium ». Le sel de cuisine est du chlorure de sodium.",
+   "sources": [
+    {
+     "label": "Wikipédia · Sodium",
+     "url": "https://fr.wikipedia.org/wiki/Sodium"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-langue-locuteurs-natifs",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle langue compte le plus de locuteurs natifs dans le monde ?",
+   "options": [
+    "L'anglais",
+    "L'espagnol",
+    "Le mandarin",
+    "L'hindi"
+   ],
+   "answerIndex": 2,
+   "explanation": "Le mandarin. L'anglais est la langue la plus parlée si l'on compte aussi ceux qui l'ont apprise.",
+   "sources": [
+    {
+     "label": "Wikipédia · Chinois mandarin",
+     "url": "https://fr.wikipedia.org/wiki/Chinois_mandarin"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-declaration-independance-ville",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 5,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Dans quelle ville la Déclaration d'indépendance des États-Unis a-t-elle été adoptée en 1776 ?",
+   "options": [
+    "Boston",
+    "New York",
+    "Philadelphie",
+    "Washington"
+   ],
+   "answerIndex": 2,
+   "explanation": "À Philadelphie, le 4 juillet 1776. Washington n'existait pas encore comme capitale.",
+   "sources": [
+    {
+     "label": "Wikipédia · Déclaration d'indépendance des États-Unis",
+     "url": "https://fr.wikipedia.org/wiki/D%C3%A9claration_d%27ind%C3%A9pendance_des_%C3%89tats-Unis"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-fosse-mariannes",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Où se trouve le point le plus profond connu des océans ?",
+   "options": [
+    "Dans la fosse des Mariannes",
+    "Dans la fosse de Porto Rico",
+    "Au large de l'Antarctique",
+    "Dans la mer Méditerranée"
+   ],
+   "answerIndex": 0,
+   "explanation": "Dans la fosse des Mariannes, dans le Pacifique, à près de 11 000 mètres de profondeur.",
+   "sources": [
+    {
+     "label": "Wikipédia · Fosse des Mariannes",
+     "url": "https://fr.wikipedia.org/wiki/Fosse_des_Mariannes"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-chapelle-sixtine",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel artiste a peint le plafond de la chapelle Sixtine ?",
+   "options": [
+    "Léonard de Vinci",
+    "Raphaël",
+    "Michel-Ange",
+    "Botticelli"
+   ],
+   "answerIndex": 2,
+   "explanation": "Michel-Ange, entre 1508 et 1512.",
+   "sources": [
+    {
+     "label": "Wikipédia · Chapelle Sixtine",
+     "url": "https://fr.wikipedia.org/wiki/Chapelle_Sixtine"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-sahara-desert-chaud",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quel est le plus grand désert chaud du monde ?",
+   "options": [
+    "Le Gobi",
+    "Le Kalahari",
+    "Le Sahara",
+    "L'Atacama"
+   ],
+   "answerIndex": 2,
+   "explanation": "Le Sahara. Si l'on compte les déserts froids, l'Antarctique est encore plus grand.",
+   "sources": [
+    {
+     "label": "Wikipédia · Sahara",
+     "url": "https://fr.wikipedia.org/wiki/Sahara"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-langue-officielle-suisse",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de langues nationales la Suisse reconnaît-elle ?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answerIndex": 2,
+   "explanation": "Quatre : l'allemand, le français, l'italien et le romanche.",
+   "sources": [
+    {
+     "label": "Wikipédia · Langues en Suisse",
+     "url": "https://fr.wikipedia.org/wiki/Langues_en_Suisse"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-auteur-petit-prince",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Qui a écrit « Le Petit Prince » ?",
+   "options": [
+    "Jules Verne",
+    "Antoine de Saint-Exupéry",
+    "Marcel Pagnol",
+    "Victor Hugo"
+   ],
+   "answerIndex": 1,
+   "explanation": "Antoine de Saint-Exupéry, publié en 1943.",
+   "sources": [
+    {
+     "label": "Wikipédia · Le Petit Prince",
+     "url": "https://fr.wikipedia.org/wiki/Le_Petit_Prince"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-planete-anneaux-visibles",
+   "game": "quiz",
+   "kind": "single",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle planète est célèbre pour ses grands anneaux bien visibles ?",
+   "options": [
+    "Mars",
+    "Saturne",
+    "Vénus",
+    "Mercure"
+   ],
+   "answerIndex": 1,
+   "explanation": "Saturne. D'autres géantes ont des anneaux, mais beaucoup plus discrets.",
+   "sources": [
+    {
+     "label": "Wikipédia · Saturne",
+     "url": "https://fr.wikipedia.org/wiki/Saturne_(plan%C3%A8te)"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  }
+ ]
 }

@@ -1,34 +1,29 @@
-import type { AnswerState } from "@/engine/mechanics/answer/reducer";
 import type { Player } from "@/engine/core/types";
+import type { PartySettings, PartyState } from "@/games/party";
 
 /**
  * Persistance de la partie locale en cours (sessionStorage) : si la page est rechargée
  * ou le téléphone verrouillé, on reprend là où on en était. Rien n'est envoyé sur Internet.
  */
-export interface PartySettings {
-  questionsPerPlayer: 2 | 3 | 5;
-  timerSeconds: number | null;
-}
-
 export interface StoredParty {
-  v: 1;
+  v: 2;
   stage: "setup" | "playing";
   setupStep: 0 | 1;
   players: Player[];
   settings: PartySettings;
-  game: AnswerState | null;
+  party: PartyState | null;
 }
 
-const PARTY_KEY = "gb.localParty.v1";
-const RECENT_KEY = "gb.recentQuiz.v1";
-const RECENT_MAX = 60;
+const PARTY_KEY = "gb.localParty.v2";
+const RECENT_KEY = "gb.recentContent.v1";
+const RECENT_MAX = 120;
 
 export function loadParty(): StoredParty | null {
   try {
     const raw = sessionStorage.getItem(PARTY_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StoredParty;
-    if (parsed?.v !== 1 || !Array.isArray(parsed.players)) return null;
+    if (parsed?.v !== 2 || !Array.isArray(parsed.players)) return null;
     return parsed;
   } catch {
     return null;
@@ -51,7 +46,7 @@ export function clearParty(): void {
   }
 }
 
-/** Questions vues récemment sur cet appareil, pour éviter les répétitions d'une partie à l'autre. */
+/** Contenus vus récemment sur cet appareil, pour éviter les répétitions d'une partie à l'autre. */
 export function loadRecentIds(): Set<string> {
   try {
     const raw = localStorage.getItem(RECENT_KEY);

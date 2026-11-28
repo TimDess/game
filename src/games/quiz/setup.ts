@@ -1,6 +1,6 @@
 import { allQuizItems } from "@/content";
-import { selectQuizDeck } from "@/content/select";
 import type { QuizItem } from "@/content/schema";
+import { selectDeck, type DifficultyLevel } from "@/content/select";
 import { createRng } from "@/engine/core/rng";
 import type { Player } from "@/engine/core/types";
 import { createAnswerState, prepareQuestion, type AnswerState } from "@/engine/mechanics/answer/reducer";
@@ -10,6 +10,9 @@ export interface QuizRoundInput {
   questionsPerPlayer: number;
   timerSeconds: number | null;
   seed: number;
+  difficulty?: DifficultyLevel;
+  /** Décalage du premier joueur (on tourne d'une manche à l'autre). */
+  startOffset?: number;
   recentIds?: ReadonlySet<string>;
   /** Injection possible d'une autre bibliothèque (tests, packs perso plus tard). */
   pool?: readonly QuizItem[];
@@ -17,17 +20,22 @@ export interface QuizRoundInput {
 
 /**
  * Prépare une manche de quiz « chacun son tour » : ordre des tours en rotation,
- * pioche adaptée à chaque joueur, options mélangées. Entièrement déterministe pour une graine.
+ * pioche adaptée à chaque joueur et au niveau choisi, options mélangées.
+ * Entièrement déterministe pour une graine donnée.
  */
 export function createQuizRound(input: QuizRoundInput): AnswerState {
   const rng = createRng(input.seed);
+  const n = input.players.length;
+  const offset = input.startOffset ?? 0;
+  const rotated = input.players.map((_, i) => input.players[(i + offset) % n]);
   const turnPlayers: Player[] = [];
-  for (let k = 0; k < input.questionsPerPlayer; k++) turnPlayers.push(...input.players);
+  for (let k = 0; k < input.questionsPerPlayer; k++) turnPlayers.push(...rotated);
 
-  const deck = selectQuizDeck(input.pool ?? allQuizItems(), {
+  const deck = selectDeck(input.pool ?? allQuizItems(), {
     turnPlayers,
     players: input.players,
     rng,
+    difficulty: input.difficulty ?? 3,
     recentIds: input.recentIds,
   });
   // Si la bibliothèque est trop petite, on raccourcit la manche plutôt que de répéter.

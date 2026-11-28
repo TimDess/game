@@ -10,7 +10,9 @@
   - Logo : 3 pistes simples en cours de choix (pièces lancées, lettres en vrac, jeton monogramme).
   - Prototypes : canevas privé claude.ai, jetable, hors dépôt.
 - **Phase 1 livrée (28/11/2026)** : projet Next.js 16 en place. Quiz local « chacun son tour » sur un seul téléphone, accueil, ludothèque, réglages (thème clair/sombre/auto sans flash, animations réduites, grande taille de texte). 34 tests unitaires + 8 tests end-to-end au vert. Voir `docs/ARCHITECTURE.md` et `docs/GAME_ENGINE.md`.
-- Pack de démarrage : 35 questions sourcées, au statut `review` (relecture humaine à faire).
+- **Phase 2, incrément 1 livré** : moteur de partie (`src/games/party.ts`), mode **Mix** roulant (`src/engine/mix/compose.ts`), formats (3/6/10/libre), entracte avec scores normalisés sur 100, niveau 1-5 réglable (aussi entre les manches), jeux **Info ou intox** (animateur, téléphone au centre) et **Juste chiffre** (estimations secrètes). Reste en Phase 2 : Qui suis-je ?, Fais-le deviner (3 variantes), Imposteur, équipes et coopératif.
+- Retour de Tim : les questions étaient trop simples. Réponse : échelle 1-5 + réglage « Niveau » + contenus niveaux 3 à 5 ajoutés. Continuer à enrichir les niveaux 4-5.
+- Packs de démarrage : 73 quiz, 35 Info ou intox, 25 Juste chiffre, tous sourcés, statut `review` (relecture humaine à faire).
 - Logo retenu : piste 2 « le joyeux mélange » (lettres de « bazar » en vrac), composant `src/components/ui/Logo.tsx`.
 - Podium des résultats : colonnes façon B (pas de jauges).
 - Document de référence : `docs/PHASE_0_CADRAGE.md`. Suivi : `docs/ROADMAP.md`.

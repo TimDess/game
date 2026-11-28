@@ -6,7 +6,8 @@ import { Logo } from "@/components/ui/Logo";
 import { Token } from "@/components/ui/Token";
 import { APP } from "@/config/app";
 import type { Avatar } from "@/engine/core/types";
-import { getGame } from "@/games/registry";
+import { GAME_LIST } from "@/games/registry";
+import { GAME_TOKEN_COLOR } from "@/games/colors";
 
 const PAWNS: { avatar: Avatar; left: string; top: string; delay: number }[] = [
   { avatar: { shape: "round", color: "apricot" }, left: "8%", top: "16%", delay: 0.05 },
@@ -17,10 +18,9 @@ const PAWNS: { avatar: Avatar; left: string; top: string; delay: number }[] = [
   { avatar: { shape: "round", color: "lilac" }, left: "68%", top: "76%", delay: 0.55 },
 ];
 
-const COMING = ["Le mode Mix", "Générations", "Conversation", "Chacun son téléphone"];
+const COMING = ["Qui suis-je ?", "Fais-le deviner", "L'Imposteur", "Équipes", "Chacun son téléphone"];
 
 export default function HomePage() {
-  const quiz = getGame("quiz");
   return (
     <>
       <header className="flex items-center justify-between">
@@ -57,14 +57,27 @@ export default function HomePage() {
         <h2 id="available-title" className="mb-2 text-sm font-bold">
           Disponible maintenant
         </h2>
-        <Link href="/jouer" className="press flex items-center gap-3 rounded-[22px] bg-surface p-3.5 shadow-soft">
-          <Token avatar={{ shape: quiz.meta.shape, color: "lilac" }} size={42} />
-          <span className="min-w-0 flex-1 leading-tight">
-            <span className="block font-display text-lg font-extrabold">{quiz.meta.name}</span>
-            <span className="block text-sm text-muted">Un seul téléphone · 2 à 8 joueurs</span>
+        <Link href="/jouer" className="press flex items-center gap-3 rounded-[22px] bg-violet p-3.5 text-on-violet shadow-cta">
+          <span aria-hidden className="relative h-[42px] w-[42px] shrink-0">
+            <Token avatar={{ shape: "round", color: "lilac" }} size={28} className="absolute top-0 left-0" />
+            <Token avatar={{ shape: "tile", color: "butter" }} size={22} className="absolute right-0 bottom-0" />
           </span>
-          <Icon name="arrowRight" className="text-muted" />
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="block font-display text-lg font-extrabold">Mix</span>
+            <span className="block text-sm opacity-90">Un jeu différent à chaque manche</span>
+          </span>
+          <Icon name="arrowRight" />
         </Link>
+        <ul className="mt-2.5 grid grid-cols-3 gap-2">
+          {GAME_LIST.map((g) => (
+            <li key={g.id}>
+              <Link href="/jeux" className="press flex h-full flex-col items-center gap-2 rounded-[20px] bg-surface px-2 py-3 text-center shadow-soft">
+                <Token avatar={{ shape: g.meta.shape, color: GAME_TOKEN_COLOR[g.meta.color] }} size={34} />
+                <span className="text-[13px] leading-tight font-bold">{g.meta.name}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mt-6" aria-labelledby="coming-title">
