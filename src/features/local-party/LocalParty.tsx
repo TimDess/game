@@ -13,10 +13,12 @@ import { performRemainingMs, type PerformAction } from "@/engine/mechanics/perfo
 import { useMotionPreference } from "@/features/theme/usePreferences";
 import { createParty, reduceParty, type PartyAction, type PartySettings } from "@/games/party";
 import { roundContentIds, type RoundAction } from "@/games/rounds";
+import { ChronoRound } from "./ChronoRound";
 import { EstimateRound } from "./EstimateRound";
 import { GameBar, Handoff, PauseDialog, QuestionScreen } from "./GameScreens";
 import { ImpostorRound } from "./ImpostorRound";
 import { InfoIntoxRound } from "./InfoIntoxRound";
+import { MajorityRound } from "./MajorityRound";
 import { Intermission, PartyBar, PartyRoundIntro } from "./PartyScreens";
 import { PerformRound } from "./PerformRound";
 import { Results } from "./Results";
@@ -184,6 +186,8 @@ export function LocalParty() {
   if (round?.gameId === "qui-suis-je") screenKey += `-${round.state.phase === "reading" ? "r" : round.state.phase}-${round.state.index}`;
   if (round?.gameId === "fais-le-deviner") screenKey += `-${round.state.phase}-${round.state.turn}`;
   if (round?.gameId === "imposteur") screenKey += `-${round.state.phase}-${round.state.revealIndex}-${round.state.roleVisible}`;
+  if (round?.gameId === "chronologie") screenKey += `-${round.state.phase === "reveal" ? "ordering" : round.state.phase}-${round.state.turnIndex}`;
+  if (round?.gameId === "la-majorite") screenKey += `-${round.state.phase}-${round.state.index}`;
 
   let content: React.ReactNode = null;
   if (party.phase === "round_intro") content = <PartyRoundIntro party={party} onStart={() => dispatch({ type: "begin_round" })} />;
@@ -214,6 +218,8 @@ export function LocalParty() {
   else if (round?.gameId === "qui-suis-je") content = <WhoAmIRound state={round.state} onAction={(action) => dispatchRound({ gameId: "qui-suis-je", action })} />;
   else if (round?.gameId === "fais-le-deviner") content = <PerformRound state={round.state} remainingMs={remaining} onAction={dispatchPerform} />;
   else if (round?.gameId === "imposteur") content = <ImpostorRound state={round.state} onAction={(action) => dispatchRound({ gameId: "imposteur", action })} />;
+  else if (round?.gameId === "chronologie") content = <ChronoRound state={round.state} onAction={(action) => dispatchRound({ gameId: "chronologie", action })} />;
+  else if (round?.gameId === "la-majorite") content = <MajorityRound state={round.state} onAction={(action) => dispatchRound({ gameId: "la-majorite", action })} />;
 
   return (
     <MotionConfig reducedMotion={motionPref === "reduced" ? "always" : "user"}>

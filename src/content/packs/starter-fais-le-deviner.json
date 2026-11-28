@@ -506,7 +506,11 @@
    "mimable": true,
    "review": {
     "status": "review"
-   }
+   },
+   "decades": [
+    "2010s",
+    "2020s"
+   ]
   },
   {
    "id": "fd-pyramide",
@@ -1258,6 +1262,1081 @@
     "Matin",
     "Dormir",
     "Heure"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-telephone",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Téléphone portable",
+   "forbidden": [
+    "Appeler",
+    "Smartphone",
+    "Sonner",
+    "Écran"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-brosse-dents",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Brosse à dents",
+   "forbidden": [
+    "Dents",
+    "Dentifrice",
+    "Matin",
+    "Laver"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-licorne",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Licorne",
+   "forbidden": [
+    "Corne",
+    "Cheval",
+    "Magique",
+    "Arc-en-ciel"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-crocodile",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Crocodile",
+   "forbidden": [
+    "Dents",
+    "Rivière",
+    "Vert",
+    "Reptile"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-singe",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Singe",
+   "forbidden": [
+    "Banane",
+    "Arbre",
+    "Grimper",
+    "Gorille"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-boxe",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Boxe",
+   "forbidden": [
+    "Gants",
+    "Ring",
+    "Coup",
+    "Combat"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-natation",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Natation",
+   "forbidden": [
+    "Piscine",
+    "Nager",
+    "Eau",
+    "Maillot"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-piano",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Piano",
+   "forbidden": [
+    "Touches",
+    "Notes",
+    "Noir",
+    "Musique"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-batterie",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Batterie",
+   "forbidden": [
+    "Baguettes",
+    "Taper",
+    "Rock",
+    "Tambour"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-karaoke",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Karaoké",
+   "forbidden": [
+    "Chanter",
+    "Micro",
+    "Paroles",
+    "Écran"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-cowboy",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Cow-boy",
+   "forbidden": [
+    "Cheval",
+    "Chapeau",
+    "Far West",
+    "Lasso"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-chevalier",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Chevalier",
+   "forbidden": [
+    "Armure",
+    "Épée",
+    "Château",
+    "Cheval"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-momie",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Momie",
+   "forbidden": [
+    "Égypte",
+    "Bandelettes",
+    "Pharaon",
+    "Sarcophage"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-facteur",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Facteur",
+   "forbidden": [
+    "Lettre",
+    "Courrier",
+    "Boîte",
+    "Colis"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-policier",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Policier",
+   "forbidden": [
+    "Voleur",
+    "Menottes",
+    "Sirène",
+    "Uniforme"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-veterinaire",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Vétérinaire",
+   "forbidden": [
+    "Animal",
+    "Soigner",
+    "Chien",
+    "Docteur"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-influenceur",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "internet",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2010s",
+    "2020s"
+   ],
+   "word": "Influenceur",
+   "forbidden": [
+    "Réseaux",
+    "Abonnés",
+    "Vidéo",
+    "Instagram"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-podcast",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "internet",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2010s",
+    "2020s"
+   ],
+   "word": "Podcast",
+   "forbidden": [
+    "Écouter",
+    "Émission",
+    "Micro",
+    "Radio"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-visio",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2020s"
+   ],
+   "word": "Visioconférence",
+   "forbidden": [
+    "Écran",
+    "Caméra",
+    "Réunion",
+    "Ordinateur"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-trottinette",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Trottinette",
+   "forbidden": [
+    "Roues",
+    "Rouler",
+    "Guidon",
+    "Électrique"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-walkman",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s"
+   ],
+   "word": "Walkman",
+   "forbidden": [
+    "Cassette",
+    "Musique",
+    "Casque",
+    "Sony"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-cabine-telephonique",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1970s",
+    "1980s"
+   ],
+   "word": "Cabine téléphonique",
+   "forbidden": [
+    "Appeler",
+    "Rue",
+    "Pièces",
+    "Téléphone"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-vinyle",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1960s",
+    "1970s"
+   ],
+   "word": "Disque vinyle",
+   "forbidden": [
+    "Platine",
+    "Musique",
+    "Noir",
+    "Tourner"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-telecommande",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Télécommande",
+   "forbidden": [
+    "Télé",
+    "Bouton",
+    "Chaîne",
+    "Canapé"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-mots-croises",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Mots croisés",
+   "forbidden": [
+    "Grille",
+    "Cases",
+    "Lettres",
+    "Journal"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-pique-nique",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Pique-nique",
+   "forbidden": [
+    "Herbe",
+    "Panier",
+    "Manger",
+    "Nappe"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-raclette",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Raclette",
+   "forbidden": [
+    "Fromage",
+    "Pommes de terre",
+    "Appareil",
+    "Hiver"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-crepe",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Crêpe",
+   "forbidden": [
+    "Poêle",
+    "Farine",
+    "Chandeleur",
+    "Sauter"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-baguette-magique",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Baguette magique",
+   "forbidden": [
+    "Sorcier",
+    "Fée",
+    "Formule",
+    "Bâton"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-zombie",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Zombie",
+   "forbidden": [
+    "Mort",
+    "Marcher",
+    "Cerveau",
+    "Film"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-arc-en-ciel",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Arc-en-ciel",
+   "forbidden": [
+    "Couleurs",
+    "Pluie",
+    "Soleil",
+    "Ciel"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-seisme",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Tremblement de terre",
+   "forbidden": [
+    "Secousse",
+    "Sol",
+    "Séisme",
+    "Trembler"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-arbitre",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Arbitre",
+   "forbidden": [
+    "Sifflet",
+    "Carton",
+    "Match",
+    "Règles"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-podium",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Podium",
+   "forbidden": [
+    "Médaille",
+    "Premier",
+    "Gagner",
+    "Marche"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-arret-stand",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Arrêt au stand",
+   "forbidden": [
+    "Pneus",
+    "Mécaniciens",
+    "Course",
+    "Formule 1"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-drapeau-damier",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Drapeau à damier",
+   "forbidden": [
+    "Course",
+    "Arrivée",
+    "Noir",
+    "Blanc"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-manette",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Manette",
+   "forbidden": [
+    "Jeu vidéo",
+    "Console",
+    "Boutons",
+    "Jouer"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-moonwalk",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s"
+   ],
+   "word": "Moonwalk",
+   "forbidden": [
+    "Danser",
+    "Michael Jackson",
+    "Reculer",
+    "Glisser"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-tour-de-france",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Tour de France",
+   "forbidden": [
+    "Vélo",
+    "Maillot jaune",
+    "Juillet",
+    "Étape"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-coupe-du-monde",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Coupe du monde",
+   "forbidden": [
+    "Football",
+    "Trophée",
+    "Équipe",
+    "Champion"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-dinosaure",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Dinosaure",
+   "forbidden": [
+    "Préhistoire",
+    "Tyrannosaure",
+    "Fossile",
+    "Disparu"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-requin",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Requin",
+   "forbidden": [
+    "Dents",
+    "Mer",
+    "Aileron",
+    "Nager"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-hibou",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Hibou",
+   "forbidden": [
+    "Nuit",
+    "Oiseau",
+    "Yeux",
+    "Chouette"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-dans-la-lune",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "expressions",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Être dans la lune",
+   "forbidden": [
+    "Rêver",
+    "Distrait",
+    "Penser",
+    "Ailleurs"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-pieds-plat",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "expressions",
+   "difficulty": 4,
+   "minAge": 11,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Mettre les pieds dans le plat",
+   "forbidden": [
+    "Gaffe",
+    "Dire",
+    "Maladroit",
+    "Assiette"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-langue-chat",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "expressions",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Donner sa langue au chat",
+   "forbidden": [
+    "Deviner",
+    "Abandonner",
+    "Réponse",
+    "Savoir"
+   ],
+   "mimable": false,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-peintre",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Peintre",
+   "forbidden": [
+    "Pinceau",
+    "Tableau",
+    "Toile",
+    "Couleurs"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-defile",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "fashion",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Défilé de mode",
+   "forbidden": [
+    "Mannequin",
+    "Podium",
+    "Vêtements",
+    "Couturier"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-lunettes-soleil",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "fashion",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Lunettes de soleil",
+   "forbidden": [
+    "Yeux",
+    "Été",
+    "Noir",
+    "Protéger"
+   ],
+   "mimable": true,
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "fd-camping",
+   "game": "fais-le-deviner",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "word": "Camping",
+   "forbidden": [
+    "Tente",
+    "Vacances",
+    "Nature",
+    "Sac de couchage"
    ],
    "mimable": true,
    "review": {

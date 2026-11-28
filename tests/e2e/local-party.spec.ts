@@ -70,6 +70,16 @@ async function playUntilResults(page: Page) {
     if (await revealWord.isVisible()) { await revealWord.click(); continue; }
     const missed = page.getByRole("button", { name: /Mot pas trouvé|remporte la manche/ });
     if (await missed.isVisible()) { await missed.click(); continue; }
+    const toOrder = page.getByRole("list", { name: "Événements à ranger" }).getByRole("button", { pressed: false }).first();
+    if (await toOrder.isVisible()) { await toOrder.click(); continue; }
+    const submitOrder = page.getByRole("button", { name: "Valider mon ordre" });
+    if (await submitOrder.isVisible()) { await submitOrder.click(); continue; }
+    const pollChoices = page.getByRole("list", { name: "Choix de chaque joueur" });
+    if (await pollChoices.isVisible()) {
+      for (const group of await pollChoices.getByRole("radiogroup").all()) await group.getByRole("radio").first().click();
+      await page.getByRole("button", { name: "Révéler la majorité" }).click();
+      continue;
+    }
     const nextRound = page.getByRole("button", { name: "Manche suivante" });
     if (await nextRound.isVisible()) { await nextRound.click(); continue; }
   }
@@ -139,6 +149,46 @@ test.describe("Partie locale sur un seul téléphone", () => {
     await expect(page.getByText("+100")).toHaveCount(2);
     await page.getByRole("button", { name: "Continuer" }).click();
     await expect(page.getByRole("heading", { name: /remporte la manche|Manche partagée/ })).toBeVisible();
+  });
+
+  test("Chronologie : on touche les événements dans l'ordre, puis le bon ordre s'affiche", async ({ page }) => {
+    await setup(page, ["Ana", "Bob"], { mode: "Chronologie", format: "Rapide" });
+    await page.getByRole("button", { name: /^C'est parti/ }).click();
+    await page.getByRole("button", { name: "C'est moi, Ana" }).click();
+    const events = page.getByRole("list", { name: "Événements à ranger" }).getByRole("button");
+    await expect(page.getByRole("button", { name: /^Encore \d à placer/ })).toBeDisabled();
+    await events.nth(0).click();
+    await expect(events.nth(0)).toHaveAttribute("aria-pressed", "true");
+    // Retoucher un événement le retire.
+    await events.nth(0).click();
+    await expect(events.nth(0)).toHaveAttribute("aria-pressed", "false");
+    const count = await events.count();
+    for (let i = 0; i < count - 1; i++) await events.nth(i).click();
+    // Le dernier se place tout seul.
+    await expect(events.nth(count - 1)).toHaveAttribute("aria-pressed", "true");
+    await expectNoHorizontalScroll(page);
+    await page.getByRole("button", { name: "Valider mon ordre" }).click();
+    await expect(page.getByText(/^Ana marque \d+ points?\./)).toBeVisible();
+    await expect(page.getByRole("list", { name: "Le bon ordre" }).getByRole("listitem")).toHaveCount(count);
+    await page.getByRole("button", { name: "Au tour de Bob" }).click();
+    await expect(page.getByRole("button", { name: "C'est moi, Bob" })).toBeVisible();
+  });
+
+  test("La majorité : on note le choix de chacun et la majorité marque", async ({ page }) => {
+    await setup(page, ["Ana", "Bob", "Chloé"], { mode: "La majorité", format: "Rapide" });
+    await page.getByRole("button", { name: /^C'est parti/ }).click();
+    const reveal = page.getByRole("button", { name: /Révéler la majorité|choix à noter/ });
+    await expect(reveal).toBeDisabled();
+    await page.getByRole("radiogroup", { name: "Choix de Ana" }).getByRole("radio").nth(0).click();
+    await page.getByRole("radiogroup", { name: "Choix de Bob" }).getByRole("radio").nth(0).click();
+    await page.getByRole("radiogroup", { name: "Choix de Chloé" }).getByRole("radio").nth(1).click();
+    await expectNoHorizontalScroll(page);
+    await page.getByRole("button", { name: "Révéler la majorité" }).click();
+    await expect(page.getByText("La majorité a choisi")).toBeVisible();
+    await expect(page.getByText("Ana, Bob")).toBeVisible();
+    await expect(page.getByText("+100")).toHaveCount(1);
+    await page.getByRole("button", { name: /^Continuer/ }).click();
+    await expect(page.getByText("Question 2 sur")).toBeVisible();
   });
 
   test("Info ou intox : l'animateur révèle et coche qui avait vu juste", async ({ page }) => {

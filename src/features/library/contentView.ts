@@ -1,4 +1,6 @@
 import {
+  allChronoSets,
+  allPollItems,
   allEstimateItems,
   allImpostorPairs,
   allPerformCards,
@@ -7,6 +9,8 @@ import {
   allStatementItems,
 } from "@/content";
 import {
+  chronoPackSchema,
+  pollPackSchema,
   estimatePackSchema,
   impostorPackSchema,
   performPackSchema,
@@ -63,6 +67,15 @@ export function allContentViews(): ContentView[] {
       id: i.id, game: "imposteur" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
       title: `${i.word} / ${i.closeWord}`, answer: i.word, details: [`Mot proche : ${i.closeWord}`], status: i.review.status,
     })),
+    ...allChronoSets().map((i) => ({
+      id: i.id, game: "chronologie" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
+      title: i.prompt, answer: i.events.map((e) => `${e.label} (${e.year})`).join(" → "), details: [], explanation: i.explanation,
+      status: i.review.status, ...src(i.sources),
+    })),
+    ...allPollItems().map((i) => ({
+      id: i.id, game: "la-majorite" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
+      title: i.prompt, answer: "Pas de bonne réponse", details: [`Choix : ${i.options.join(" / ")}`], status: i.review.status,
+    })),
   ];
 }
 
@@ -73,6 +86,8 @@ const PACK_SCHEMAS = {
   "qui-suis-je": revealPackSchema,
   "fais-le-deviner": performPackSchema,
   imposteur: impostorPackSchema,
+  chronologie: chronoPackSchema,
+  "la-majorite": pollPackSchema,
 } as const;
 
 export type ImportCheck =

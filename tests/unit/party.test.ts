@@ -128,6 +128,13 @@ describe("partie complète", () => {
       } else if (round.gameId === "fais-le-deviner") {
         const ph = round.state.phase;
         step({ gameId: "fais-le-deviner", action: ph === "handoff" ? { type: "begin" } : ph === "active" ? { type: "found" } : { type: "next" } });
+      } else if (round.gameId === "chronologie") {
+        const st = round.state;
+        const n = st.turns[st.turnIndex].set.events.length;
+        step({ gameId: "chronologie", action: st.phase === "handoff" ? { type: "begin_turn" } : st.phase === "ordering" ? { type: "submit", order: Array.from({ length: n }, (_, i) => i) } : { type: "next" } });
+      } else if (round.gameId === "la-majorite") {
+        const st = round.state;
+        step({ gameId: "la-majorite", action: st.phase === "question" ? { type: "record", votes: Object.fromEntries(st.players.map((p) => [p.id, 0])) } : { type: "next" } });
       } else {
         const st = round.state;
         const action =
@@ -154,7 +161,7 @@ describe("partie complète", () => {
     Object.values(s.totals).forEach((t) => expect(t).toBeLessThanOrEqual(600));
   });
 
-  it("à 4 joueurs, une soirée Mix fait tourner les 6 jeux", () => {
+  it("à 4 joueurs, une soirée Mix fait tourner les 8 jeux", () => {
     const four: Player[] = [...players, { id: "dan", name: "Dan", avatar: { shape: "tile", color: "sky" }, ageBand: "41-55" }];
     let s = createParty({ players: four, settings: { mode: "mix", format: "evening", difficulty: 4, timerSeconds: 20 }, seed: 99 });
     const games: string[] = [];
@@ -164,7 +171,7 @@ describe("partie complète", () => {
       if (s.phase === "intermission") s = (reduceParty(s, { type: "next_round" }, ctx) as { ok: true; state: PartyState }).state;
     }
     expect(s.history).toHaveLength(10);
-    expect(new Set(games).size).toBe(6);
+    expect(new Set(games).size).toBe(8);
     for (let i = 1; i < games.length; i++) expect(games[i]).not.toBe(games[i - 1]);
   });
 

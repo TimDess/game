@@ -19,6 +19,8 @@ const TITLES: Record<GameId, string> = {
   "qui-suis-je": "Le flair",
   "fais-le-deviner": "Le comédien",
   imposteur: "Le stratège",
+  chronologie: "La mémoire du temps",
+  "la-majorite": "Dans l'air du temps",
 };
 
 export function computePartyAwards(state: PartyState): PartyAward[] {

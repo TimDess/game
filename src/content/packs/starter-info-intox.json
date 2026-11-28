@@ -773,6 +773,460 @@
    "review": {
     "status": "review"
    }
+  },
+  {
+   "id": "ii-concorde-4h",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "1980s"
+   ],
+   "statement": "Le Concorde reliait Paris à New York en moins de quatre heures.",
+   "isTrue": true,
+   "explanation": "Info ! Environ 3 h 30, deux fois plus vite qu'un avion de ligne classique.",
+   "sources": [
+    {
+     "label": "Wikipédia · Concorde",
+     "url": "https://fr.wikipedia.org/wiki/Concorde_%28avion%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-simpson-groening",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "series",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s",
+    "1990s"
+   ],
+   "statement": "Les Simpson ont été créés par Matt Groening.",
+   "isTrue": true,
+   "explanation": "Info ! Il a donné aux personnages les prénoms de membres de sa famille.",
+   "sources": [
+    {
+     "label": "Wikipédia · Matt Groening",
+     "url": "https://fr.wikipedia.org/wiki/Matt_Groening"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-rubik-japon",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "1980s"
+   ],
+   "statement": "Le Rubik's Cube a été inventé au Japon.",
+   "isTrue": false,
+   "explanation": "Intox ! Il a été inventé en 1974 par le Hongrois Ernő Rubik.",
+   "sources": [
+    {
+     "label": "Wikipédia · Rubik's Cube",
+     "url": "https://fr.wikipedia.org/wiki/Rubik%27s_Cube"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-gameboy-tetris",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s",
+    "1990s"
+   ],
+   "statement": "En Europe, la Game Boy était vendue avec le jeu Tetris.",
+   "isTrue": true,
+   "explanation": "Info ! Tetris était fourni avec la console en Europe et en Amérique du Nord.",
+   "sources": [
+    {
+     "label": "Wikipédia · Game Boy",
+     "url": "https://fr.wikipedia.org/wiki/Game_Boy"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-tour-champs",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s",
+    "2020s"
+   ],
+   "statement": "Le Tour de France s'est toujours terminé sur les Champs-Élysées.",
+   "isTrue": false,
+   "explanation": "Intox ! La première arrivée sur les Champs-Élysées date de 1975, et le Tour 2024 s'est terminé à Nice.",
+   "sources": [
+    {
+     "label": "Wikipédia · Tour de France",
+     "url": "https://fr.wikipedia.org/wiki/Tour_de_France"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-jo-paris-60",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "statement": "La France a remporté plus de 60 médailles aux JO de Paris 2024.",
+   "isTrue": true,
+   "explanation": "Info ! 64 médailles, dont 16 en or.",
+   "sources": [
+    {
+     "label": "Wikipédia · France aux Jeux olympiques d'été de 2024",
+     "url": "https://fr.wikipedia.org/wiki/France_aux_Jeux_olympiques_d%27%C3%A9t%C3%A9_de_2024"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-premier-sms",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "statement": "Le premier SMS a été envoyé en 1992.",
+   "isTrue": true,
+   "explanation": "Info ! Le 3 décembre 1992, il disait « Merry Christmas ».",
+   "sources": [
+    {
+     "label": "Wikipédia · Short Message Service",
+     "url": "https://fr.wikipedia.org/wiki/Short_Message_Service"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-minitel-2012",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s",
+    "2010s"
+   ],
+   "statement": "Le Minitel a fonctionné jusqu'en 2012.",
+   "isTrue": true,
+   "explanation": "Info ! Le service a été arrêté le 30 juin 2012.",
+   "sources": [
+    {
+     "label": "Wikipédia · Minitel",
+     "url": "https://fr.wikipedia.org/wiki/Minitel"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-dauphins-oeil",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Les dauphins dorment avec un œil ouvert.",
+   "isTrue": true,
+   "explanation": "Info ! Une moitié de leur cerveau se repose pendant que l'autre reste en éveil.",
+   "sources": [
+    {
+     "label": "Wikipédia · Sommeil unihémisphérique",
+     "url": "https://fr.wikipedia.org/wiki/Sommeil_unih%C3%A9misph%C3%A9rique"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-poisson-rouge-memoire",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Un poisson rouge oublie tout au bout de trois secondes.",
+   "isTrue": false,
+   "explanation": "Intox ! Les poissons rouges peuvent retenir des informations pendant des mois.",
+   "sources": [
+    {
+     "label": "Wikipédia · Poisson rouge",
+     "url": "https://fr.wikipedia.org/wiki/Poisson_rouge"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-chocolat-chien",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Le chocolat est dangereux pour les chiens.",
+   "isTrue": true,
+   "explanation": "Info ! Il contient de la théobromine, toxique pour eux.",
+   "sources": [
+    {
+     "label": "Wikipédia · Théobromine",
+     "url": "https://fr.wikipedia.org/wiki/Th%C3%A9obromine"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-muraille-lune",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "statement": "La Grande Muraille de Chine se voit à l'œil nu depuis la Lune.",
+   "isTrue": false,
+   "explanation": "Intox ! Elle est bien trop étroite : on ne la distingue même pas facilement depuis l'orbite terrestre.",
+   "sources": [
+    {
+     "label": "Wikipédia · Grande Muraille",
+     "url": "https://fr.wikipedia.org/wiki/Grande_Muraille"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-mozart-5-ans",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Mozart a composé ses premiers morceaux vers l'âge de cinq ans.",
+   "isTrue": true,
+   "explanation": "Info ! Ses premières petites pièces pour clavier datent de 1761, quand il avait cinq ans.",
+   "sources": [
+    {
+     "label": "Wikipédia · Wolfgang Amadeus Mozart",
+     "url": "https://fr.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-everest-grandit",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Le mont Everest grandit encore de quelques millimètres par an.",
+   "isTrue": true,
+   "explanation": "Info ! La plaque indienne continue de pousser sous l'Asie et soulève l'Himalaya.",
+   "sources": [
+    {
+     "label": "Wikipédia · Everest",
+     "url": "https://fr.wikipedia.org/wiki/Everest"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-toy-story-synthese",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "statement": "« Toy Story » est le premier long-métrage entièrement réalisé en images de synthèse.",
+   "isTrue": true,
+   "explanation": "Info ! Sorti en 1995, c'est une première mondiale.",
+   "sources": [
+    {
+     "label": "Wikipédia · Toy Story",
+     "url": "https://fr.wikipedia.org/wiki/Toy_Story"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-ok-au-quai",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "expressions",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Le mot « OK » vient du français « au quai ».",
+   "isTrue": false,
+   "explanation": "Intox ! Il viendrait d'une plaisanterie américaine de 1839 : « oll korrect », pour « all correct ».",
+   "sources": [
+    {
+     "label": "Wikipédia · OK",
+     "url": "https://fr.wikipedia.org/wiki/OK"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-pharaons-barbe",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "statement": "Les pharaons portaient souvent une fausse barbe.",
+   "isTrue": true,
+   "explanation": "Info ! Une barbe postiche, symbole de pouvoir, même portée par la reine Hatchepsout.",
+   "sources": [
+    {
+     "label": "Wikipédia · Pharaon",
+     "url": "https://fr.wikipedia.org/wiki/Pharaon"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-joconde-volee",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "art",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "statement": "La Joconde a déjà été volée au Louvre.",
+   "isTrue": true,
+   "explanation": "Info ! En 1911, par Vincenzo Peruggia. Elle a été retrouvée en 1913.",
+   "sources": [
+    {
+     "label": "Wikipédia · La Joconde",
+     "url": "https://fr.wikipedia.org/wiki/La_Joconde"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "ii-tamagotchi-usa",
+   "game": "info-intox",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "statement": "Le Tamagotchi a été inventé aux États-Unis.",
+   "isTrue": false,
+   "explanation": "Intox ! Il a été créé au Japon par Bandai en 1996.",
+   "sources": [
+    {
+     "label": "Wikipédia · Tamagotchi",
+     "url": "https://fr.wikipedia.org/wiki/Tamagotchi"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
   }
  ]
 }

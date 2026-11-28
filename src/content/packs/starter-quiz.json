@@ -3519,6 +3519,486 @@
    "review": {
     "status": "review"
    }
+  },
+  {
+   "id": "quiz-concorde-1976",
+   "game": "quiz",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "kind": "single",
+   "prompt": "En quelle année le Concorde a-t-il commencé ses vols commerciaux ?",
+   "options": [
+    "1966",
+    "1976",
+    "1986",
+    "1996"
+   ],
+   "answerIndex": 1,
+   "explanation": "Les premiers vols commerciaux ont lieu le 21 janvier 1976.",
+   "sources": [
+    {
+     "label": "Wikipédia · Concorde",
+     "url": "https://fr.wikipedia.org/wiki/Concorde_%28avion%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-star-wars-1977",
+   "game": "quiz",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "kind": "single",
+   "prompt": "Quel film de George Lucas sort en 1977 ?",
+   "options": [
+    "Star Wars",
+    "Indiana Jones",
+    "E.T. l'extra-terrestre",
+    "Les Dents de la mer"
+   ],
+   "answerIndex": 0,
+   "explanation": "« Star Wars » (épisode IV) sort en 1977.",
+   "sources": [
+    {
+     "label": "Wikipédia · Star Wars, épisode IV : Un nouvel espoir",
+     "url": "https://fr.wikipedia.org/wiki/Star_Wars%2C_%C3%A9pisode_IV_%3A_Un_nouvel_espoir"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-alexandrie",
+   "game": "quiz",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "kind": "single",
+   "prompt": "Qui chante « Alexandrie Alexandra » ?",
+   "options": [
+    "Claude François",
+    "Johnny Hallyday",
+    "Michel Sardou",
+    "Joe Dassin"
+   ],
+   "answerIndex": 0,
+   "explanation": "Sorti en 1978, c'est l'un des derniers tubes de Claude François.",
+   "sources": [
+    {
+     "label": "Wikipédia · Alexandrie Alexandra",
+     "url": "https://fr.wikipedia.org/wiki/Alexandrie_Alexandra"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-majorite-1974",
+   "game": "quiz",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 11,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "kind": "single",
+   "prompt": "En France, en 1974, la majorité passe de 21 ans à…",
+   "options": [
+    "16 ans",
+    "18 ans",
+    "19 ans",
+    "20 ans"
+   ],
+   "answerIndex": 1,
+   "explanation": "La loi du 5 juillet 1974 abaisse la majorité à 18 ans.",
+   "sources": [
+    {
+     "label": "Wikipédia · Majorité civile en France",
+     "url": "https://fr.wikipedia.org/wiki/Majorit%C3%A9_civile_en_France"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-goldorak-actarus",
+   "game": "quiz",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "kind": "single",
+   "prompt": "Quel robot géant est piloté par Actarus ?",
+   "options": [
+    "Goldorak",
+    "Albator",
+    "Capitaine Flam",
+    "Astro"
+   ],
+   "answerIndex": 0,
+   "explanation": "Goldorak arrive à la télévision française en 1978.",
+   "sources": [
+    {
+     "label": "Wikipédia · Goldorak",
+     "url": "https://fr.wikipedia.org/wiki/Goldorak"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-borg",
+   "game": "quiz",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "kind": "single",
+   "prompt": "Dans quel sport le Suédois Björn Borg a-t-il brillé à la fin des années 1970 ?",
+   "options": [
+    "Le tennis",
+    "Le ski",
+    "Le golf",
+    "La boxe"
+   ],
+   "answerIndex": 0,
+   "explanation": "Il a remporté six fois Roland-Garros et cinq fois Wimbledon.",
+   "sources": [
+    {
+     "label": "Wikipédia · Björn Borg",
+     "url": "https://fr.wikipedia.org/wiki/Bj%C3%B6rn_Borg"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-verstappen",
+   "game": "quiz",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "kind": "single",
+   "prompt": "Quel pilote néerlandais a été champion du monde de F1 de 2021 à 2024 ?",
+   "options": [
+    "Max Verstappen",
+    "Charles Leclerc",
+    "Lando Norris",
+    "Lewis Hamilton"
+   ],
+   "answerIndex": 0,
+   "explanation": "Quatre titres consécutifs avec Red Bull.",
+   "sources": [
+    {
+     "label": "Wikipédia · Max Verstappen",
+     "url": "https://fr.wikipedia.org/wiki/Max_Verstappen"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-notre-dame-2024",
+   "game": "quiz",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "kind": "single",
+   "prompt": "Quel monument parisien a rouvert en décembre 2024, cinq ans après un incendie ?",
+   "options": [
+    "Notre-Dame de Paris",
+    "Le Louvre",
+    "Le Sacré-Cœur",
+    "L'Arc de triomphe"
+   ],
+   "answerIndex": 0,
+   "explanation": "La cathédrale a rouvert les 7 et 8 décembre 2024.",
+   "sources": [
+    {
+     "label": "Wikipédia · Cathédrale Notre-Dame de Paris",
+     "url": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Notre-Dame_de_Paris"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-charles-iii",
+   "game": "quiz",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "kind": "single",
+   "prompt": "Quel roi a été couronné au Royaume-Uni en 2023 ?",
+   "options": [
+    "Charles III",
+    "William V",
+    "George VII",
+    "Édouard IX"
+   ],
+   "answerIndex": 0,
+   "explanation": "Il succède à sa mère Élisabeth II, morte en 2022.",
+   "sources": [
+    {
+     "label": "Wikipédia · Charles III",
+     "url": "https://fr.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-djadja",
+   "game": "quiz",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s"
+   ],
+   "kind": "single",
+   "prompt": "Qui chante « Djadja » (2018) ?",
+   "options": [
+    "Aya Nakamura",
+    "Angèle",
+    "Clara Luciani",
+    "Louane"
+   ],
+   "answerIndex": 0,
+   "explanation": "Le titre a fait connaître Aya Nakamura dans le monde entier.",
+   "sources": [
+    {
+     "label": "Wikipédia · Aya Nakamura",
+     "url": "https://fr.wikipedia.org/wiki/Aya_Nakamura"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-mario-film-2023",
+   "game": "quiz",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "kind": "single",
+   "prompt": "Dans « Super Mario Bros., le film » (2023), qui est le grand méchant ?",
+   "options": [
+    "Bowser",
+    "Wario",
+    "Ganon",
+    "Eggman"
+   ],
+   "answerIndex": 0,
+   "explanation": "Le roi des Koopas veut épouser la princesse Peach.",
+   "sources": [
+    {
+     "label": "Wikipédia · Super Mario Bros., le film",
+     "url": "https://fr.wikipedia.org/wiki/Super_Mario_Bros.%2C_le_film"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-covid-confinement",
+   "game": "quiz",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "kind": "single",
+   "prompt": "En quelle année la France a-t-elle connu son premier confinement général ?",
+   "options": [
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ],
+   "answerIndex": 1,
+   "explanation": "Du 17 mars au 11 mai 2020, pendant l'épidémie de Covid-19.",
+   "sources": [
+    {
+     "label": "Wikipédia · Confinement de 2020 en France",
+     "url": "https://fr.wikipedia.org/wiki/Confinement_de_2020_en_France"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-jo-2028",
+   "game": "quiz",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "kind": "single",
+   "prompt": "Quelle ville accueillera les Jeux olympiques d'été de 2028 ?",
+   "options": [
+    "Los Angeles",
+    "Brisbane",
+    "Madrid",
+    "Rome"
+   ],
+   "answerIndex": 0,
+   "explanation": "Après Paris 2024 viendront Los Angeles en 2028 puis Brisbane en 2032.",
+   "sources": [
+    {
+     "label": "Wikipédia · Jeux olympiques d'été de 2028",
+     "url": "https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_2028"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-dark-side",
+   "game": "quiz",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 4,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "kind": "single",
+   "prompt": "Quel groupe a sorti l'album « The Dark Side of the Moon » en 1973 ?",
+   "options": [
+    "Pink Floyd",
+    "Led Zeppelin",
+    "Queen",
+    "The Who"
+   ],
+   "answerIndex": 0,
+   "explanation": "Sa pochette avec un prisme est devenue culte.",
+   "sources": [
+    {
+     "label": "Wikipédia · The Dark Side of the Moon",
+     "url": "https://fr.wikipedia.org/wiki/The_Dark_Side_of_the_Moon"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "quiz-tokyo-reporte",
+   "game": "quiz",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "kind": "single",
+   "prompt": "Quel grand événement sportif prévu en 2020 a été reporté à 2021 à cause du Covid-19 ?",
+   "options": [
+    "Les JO de Tokyo",
+    "La Coupe du monde de football",
+    "Le Tour de France",
+    "Le Mondial de rugby"
+   ],
+   "answerIndex": 0,
+   "explanation": "Les Jeux de Tokyo 2020 ont eu lieu à l'été 2021.",
+   "sources": [
+    {
+     "label": "Wikipédia · Jeux olympiques d'été de 2020",
+     "url": "https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_2020"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
   }
  ]
 }

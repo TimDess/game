@@ -670,6 +670,806 @@
     "status": "review"
    },
    "referenceDate": "mesures récentes (2021-2023)"
+  },
+  {
+   "id": "jc-lune-annee",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s"
+   ],
+   "prompt": "En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?",
+   "answer": 1969,
+   "unit": "année",
+   "min": 1900,
+   "max": 2025,
+   "decimals": 0,
+   "explanation": "Neil Armstrong pose le pied sur la Lune le 21 juillet 1969 (heure française).",
+   "sources": [
+    {
+     "label": "Wikipédia · Apollo 11",
+     "url": "https://fr.wikipedia.org/wiki/Apollo_11"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-handball-joueurs",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de joueurs une équipe de handball aligne-t-elle sur le terrain, gardien compris ?",
+   "answer": 7,
+   "unit": "joueurs",
+   "min": 1,
+   "max": 20,
+   "decimals": 0,
+   "explanation": "Six joueurs de champ et un gardien.",
+   "sources": [
+    {
+     "label": "Wikipédia · Handball",
+     "url": "https://fr.wikipedia.org/wiki/Handball"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-gestation-elephante",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 4,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de mois dure la gestation d'une éléphante d'Afrique ?",
+   "answer": 22,
+   "unit": "mois",
+   "min": 1,
+   "max": 36,
+   "decimals": 0,
+   "explanation": "Environ 22 mois : c'est la plus longue gestation des mammifères terrestres.",
+   "sources": [
+    {
+     "label": "Wikipédia · Éléphant d'Afrique",
+     "url": "https://fr.wikipedia.org/wiki/%C3%89l%C3%A9phant_d%27Afrique"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-harry-potter-livre",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "prompt": "En quelle année est paru le premier livre « Harry Potter » au Royaume-Uni ?",
+   "answer": 1997,
+   "unit": "année",
+   "min": 1950,
+   "max": 2025,
+   "decimals": 0,
+   "explanation": "« Harry Potter à l'école des sorciers » paraît en 1997 (1998 en France).",
+   "sources": [
+    {
+     "label": "Wikipédia · Harry Potter à l'école des sorciers",
+     "url": "https://fr.wikipedia.org/wiki/Harry_Potter_%C3%A0_l%27%C3%A9cole_des_sorciers"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-match-foot-minutes",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 1,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de minutes dure un match de football, hors arrêts de jeu et prolongations ?",
+   "answer": 90,
+   "unit": "minutes",
+   "min": 0,
+   "max": 200,
+   "decimals": 0,
+   "explanation": "Deux mi-temps de 45 minutes.",
+   "sources": [
+    {
+     "label": "Wikipédia · Football",
+     "url": "https://fr.wikipedia.org/wiki/Football"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-loire-longueur",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Quelle est la longueur de la Loire, le plus long fleuve de France ?",
+   "answer": 1006,
+   "unit": "km",
+   "min": 0,
+   "max": 3000,
+   "decimals": 0,
+   "explanation": "Environ 1 006 km, de l'Ardèche jusqu'à l'Atlantique.",
+   "sources": [
+    {
+     "label": "Wikipédia · Loire",
+     "url": "https://fr.wikipedia.org/wiki/Loire_%28fleuve%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-paris-habitants",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de millions d'habitants compte la ville de Paris (sans la banlieue) ?",
+   "answer": 2.1,
+   "unit": "millions",
+   "min": 0,
+   "max": 20,
+   "decimals": 1,
+   "referenceDate": "recensement 2021",
+   "explanation": "Environ 2,1 millions d'habitants intra-muros, plus de 12 millions avec l'agglomération.",
+   "sources": [
+    {
+     "label": "Wikipédia · Paris",
+     "url": "https://fr.wikipedia.org/wiki/Paris"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-lumiere-soleil",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de minutes la lumière du Soleil met-elle pour arriver jusqu'à la Terre ?",
+   "answer": 8,
+   "unit": "minutes",
+   "min": 0,
+   "max": 60,
+   "decimals": 0,
+   "explanation": "Environ 8 minutes et 20 secondes.",
+   "sources": [
+    {
+     "label": "Wikipédia · Vitesse de la lumière",
+     "url": "https://fr.wikipedia.org/wiki/Vitesse_de_la_lumi%C3%A8re"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-angle-droit",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de degrés mesure un angle droit ?",
+   "answer": 90,
+   "unit": "degrés",
+   "min": 0,
+   "max": 360,
+   "decimals": 0,
+   "explanation": "Un angle droit mesure 90°, un quart de tour.",
+   "sources": [
+    {
+     "label": "Wikipédia · Angle droit",
+     "url": "https://fr.wikipedia.org/wiki/Angle_droit"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-mur-berlin",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "prompt": "En quelle année le mur de Berlin est-il tombé ?",
+   "answer": 1989,
+   "unit": "année",
+   "min": 1900,
+   "max": 2025,
+   "decimals": 0,
+   "explanation": "Le 9 novembre 1989.",
+   "sources": [
+    {
+     "label": "Wikipédia · Chute du mur de Berlin",
+     "url": "https://fr.wikipedia.org/wiki/Chute_du_mur_de_Berlin"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-concorde-dernier-vol",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2000s"
+   ],
+   "prompt": "En quelle année le Concorde a-t-il effectué ses derniers vols commerciaux ?",
+   "answer": 2003,
+   "unit": "année",
+   "min": 1960,
+   "max": 2025,
+   "decimals": 0,
+   "explanation": "Air France et British Airways l'arrêtent en 2003.",
+   "sources": [
+    {
+     "label": "Wikipédia · Concorde",
+     "url": "https://fr.wikipedia.org/wiki/Concorde_%28avion%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-schumacher-titres",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s",
+    "2000s"
+   ],
+   "prompt": "Combien de titres de champion du monde de F1 Michael Schumacher a-t-il remportés ?",
+   "answer": 7,
+   "unit": "titres",
+   "min": 0,
+   "max": 15,
+   "decimals": 0,
+   "explanation": "Sept titres : 1994, 1995, puis cinq d'affilée de 2000 à 2004.",
+   "sources": [
+    {
+     "label": "Wikipédia · Michael Schumacher",
+     "url": "https://fr.wikipedia.org/wiki/Michael_Schumacher"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-f1-2024-gp",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "motorsport",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "prompt": "Combien de Grands Prix comptait la saison 2024 de Formule 1 ?",
+   "answer": 24,
+   "unit": "Grands Prix",
+   "min": 0,
+   "max": 40,
+   "decimals": 0,
+   "referenceDate": "saison 2024",
+   "explanation": "Un record de 24 courses.",
+   "sources": [
+    {
+     "label": "Wikipédia · Championnat du monde de Formule 1 2024",
+     "url": "https://fr.wikipedia.org/wiki/Championnat_du_monde_de_Formule_1_2024"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-tour-eiffel-marches",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "geography",
+   "difficulty": 4,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de marches faut-il gravir pour monter à pied jusqu'au 2e étage de la tour Eiffel ?",
+   "answer": 674,
+   "unit": "marches",
+   "min": 0,
+   "max": 2000,
+   "decimals": 0,
+   "explanation": "674 marches depuis le parvis jusqu'au 2e étage.",
+   "sources": [
+    {
+     "label": "Wikipédia · Tour Eiffel",
+     "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-sudoku-cases",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de cases compte une grille de sudoku classique ?",
+   "answer": 81,
+   "unit": "cases",
+   "min": 0,
+   "max": 200,
+   "decimals": 0,
+   "explanation": "Neuf lignes de neuf cases.",
+   "sources": [
+    {
+     "label": "Wikipédia · Sudoku",
+     "url": "https://fr.wikipedia.org/wiki/Sudoku"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-alphabet",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de lettres compte l'alphabet français ?",
+   "answer": 26,
+   "unit": "lettres",
+   "min": 0,
+   "max": 60,
+   "decimals": 0,
+   "explanation": "26 lettres, de A à Z.",
+   "sources": [
+    {
+     "label": "Wikipédia · Alphabet français",
+     "url": "https://fr.wikipedia.org/wiki/Alphabet_fran%C3%A7ais"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-ebullition",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "À quelle température l'eau bout-elle, au niveau de la mer ?",
+   "answer": 100,
+   "unit": "°C",
+   "min": 0,
+   "max": 300,
+   "decimals": 0,
+   "explanation": "À 100 °C sous la pression atmosphérique normale ; moins en altitude.",
+   "sources": [
+    {
+     "label": "Wikipédia · Ébullition",
+     "url": "https://fr.wikipedia.org/wiki/%C3%89bullition"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-dents-lait",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de dents de lait a un enfant ?",
+   "answer": 20,
+   "unit": "dents",
+   "min": 0,
+   "max": 50,
+   "decimals": 0,
+   "explanation": "20 dents de lait, remplacées par 32 dents définitives.",
+   "sources": [
+    {
+     "label": "Wikipédia · Dent de lait",
+     "url": "https://fr.wikipedia.org/wiki/Dent_de_lait"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-sang-litres",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de litres de sang contient environ le corps d'un adulte ?",
+   "answer": 5,
+   "unit": "litres",
+   "min": 0,
+   "max": 20,
+   "decimals": 0,
+   "explanation": "Environ 5 litres, selon la taille et le poids.",
+   "sources": [
+    {
+     "label": "Wikipédia · Sang",
+     "url": "https://fr.wikipedia.org/wiki/Sang"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-euro-arrivee",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2000s"
+   ],
+   "prompt": "En quelle année les pièces et billets en euros sont-ils arrivés dans les porte-monnaie ?",
+   "answer": 2002,
+   "unit": "année",
+   "min": 1950,
+   "max": 2025,
+   "decimals": 0,
+   "explanation": "Le 1er janvier 2002.",
+   "sources": [
+    {
+     "label": "Wikipédia · Euro",
+     "url": "https://fr.wikipedia.org/wiki/Euro"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-simpson-annee",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "series",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "prompt": "En quelle année a été diffusé le premier épisode de la série « Les Simpson » ?",
+   "answer": 1989,
+   "unit": "année",
+   "min": 1950,
+   "max": 2025,
+   "decimals": 0,
+   "explanation": "Le 17 décembre 1989 aux États-Unis.",
+   "sources": [
+    {
+     "label": "Wikipédia · Les Simpson",
+     "url": "https://fr.wikipedia.org/wiki/Les_Simpson"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-pesquet-espace",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s"
+   ],
+   "prompt": "En quelle année Thomas Pesquet est-il parti pour la première fois dans l'espace ?",
+   "answer": 2016,
+   "unit": "année",
+   "min": 1990,
+   "max": 2025,
+   "decimals": 0,
+   "explanation": "Mission Proxima, lancée en novembre 2016.",
+   "sources": [
+    {
+     "label": "Wikipédia · Thomas Pesquet",
+     "url": "https://fr.wikipedia.org/wiki/Thomas_Pesquet"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-jo-paris-medailles",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 4,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "prompt": "Combien de médailles la France a-t-elle remportées aux JO de Paris 2024 ?",
+   "answer": 64,
+   "unit": "médailles",
+   "min": 0,
+   "max": 150,
+   "decimals": 0,
+   "referenceDate": "JO de Paris 2024",
+   "explanation": "16 en or, 26 en argent et 22 en bronze.",
+   "sources": [
+    {
+     "label": "Wikipédia · France aux Jeux olympiques d'été de 2024",
+     "url": "https://fr.wikipedia.org/wiki/France_aux_Jeux_olympiques_d%27%C3%A9t%C3%A9_de_2024"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-thriller-annee",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "prompt": "En quelle année est sorti l'album « Thriller » de Michael Jackson ?",
+   "answer": 1982,
+   "unit": "année",
+   "min": 1950,
+   "max": 2025,
+   "decimals": 0,
+   "explanation": "Novembre 1982.",
+   "sources": [
+    {
+     "label": "Wikipédia · Thriller (album)",
+     "url": "https://fr.wikipedia.org/wiki/Thriller_%28album%29"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-premier-tour",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "En quelle année s'est couru le tout premier Tour de France ?",
+   "answer": 1903,
+   "unit": "année",
+   "min": 1850,
+   "max": 2000,
+   "decimals": 0,
+   "explanation": "En juillet 1903.",
+   "sources": [
+    {
+     "label": "Wikipédia · Tour de France 1903",
+     "url": "https://fr.wikipedia.org/wiki/Tour_de_France_1903"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-star-wars-annee",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "prompt": "En quelle année est sorti le premier film « Star Wars » ?",
+   "answer": 1977,
+   "unit": "année",
+   "min": 1950,
+   "max": 2025,
+   "decimals": 0,
+   "explanation": "Le 25 mai 1977 aux États-Unis.",
+   "sources": [
+    {
+     "label": "Wikipédia · Star Wars, épisode IV : Un nouvel espoir",
+     "url": "https://fr.wikipedia.org/wiki/Star_Wars%2C_%C3%A9pisode_IV_%3A_Un_nouvel_espoir"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-game-boy-annee",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 3,
+   "minAge": 9,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "prompt": "En quelle année la Game Boy est-elle sortie au Japon ?",
+   "answer": 1989,
+   "unit": "année",
+   "min": 1970,
+   "max": 2025,
+   "decimals": 0,
+   "explanation": "En avril 1989.",
+   "sources": [
+    {
+     "label": "Wikipédia · Game Boy",
+     "url": "https://fr.wikipedia.org/wiki/Game_Boy"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-volley-joueurs",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "prompt": "Combien de joueurs une équipe de volley-ball aligne-t-elle sur le terrain ?",
+   "answer": 6,
+   "unit": "joueurs",
+   "min": 1,
+   "max": 20,
+   "decimals": 0,
+   "explanation": "Six joueurs par équipe.",
+   "sources": [
+    {
+     "label": "Wikipédia · Volley-ball",
+     "url": "https://fr.wikipedia.org/wiki/Volley-ball"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "jc-chatgpt-annee",
+   "game": "juste-chiffre",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "prompt": "En quelle année l'assistant ChatGPT a-t-il été ouvert au public ?",
+   "answer": 2022,
+   "unit": "année",
+   "min": 2000,
+   "max": 2026,
+   "decimals": 0,
+   "explanation": "Le 30 novembre 2022.",
+   "sources": [
+    {
+     "label": "Wikipédia · ChatGPT",
+     "url": "https://fr.wikipedia.org/wiki/ChatGPT"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
   }
  ]
 }

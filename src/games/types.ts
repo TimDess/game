@@ -1,7 +1,7 @@
 import type { AvatarShape, GameId, MechanicId, Participation, Support } from "@/engine/core/types";
 
 export type GameFamily = "savoir" | "soiree" | "creatif" | "social" | "rapidite";
-export type GameColor = "violet" | "apricot" | "sage" | "rose" | "sky" | "butter";
+export type GameColor = "violet" | "apricot" | "sage" | "rose" | "sky" | "butter" | "peach" | "mint";
 
 /** Ce que chaque jeu déclare pour que le moteur ne le propose jamais hors de sa configuration. */
 export interface GameCapabilities {

@@ -137,7 +137,7 @@ export function LibraryBrowser() {
                 {v.decades.length > 0 && <span>· {v.decades.map((d) => d.replace("s", "")).join(", ")}</span>}
               </div>
               <p className="mt-2 font-display text-[17px] leading-snug font-bold">{v.title}</p>
-              {v.game !== "fais-le-deviner" && (
+              {v.game !== "fais-le-deviner" && v.game !== "la-majorite" && (
                 <p className="mt-1 text-[15px]">
                   <span className="text-muted">Réponse : </span>
                   <strong>{v.answer}</strong>

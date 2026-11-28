@@ -1,0 +1,1087 @@
+{
+ "id": "starter-la-majorite",
+ "title": "Pack de démarrage · La majorité",
+ "version": 1,
+ "status": "review",
+ "items": [
+  {
+   "id": "maj-plage-montagne",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Pour les vacances, plutôt plage ou montagne ?",
+   "options": [
+    "La plage",
+    "La montagne"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-meilleur-repas",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le meilleur repas de la journée ?",
+   "options": [
+    "Le petit-déjeuner",
+    "Le déjeuner",
+    "Le goûter",
+    "Le dîner"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-super-pouvoir",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Si tu avais un super-pouvoir, ce serait…",
+   "options": [
+    "Voler",
+    "Être invisible",
+    "Lire dans les pensées",
+    "Se téléporter"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-saison",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "La meilleure saison ?",
+   "options": [
+    "Le printemps",
+    "L'été",
+    "L'automne",
+    "L'hiver"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-chat-chien",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Plutôt chat ou chien ?",
+   "options": [
+    "Chat",
+    "Chien"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-sauce-frites",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Les frites, c'est avec…",
+   "options": [
+    "Du ketchup",
+    "De la mayonnaise",
+    "Sans rien"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-dimanche",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Un dimanche parfait commence par…",
+   "options": [
+    "Une grasse matinée",
+    "Une balade",
+    "Un bon petit-déj",
+    "Un jeu de société"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-chocolatine",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "expressions",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "On dit plutôt…",
+   "options": [
+    "Pain au chocolat",
+    "Chocolatine"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-passe-futur",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Tu préfères voyager…",
+   "options": [
+    "100 ans dans le passé",
+    "100 ans dans le futur"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-glace",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le meilleur parfum de glace ?",
+   "options": [
+    "Vanille",
+    "Chocolat",
+    "Fraise",
+    "Pistache"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-vacances-dodo",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "En vacances, on dort plutôt…",
+   "options": [
+    "Sous la tente",
+    "À l'hôtel",
+    "Chez la famille",
+    "En camping-car"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-ananas-pizza",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "La pizza à l'ananas, c'est…",
+   "options": [
+    "Délicieux",
+    "Interdit"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-anniversaire",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le meilleur moment d'un anniversaire ?",
+   "options": [
+    "Les cadeaux",
+    "Le gâteau",
+    "Les invités",
+    "Les jeux"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-matin-soir",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Tu es plutôt…",
+   "options": [
+    "Du matin",
+    "Du soir"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-sucre-sale",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Plutôt sucré ou salé ?",
+   "options": [
+    "Sucré",
+    "Salé"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-recre",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le meilleur jeu de récré ?",
+   "options": [
+    "Le loup",
+    "Cache-cache",
+    "La marelle",
+    "Le foot"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-voyager",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Pour partir loin, tu prends…",
+   "options": [
+    "L'avion",
+    "Le train",
+    "Le bateau",
+    "La voiture"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-langues-instruments",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Tu préfères savoir…",
+   "options": [
+    "Parler toutes les langues",
+    "Jouer de tous les instruments"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-fromage",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le roi des fromages ?",
+   "options": [
+    "Le camembert",
+    "Le comté",
+    "Le roquefort",
+    "Le chèvre"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-film-dimanche",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "cinema",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Pour le film du dimanche soir…",
+   "options": [
+    "Une comédie",
+    "Une aventure",
+    "Un dessin animé",
+    "Un policier"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-livre-film",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "C'est toujours mieux…",
+   "options": [
+    "Le livre",
+    "Le film"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-dragon-licorne",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Comme animal de compagnie magique ?",
+   "options": [
+    "Un dragon",
+    "Une licorne"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-epoque",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "history",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Quelle époque aimerais-tu visiter ?",
+   "options": [
+    "Les dinosaures",
+    "Les pharaons",
+    "Les chevaliers",
+    "Le futur"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-dessert",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le meilleur dessert maison ?",
+   "options": [
+    "Le gâteau au yaourt",
+    "La tarte aux pommes",
+    "Les crêpes",
+    "La mousse au chocolat"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-chambre",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Ranger sa chambre, c'est…",
+   "options": [
+    "Tout de suite",
+    "Plus tard",
+    "Un jour, peut-être"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-sport-tele",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le meilleur sport à regarder ?",
+   "options": [
+    "Le football",
+    "Le rugby",
+    "Le tennis",
+    "La Formule 1"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-legume",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le légume le moins aimé ?",
+   "options": [
+    "Les épinards",
+    "Les choux de Bruxelles",
+    "Les brocolis",
+    "Le céleri"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-soiree",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "La soirée idéale ?",
+   "options": [
+    "Jeux de société",
+    "Film sur le canapé",
+    "Karaoké",
+    "Grand dîner"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-geant-minuscule",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Pour une journée, tu préfères être…",
+   "options": [
+    "Géant",
+    "Minuscule"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-moment-annee",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le meilleur moment de l'année ?",
+   "options": [
+    "Noël",
+    "Les grandes vacances",
+    "Son anniversaire",
+    "Le Nouvel An"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-neige-soleil",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Plutôt neige ou soleil ?",
+   "options": [
+    "La neige",
+    "Le soleil"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-ile-deserte",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Sur une île déserte, tu emportes…",
+   "options": [
+    "Un livre",
+    "De la musique",
+    "Un couteau",
+    "Un ami"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-cuisine",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "À table, tu es plutôt…",
+   "options": [
+    "Celui qui cuisine",
+    "Celui qui goûte"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-bonbon",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le meilleur goût de bonbon ?",
+   "options": [
+    "Fraise",
+    "Cola",
+    "Citron",
+    "Réglisse"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-autre-vie",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Dans une autre vie, tu serais…",
+   "options": [
+    "Astronaute",
+    "Artiste",
+    "Chef cuisinier",
+    "Vétérinaire"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-ville",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "En ville, tu te déplaces…",
+   "options": [
+    "À vélo",
+    "En trottinette",
+    "À pied",
+    "En bus"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-duree-vacances",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Les vacances idéales durent…",
+   "options": [
+    "Un week-end",
+    "Une semaine",
+    "Un mois",
+    "Toute l'année"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-crepe",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "La crêpe parfaite, c'est avec…",
+   "options": [
+    "Du sucre",
+    "De la confiture",
+    "Du chocolat",
+    "Du beurre salé"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-musique-voiture",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "En voiture, la musique…",
+   "options": [
+    "On chante à tue-tête",
+    "On écoute tranquille",
+    "Silence, merci"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-mer-piscine",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "sport",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Pour se baigner ?",
+   "options": [
+    "La mer",
+    "La piscine",
+    "Le lac"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-animaux-eau",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Tu préfères pouvoir…",
+   "options": [
+    "Parler aux animaux",
+    "Respirer sous l'eau"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-repas-fete",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le meilleur repas de fête ?",
+   "options": [
+    "Raclette",
+    "Pizzas",
+    "Couscous",
+    "Barbecue"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-reveil",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le week-end, on se lève…",
+   "options": [
+    "Avant 8 h",
+    "Entre 8 h et 10 h",
+    "Après 10 h"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-photos",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "En vacances, les photos…",
+   "options": [
+    "On en prend plein",
+    "Quelques-unes",
+    "Aucune"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-jeu-societe",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "culture",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le meilleur type de jeu de société ?",
+   "options": [
+    "Cartes",
+    "Plateau",
+    "Lettres",
+    "Ambiance"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-serie-film",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "series",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Ce soir, plutôt…",
+   "options": [
+    "Une série",
+    "Un film"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-invention",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "La plus belle invention de l'humanité ?",
+   "options": [
+    "Internet",
+    "La roue",
+    "Le chocolat",
+    "Le lit"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-cadeau",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le plus beau cadeau ?",
+   "options": [
+    "Un voyage",
+    "Un objet",
+    "Une surprise",
+    "Un repas"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-pluie",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Quand il pleut, on…",
+   "options": [
+    "Joue à l'intérieur",
+    "Saute dans les flaques",
+    "Regarde un film"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-douche",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Chanter sous la douche ?",
+   "options": [
+    "Toujours",
+    "Parfois",
+    "Jamais"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-gouter",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "food",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le goûter idéal ?",
+   "options": [
+    "Des tartines",
+    "Des gâteaux",
+    "Un fruit",
+    "Des céréales"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-age-vieux",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "À partir de quel âge est-on vieux ?",
+   "options": [
+    "40 ans",
+    "60 ans",
+    "80 ans",
+    "Jamais"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-decennie-musique",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "La meilleure époque pour la musique ?",
+   "options": [
+    "Années 60-70",
+    "Années 80",
+    "Années 90-2000",
+    "Aujourd'hui"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-telephone",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Une semaine sans téléphone, ce serait…",
+   "options": [
+    "Un bonheur",
+    "Supportable",
+    "Impossible"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-dessin-anime-enfance",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "animation",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le meilleur dessin animé, c'est…",
+   "options": [
+    "Celui de mon enfance",
+    "Celui d'aujourd'hui"
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "maj-jeu-video-classique",
+   "game": "la-majorite",
+   "language": "fr",
+   "category": "videogames",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "prompt": "Le jeu vidéo le plus mythique ?",
+   "options": [
+    "Tetris",
+    "Super Mario",
+    "Pokémon",
+    "Minecraft"
+   ],
+   "review": {
+    "status": "review"
+   }
+  }
+ ]
+}

@@ -40,6 +40,8 @@ const HOW_TO_HOLD: Record<string, string> = {
   "qui-suis-je": "À chaque personnage, un nouveau lecteur tient le téléphone et lit les indices.",
   "fais-le-deviner": "Le joueur actif garde le téléphone face à lui ; les autres devinent à voix haute.",
   imposteur: "Le téléphone passe de main en main pour découvrir son rôle en secret.",
+  chronologie: "Le téléphone passe de main en main, une série chacun.",
+  "la-majorite": "Le téléphone reste au centre : une personne lit et note les choix de chacun.",
 };
 
 export function PartyRoundIntro({ party, onStart }: { party: PartyState; onStart: () => void }) {
