@@ -31,7 +31,7 @@ Deux projets, région UE (Paris) : `grand-bazar-dev` et `grand-bazar-prod`.
 - Les variables `NEXT_PUBLIC_` sont intégrées au moment du build : après une modification, il faut **redéployer**.
 - Migrations : `supabase/migrations/*.sql`, appliquées d'abord sur dev, puis sur prod après validation de Tim. Jamais de modification manuelle de la structure de prod.
 - Tests des règles RLS en local, sans Docker : `npm run db:test` (Postgres 16 + pgTAP et une imitation minimale de l'environnement Supabase).
-- Dans Supabase → Authentication → URL Configuration : **Site URL** = l'adresse de production, **Redirect URLs** = la production, `https://*-timdess.vercel.app/**` (aperçus) et `http://localhost:3000/**`. Les liens reçus par email arrivent sur `/auth/confirm`.
+- Dans Supabase → Authentication → URL Configuration : **Site URL** = l'adresse de production, **Redirect URLs** = la production, l'adresse des aperçus Vercel avec un joker (par exemple `https://game-*.vercel.app/**`, à adapter au vrai domaine des aperçus) et `http://localhost:3000/**`. Les liens reçus par email arrivent sur `/auth/confirm`.
 - Emails : le service d'envoi par défaut de Supabase n'écrit qu'aux membres de l'organisation, avec quelques emails par heure. Un service SMTP dédié (Brevo, Resend…) sera nécessaire avant la bêta.
 - Administrateur : après inscription, un rôle `admin` se donne dans l'éditeur SQL du projet : `update public.profiles set role = 'admin' where id = '<uuid>';`
 - Nom de domaine après la validation du nom définitif.
