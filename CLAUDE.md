@@ -1,0 +1,44 @@
+# CLAUDE.md : mémoire de travail
+
+## État actuel
+
+- **Phase 0 (cadrage) livrée, en attente de validation.** Aucun code applicatif n'existe encore.
+- Document de référence : `docs/PHASE_0_CADRAGE.md`. Suivi : `docs/ROADMAP.md`.
+- Nom de travail **provisoire** : « Plouf ». Il devra vivre uniquement dans `src/config/app.ts` (jamais en dur ailleurs).
+
+## Vision (résumé)
+
+Une boîte de jeux de société sur téléphone qui compose une soirée selon les personnes autour de la table. Elle est intergénérationnelle (de 6 à plus de 71 ans), gratuite, sans pub ni alcool, et jouable sans compte. Le mode **Mix** (enchaînement automatique de jeux variés) est le cœur du produit. Supports : un téléphone partagé, chacun son téléphone, à distance, et plus tard un écran complémentaire.
+
+## Stack prévue (à revérifier à l'installation)
+
+Next.js 16 (App Router), React 19, TypeScript strict, Tailwind 4, Motion, Zod 4, Supabase (Postgres, Auth, Realtime, Storage), idb, Serwist (PWA), Vitest, Playwright, Vercel.
+
+## Décisions structurantes proposées (statut : à valider)
+
+1. **9 mécaniques** (`answer`, `estimate`, `order`, `reveal`, `perform`, `deduce`, `write-vote`, `poll`, `draw`). Les jeux sont des déclinaisons de ces mécaniques.
+2. **Moteur pur** dans `src/engine` : reducers déterministes (temps et rng injectés), sans React ni réseau. Le même code sert au LocalRuntime (appareil) et au RemoteRuntime (serveur).
+3. **Le serveur fait autorité en multijoueur** : Route Handlers Next.js, transaction Postgres avec `state_version`, puis Realtime Broadcast vers des canaux privés (vue publique et vue par joueur). Postgres est la source de vérité.
+4. **Chronos** : `phase_deadline_at` côté serveur, transitions « paresseuses » idempotentes déclenchées par les clients, aucune écriture par seconde.
+5. **Projections public / privé / secret** : un client ne reçoit jamais plus que sa vue. `round_secrets` est accessible au serveur uniquement.
+6. **Invités** : authentification anonyme Supabase (identité technique, sans email).
+7. **Blind test** : mode DJ (l'organisateur joue depuis son propre service), Reconnais le son (sons originaux ou CC0), YouTube seulement pendant la révélation. Aucun contournement des lecteurs tiers.
+
+## Règles non négociables
+
+- Pas de secrets dans Git, dans les logs ou dans le navigateur. Pas de clé serveur côté client.
+- Les mots de passe sont gérés uniquement par Supabase Auth.
+- RLS sur toutes les tables exposées, et les actions sensibles sont validées côté serveur.
+- Ne jamais présenter une fonctionnalité comme faite si elle n'a pas été vérifiée. Pas de faux boutons, pas de fausses stats. Les données de démo sont identifiées comme telles.
+- After Dark est désactivé par défaut et bloqué dès qu'un mineur ou un âge inconnu est présent.
+- Contenus originaux uniquement. Les faits doivent avoir une source et une date de vérification.
+- Accessibilité : contraste AA, focus visible, alternatives au glisser-déposer, `prefers-reduced-motion`, chronos désactivables.
+
+## Workflow Git
+
+- Branche de travail : `claude/digital-board-games-app-szmzij`. Commits conventionnels (`feat:`, `fix:`, `docs:`…).
+- Pas de PR, de merge, de déploiement en production ni d'opération destructive sans l'accord de Tim.
+
+## Collaboration
+
+Tim (communication, DA, UX) n'est pas développeur expert. Il faut lui expliquer les choix techniques importants (options, recommandation, conséquences) et lui demander son accord sur le design, le nom, l'architecture, les coûts, la prod et les services externes. Après chaque étape : ce qui a été fait, ce qui a été testé, comment tester, les limites restantes, la mise à jour de la documentation et la suite proposée.

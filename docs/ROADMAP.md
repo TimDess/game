@@ -1,0 +1,24 @@
+# Roadmap
+
+> Document vivant, mis à jour à chaque étape.
+> Légende : ⬜ à faire · 🟨 en cours · ✅ fait et vérifié · ⏸ reporté
+
+Principe : chaque phase livre une **tranche verticale utilisable** (interface, logique, données, erreurs, tests et documentation). On ne passe à la phase suivante qu'après la validation du critère de sortie.
+
+| Phase | Contenu | Critère de sortie | Statut |
+|---|---|---|---|
+| **0. Cadrage** | Vision, risques, naming, DA, UX, architecture, modèle de données, stratégies | Décisions D1 à D4 validées (voir `PHASE_0_CADRAGE.md` §22) | 🟨 en attente de validation |
+| **0 bis. Prototypes DA** | 3 directions × 6 écrans, mobile, clair et sombre, jetables | Direction artistique choisie | ⬜ |
+| **1. Fondations et quiz local** | Next.js, TS strict, Tailwind, tokens, thèmes clair/sombre/auto sans flash, navigation, accueil, `config/app.ts`, i18n, registre des jeux, moteur `core` + mécanique `answer`, parcours « Un téléphone », gestion des joueurs, **Quiz complet**, résultats, tests unitaires, CI, premier déploiement Vercel Preview | 2 à 4 joueurs terminent une vraie partie de quiz sur un téléphone et voient un classement | ⬜ |
+| **2. Moteur local et Mix** | Machine à états de session, chronos, tours, équipes, coop, normalisation, file d'équité, compositeur Mix (rapide/standard), transitions animées, jeux : Info ou intox, Juste chiffre, Fais-le deviner (3 variantes), Qui suis-je ?, Imposteur (écran de passage). **Spike Realtime** (preuve de concept jetable) | Une partie Mix locale enchaîne 6 formats sans accroc, et le spike valide le flux action → broadcast → reconnexion | ⬜ |
+| **3. Contenus et générations** | Schémas Zod des contenus, pipeline JSON → validation, catégories visuelles, tranches d'âge, classification, stratégies générationnelles, tablées favorites (locales), bibliothèque initiale (premier lot vérifié), Chronologie, La majorité | Une partie composée pour 3 générations respecte les âges et diversifie les décennies (test automatisé + test réel) | ⬜ |
+| **4. Supabase et comptes** | Projets dev/prod, migrations, Auth (email, confirmation, reset, suppression), profils, préférences, RLS + tests pgTAP, invités anonymes, historique élémentaire, import des contenus en base, administration minimale | Un compte retrouve ses données après reconnexion, et les invités jouent sans compte | ⬜ |
+| **5. Multijoueur** | Salons, codes, QR, liens, lobby animé, équipes, Realtime (broadcast privé, presence), RemoteRuntime, chronos serveur, réponses simultanées, reconnexion, absences, transfert d'organisateur, permissions. D'abord Quiz, puis les autres jeux | Plusieurs appareils terminent une même partie avec des résultats cohérents, y compris après une coupure réseau | ⬜ |
+| **6. Médias et blind test** | `MediaProvider`, blind test « DJ », Reconnais le son (sons originaux/CC0), révélation YouTube, étude Deezer, appareil diffuseur | Un groupe joue un blind test conforme dans des conditions prévisibles | ⬜ |
+| **7. Nouveaux jeux** | Je complète / L'excuse parfaite (write-vote), Dessine-moi, Top 5, Mauvaises réponses, Emoji mystère, Battle de mots, mode Conversation, After Dark (avec ses garde-fous) | Chaque jeu ajouté a ses tests de règles et un test réel en groupe | ⬜ |
+| **8. Groupes et packs** | Groupes privés, invitations, historique, statistiques privées, éditeur de packs, prévisualisation, partage (privé/groupe/lien), signalement | Un groupe retrouve ses parties et joue avec un pack perso | ⬜ |
+| **9. PWA et hors ligne** | Serwist, manifeste, packs téléchargeables (IndexedDB), reprise de partie, synchronisation facultative | Une partie locale complète se joue en mode avion | ⬜ |
+| **10. Enrichissement** | Écran complémentaire, surprises, finale avancée, roue, IA pour les packs, import CSV, cartes de résultats partageables | Selon la fonctionnalité | ⬜ |
+| **11. Production** | Audits (a11y, perfs, RLS, contenus, droits médias, âge), domaine, bêta privée | Bêta privée avec de vrais groupes | ⬜ |
+
+**En continu :** production éditoriale (objectifs §115 du brief), tests visuels sur mobile compact, standard, tablette et desktop, en clair et en sombre.
