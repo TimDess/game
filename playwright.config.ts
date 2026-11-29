@@ -19,6 +19,8 @@ export default defineConfig({
   ],
   webServer: {
     command: `npm run start -- -p ${PORT}`,
+    // Salons multijoueurs en mémoire (un seul processus) : réservé aux tests, jamais sur Vercel.
+    env: { MULTIPLAYER_STORE: "memory" },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

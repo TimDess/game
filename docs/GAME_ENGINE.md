@@ -105,3 +105,11 @@ Chacun son tour, un joueur reçoit une série d'événements (3 à 5) présenté
 ## La majorité · `poll`, variante « à la table » (`mechanics/poll/reducer.ts`)
 
 Le téléphone reste au centre. Une question de préférence, sans bonne réponse : chacun pense à ce que la majorité de la table va choisir, puis tout le monde montre son choix avec les doigts au signal. L'animateur note le choix de chacun (`record` exige un choix valide pour chaque joueur, et seulement eux). La majorité est l'option la plus choisie, seule en tête, avec au moins 2 voix : ceux qui l'ont choisie marquent 100 points. Égalité en tête : personne ne marque. Phases : `question → reveal → (question …) → finished`. 3 questions en Mix, 5 à la carte, 3 joueurs minimum. La même mécanique servira au vote simultané en multijoueur (Phase 5).
+
+## Multijoueur · quiz simultané (`mechanics/answer/simultaneous.ts`, `src/multiplayer`)
+
+- **Mécanique** : tout le monde voit la même question sur son téléphone. Révélation dès que tous les joueurs présents ont répondu, ou à l'échéance (clôture demandée par n'importe quel téléphone, vérifiée avec l'heure du serveur, une seule fois). Réponse refusée au-delà de l'échéance + 500 ms. 100 points par bonne réponse. Questions choisies pour le plus jeune joueur.
+- **Projections** : la vue publique ne contient ni la bonne réponse ni les choix des autres avant la révélation ; la vue privée donne seulement « mon choix ». Jamais d'âge dans une vue.
+- **Salon** (`room.ts`) : lobby, noms uniques, réglages et lancement par l'organisateur, transfert d'organisateur (automatique au joueur arrivé le plus tôt s'il part), départ et retour, revanche sans répéter les questions. L'acteur d'une action est toujours l'identité authentifiée.
+- **Serveur** (`service.ts`) : charge, applique le reducer, écrit en « comparer puis écrire » sur la version (réessai en cas de conflit), diffuse la vue publique sur `room:<CODE>` et la vue privée sur `room:<CODE>:<joueur>`. Stockage Supabase (`supabaseStore.ts`, fonctions SQL `create_room` / `commit_room`) ou en mémoire pour les tests (`MULTIPLAYER_STORE=memory`).
+- **Client** (`src/features/multiplayer`) : instantané via `/api/salons/<code>/etat` (avec l'heure du serveur pour le décalage d'horloge), puis temps réel ; relecture de l'instantané après une coupure ou un message manqué.

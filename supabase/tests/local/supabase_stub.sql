@@ -48,10 +48,15 @@ create table realtime.messages (
 );
 alter table realtime.messages enable row level security;
 grant select, insert on realtime.messages to authenticated;
+grant all on realtime.messages to service_role;
 create function realtime.topic() returns text language sql stable as $$
   select nullif(current_setting('realtime.topic', true), '')::text
 $$;
 grant execute on function realtime.topic() to anon, authenticated, service_role;
+-- Diffusion depuis la base : comme sur Supabase, le message est ajouté à realtime.messages.
+create function realtime.send(payload jsonb, event text, topic text, private boolean default true) returns void language sql as $$
+  insert into realtime.messages (topic, extension, payload, event, private) values (topic, 'broadcast', payload, event, private)
+$$;
 
 -- Comme un projet Supabase créé avec « Grant API access to new tables automatically » décoché :
 -- aucun droit automatique sur les nouvelles tables et fonctions. Nos migrations doivent donc tout
