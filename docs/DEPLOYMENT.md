@@ -18,7 +18,7 @@
 
 ## Supabase (Phase 4)
 
-Un seul projet, région UE (Paris), partagé par les aperçus et la production (décision du 29/11/2026 : l'offre gratuite limite à 2 projets actifs par personne et Tim en utilise déjà un pour un autre projet). Précautions : migrations testées en local (`npm run db:test`) puis annoncées à Tim avant application, comptes de test nommés clairement et supprimés après usage. À réévaluer avant la bêta publique (second projet ou offre payante).
+Un seul projet `grand-bazar` (référence `kktowjdrulyyfizuhoju`), région UE (Paris), partagé par les aperçus et la production (décision du 29/11/2026 : l'offre gratuite limite à 2 projets actifs par personne et Tim en utilise déjà un pour un autre projet). Précautions : migrations testées en local (`npm run db:test`) puis annoncées à Tim avant application, comptes de test nommés clairement et supprimés après usage. À réévaluer avant la bêta publique (second projet ou offre payante).
 
 | Variable (Vercel → Settings → Environment Variables) | Environnement Vercel | Valeur | Publique ? |
 |---|---|---|---|
