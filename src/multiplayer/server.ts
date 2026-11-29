@@ -85,22 +85,28 @@ export const joinInfoSchema = z.object({
   ageBand: z.enum(AGE_BANDS.map((b) => b.id) as [string, ...string[]]).optional(),
 });
 
+/** Réponse : nombre (choix, estimation), booléen (info ou intox) ou ordre (liste d'indices). */
+const submissionValue = z.union([z.number().finite(), z.boolean(), z.array(z.number().int().min(0).max(9)).max(10)]);
+
 export const actionSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("leave") }),
   z.object({
     type: z.literal("update_settings"),
     settings: z.object({
-      questions: z.union([z.literal(5), z.literal(10), z.literal(15)]).optional(),
+      mode: z.enum(["mix", "quiz", "info-intox", "juste-chiffre", "la-majorite", "chronologie"]).optional(),
+      length: z.enum(["quick", "standard", "evening"]).optional(),
       difficulty: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]).optional(),
       timerSeconds: z.union([z.literal(15), z.literal(20), z.literal(30), z.null()]).optional(),
+      participation: z.enum(["solo", "teams", "coop"]).optional(),
     }),
   }),
   z.object({ type: z.literal("transfer_host"), to: z.string().min(1).max(64) }),
   z.object({ type: z.literal("start") }),
-  z.object({ type: z.literal("answer"), choice: z.number().int().min(0).max(3) }),
+  z.object({ type: z.literal("submit"), value: submissionValue }),
   z.object({ type: z.literal("close") }),
   z.object({ type: z.literal("force_close") }),
   z.object({ type: z.literal("next") }),
+  z.object({ type: z.literal("next_round") }),
   z.object({ type: z.literal("rematch") }),
 ]);
 
