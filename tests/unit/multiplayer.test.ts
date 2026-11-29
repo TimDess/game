@@ -188,6 +188,21 @@ describe("salon · service serveur", () => {
     expect(coop.settings.participation).toBe("coop");
     expect(coop.collective.max).toBe(100);
   });
+  it("après une partie, l'organisateur revient au salon pour changer de jeu (Reconnais le son puis Blind test)", async () => {
+    const { store, code } = await lobby();
+    await actOnRoom(store, code, "ana", { type: "update_settings", settings: { mode: "reconnais-le-son" } }, now);
+    await actOnRoom(store, code, "ana", { type: "start" }, now);
+    expect((await playRound(store, code, ["ana", "bob", "cleo"])).status).toBe("finished");
+    expect((await actOnRoom(store, code, "bob", { type: "to_lobby" }, now)).ok).toBe(false);
+    expect((await actOnRoom(store, code, "ana", { type: "to_lobby" }, now)).ok).toBe(true);
+    const back = await state(store, code);
+    expect(back.status).toBe("lobby");
+    expect(back.round).toBeNull();
+    expect(back.players.filter((p) => !p.left)).toHaveLength(3);
+    await actOnRoom(store, code, "ana", { type: "update_settings", settings: { mode: "blind-test" } }, now);
+    await actOnRoom(store, code, "ana", { type: "start" }, now);
+    expect((await state(store, code)).round?.gameId).toBe("blind-test");
+  });
   it("l'acteur d'une réponse est toujours le joueur authentifié, et sa réponse reste privée", async () => {
     const { store, code } = await lobby();
     await actOnRoom(store, code, "ana", { type: "update_settings", settings: { mode: "quiz" } }, now);

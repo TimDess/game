@@ -88,7 +88,8 @@ export type RoomAction =
   | { type: "force_close" }
   | { type: "next" }
   | { type: "next_round" }
-  | { type: "rematch" };
+  | { type: "rematch" }
+  | { type: "to_lobby" };
 
 const isAvatar = (a: unknown): a is Avatar =>
   !!a && typeof a === "object" && (AVATAR_SHAPES as readonly string[]).includes((a as Avatar).shape) && (AVATAR_COLORS as readonly string[]).includes((a as Avatar).color);
@@ -245,6 +246,11 @@ export function reduceRoom(state: RoomState, actor: PlayerId, action: RoomAction
       if (!isHost) return { ok: false, error: "host_only" };
       if (state.status !== "finished") return { ok: false, error: "wrong_status" };
       return startMatch(state, ctx.now);
+    case "to_lobby":
+      // Après une partie : retour au salon d'attente pour changer de jeu ou de réglages.
+      if (!isHost) return { ok: false, error: "host_only" };
+      if (state.status !== "finished") return { ok: false, error: "wrong_status" };
+      return ok({ ...state, status: "lobby", round: null, roundIndex: 0, totalRounds: 0, history: [], teams: [] });
     case "next_round": {
       if (!isHost) return { ok: false, error: "host_only" };
       if (state.status !== "intermission") return { ok: false, error: "wrong_status" };

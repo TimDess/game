@@ -1,6 +1,6 @@
 -- Salons multijoueurs : état réservé au serveur, canaux privés par membre et par joueur.
 begin;
-select plan(14);
+select plan(15);
 
 select tests.create_user(null, '{}', true) as ana \gset
 select tests.create_user(null, '{}', true) as bob \gset
@@ -13,7 +13,8 @@ select ok(public.create_room('K7MP2Q', 'lobby', '{"secret":"bonne réponse"}', a
 select ok(not public.create_room('K7MP2Q', 'lobby', '{}', array[]::uuid[], '[]'), 'un code déjà pris est refusé');
 select ok(public.commit_room('K7MP2Q', 1, 'playing', '{"v":2}', array[:'ana', :'bob']::uuid[], '[]'), 'écriture à la bonne version');
 select ok(not public.commit_room('K7MP2Q', 1, 'playing', '{"v":3}', array[:'ana']::uuid[], '[]'), 'écriture refusée sur une version périmée (pas de double transition)');
-select is((select version from public.rooms where code = 'K7MP2Q'), 2, 'la version avance d''un seul cran');
+select ok(public.commit_room('K7MP2Q', 2, 'intermission', '{"v":3}', array[:'ana', :'bob']::uuid[], '[]'), 'un salon peut passer en entracte (Mix multijoueur)');
+select is((select version from public.rooms where code = 'K7MP2Q'), 3, 'la version avance d''un seul cran par écriture');
 select is((select count(*)::int from realtime.messages where topic = 'room:K7MP2Q'), 1, 'la création diffuse la vue du salon');
 reset role;
 

@@ -450,9 +450,14 @@ function Results({ view, isHost, hostName, onAct, onLeave }: { view: RoomPublicV
       </div>
       <div className="mt-auto flex flex-col gap-2 pt-6">
         {isHost ? (
-          <Button className="w-full" onClick={() => void onAct({ type: "rematch" })}>
-            {t.multi.rematch}
-          </Button>
+          <>
+            <Button className="w-full" onClick={() => void onAct({ type: "rematch" })}>
+              {t.multi.rematch}
+            </Button>
+            <Button variant="secondary" className="w-full" onClick={() => void onAct({ type: "to_lobby" })}>
+              {t.multi.changeGame}
+            </Button>
+          </>
         ) : (
           <p className="text-center text-sm font-semibold text-muted">{t.multi.waitRematch(hostName)}</p>
         )}

@@ -605,6 +605,7 @@ export const fr = {
     resultsTitle: (name: string | null) => (name ? `Bravo ${name} !` : "Égalité au sommet !"),
     resultsSub: (n: number) => `Partie terminée · ${n} question${pl(n, "", "s")}`,
     rematch: "La revanche",
+    changeGame: "Changer de jeu ou de réglages",
     waitRematch: (name: string) => `${name} peut lancer une revanche.`,
     mode: "Jeu",
     modeMix: "Mix",

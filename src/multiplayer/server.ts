@@ -108,6 +108,7 @@ export const actionSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("next") }),
   z.object({ type: z.literal("next_round") }),
   z.object({ type: z.literal("rematch") }),
+  z.object({ type: z.literal("to_lobby") }),
 ]);
 
 export async function readJson(request: NextRequest): Promise<unknown> {

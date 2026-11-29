@@ -184,6 +184,35 @@ test.describe("Chacun son téléphone (salons en mémoire)", () => {
     await expect(host.getByText("Lance maintenant dans ton appli")).toBeVisible({ timeout: 15000 });
   });
 
+  test("après Reconnais le son, l'organisateur change de jeu et lance le Blind test DJ", async ({ browser }) => {
+    test.setTimeout(120_000);
+    const host = await phone(browser);
+    const code = await createRoom(host, "Léa");
+    const bob = await phone(browser);
+    await joinRoom(bob, code, "Bob");
+    const jo = await phone(browser);
+    await joinRoom(jo, code, "Jo");
+    const all = [host, bob, jo];
+    await configure(host, /^Reconnais le son/, "Sans chrono");
+    await host.getByRole("radiogroup", { name: "Durée" }).getByRole("radio", { name: "Rapide" }).click();
+    await host.getByRole("button", { name: "Lancer la partie · 3 joueurs" }).click();
+    for (let guard = 0; guard < 12; guard++) {
+      for (const p of all) await answerAny(p);
+      const next = host.getByRole("button", { name: /Question suivante|Voir les résultats/ });
+      const label = await next.textContent();
+      await next.click();
+      if (!/Question suivante/.test(label ?? "")) break;
+    }
+    await expect(host.getByRole("button", { name: "La revanche" })).toBeVisible({ timeout: 15000 });
+    await expect(bob.getByRole("button", { name: "Changer de jeu ou de réglages" })).toHaveCount(0);
+    await host.getByRole("button", { name: "Changer de jeu ou de réglages" }).click();
+    for (const p of all) await expect(p.getByRole("heading", { name: "Le salon est ouvert" })).toBeVisible({ timeout: 15000 });
+    await configure(host, /^Blind test DJ/, "Sans chrono");
+    await host.getByRole("button", { name: "Lancer la partie · 3 joueurs" }).click();
+    await expect(host.getByText("Lance maintenant dans ton appli")).toBeVisible({ timeout: 15000 });
+    await expect(bob.getByText("Quel est ce morceau ?")).toBeVisible({ timeout: 15000 });
+  });
+
   test("un code inconnu est signalé clairement", async ({ browser }) => {
     const page = await phone(browser);
     await page.goto("/salon");
