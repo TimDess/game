@@ -18,6 +18,8 @@
 
 ## Supabase (Phase 4)
 
+Production : `https://game-smoky-pi-98.vercel.app` (projet Vercel `grandbazar`). Aperçus : `https://grandbazar-git-<branche>-tim1-ada1.vercel.app`. Variables Supabase saisies pour Production et Preview le 29/11/2026.
+
 Un seul projet `grand-bazar` (référence `kktowjdrulyyfizuhoju`), région UE (Paris), partagé par les aperçus et la production (décision du 29/11/2026 : l'offre gratuite limite à 2 projets actifs par personne et Tim en utilise déjà un pour un autre projet). Précautions : migrations testées en local (`npm run db:test`) puis annoncées à Tim avant application, comptes de test nommés clairement et supprimés après usage. À réévaluer avant la bêta publique (second projet ou offre payante).
 
 | Variable (Vercel → Settings → Environment Variables) | Environnement Vercel | Valeur | Publique ? |

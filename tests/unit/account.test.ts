@@ -44,6 +44,8 @@ describe("inscription", () => {
     expect(authErrorMessage({ code: "invalid_credentials", message: "Invalid login credentials" })).toBe(t.account.errors.invalid_credentials);
     expect(authErrorMessage({ message: "Database error saving new user" })).toBe(t.account.errors.signup_refused);
     expect(authErrorMessage({ code: "over_email_send_rate_limit" })).toBe(t.account.errors.rate_limit);
+    // Réponse réelle de Supabase quand la base refuse une inscription sous 15 ans.
+    expect(authErrorMessage({ code: "23514", message: "Un compte est réservé aux 15 ans et plus.", status: 500 })).toBe(t.account.errors.signup_refused);
     expect(authErrorMessage({ code: "something_new", message: "boom" })).toBe(t.account.errors.unknown);
   });
 });

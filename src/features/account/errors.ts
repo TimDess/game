@@ -19,6 +19,8 @@ export function authErrorMessage(error: { code?: string; message?: string; statu
     email_address_invalid: "invalid_email",
     validation_failed: "invalid_email",
     unexpected_failure: "signup_refused",
+    // Refus de la base (règle des 15 ans dans le déclencheur d'inscription) : code Postgres check_violation.
+    "23514": "signup_refused",
   };
   if (map[code]) return t.account.errors[map[code]];
   if (message.includes("database error saving new user")) return t.account.errors.signup_refused;
