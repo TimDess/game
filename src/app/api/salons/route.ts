@@ -7,10 +7,10 @@ import { createRoom } from "@/multiplayer/service";
 /** Créer un salon : le joueur authentifié (compte ou invité) en devient l'organisateur. */
 async function handle(request: NextRequest) {
   if (!isSameOrigin(request)) return fail("forbidden", 403);
-  const store = getRoomStore();
-  if (!store) return fail("unavailable", 503);
   const actor = await getActorId();
   if (!actor) return fail("unauthorized", 401);
+  const store = getRoomStore();
+  if (!store) return fail("unavailable", 503);
   const body = joinInfoSchema.safeParse(await readJson(request));
   if (!body.success) return fail("invalid_body");
   const result = await createRoom(store, actor, body.data as JoinInfo, {

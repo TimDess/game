@@ -34,7 +34,8 @@ export async function getActorId(): Promise<string | null> {
   }
   const supabase = await createRouteClient();
   if (!supabase) return null;
-  const { data } = await supabase.auth.getUser();
+  const { data, error } = await supabase.auth.getUser();
+  if (error) console.error("[salons] session refusée :", error.message);
   return data.user?.id ?? null;
 }
 

@@ -20,8 +20,11 @@ export function errorMessage(code: string, detail?: string): string {
 export async function ensureIdentity(): Promise<ApiResult<string | null>> {
   const client = getBrowserClient();
   if (!client) return { ok: true, data: null }; // mode test : identité gérée par le serveur
-  const { data } = await client.auth.getSession();
-  if (data.session?.user) return { ok: true, data: data.session.user.id };
+  // Session vérifiée auprès de Supabase (pas seulement lue dans le navigateur) : une session
+  // expirée ou celle d'un invité supprimé est remplacée par une nouvelle identité d'invité.
+  const { data: checked } = await client.auth.getUser();
+  if (checked.user) return { ok: true, data: checked.user.id };
+  await client.auth.signOut({ scope: "local" });
   const { data: anon, error } = await client.auth.signInAnonymously();
   if (error || !anon.user) return { ok: false, error: error?.code === "anonymous_provider_disabled" ? "anonymous_off" : "unknown" };
   return { ok: true, data: anon.user.id };

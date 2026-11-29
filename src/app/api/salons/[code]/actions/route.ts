@@ -8,10 +8,10 @@ async function handle(request: NextRequest, ctx: RouteContext<"/api/salons/[code
   if (!isSameOrigin(request)) return fail("forbidden", 403);
   const code = parseCode((await ctx.params).code);
   if (!code) return fail("invalid_code");
-  const store = getRoomStore();
-  if (!store) return fail("unavailable", 503);
   const actor = await getActorId();
   if (!actor) return fail("unauthorized", 401);
+  const store = getRoomStore();
+  if (!store) return fail("unavailable", 503);
   const body = actionSchema.safeParse(await readJson(request));
   if (!body.success) return fail("invalid_body");
   const result = await actOnRoom(store, code, actor, body.data as RoomAction, Date.now);
