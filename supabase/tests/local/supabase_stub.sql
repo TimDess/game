@@ -19,7 +19,8 @@ create table auth.users (
   raw_user_meta_data jsonb not null default '{}'::jsonb,
   raw_app_meta_data jsonb not null default '{}'::jsonb,
   is_anonymous boolean not null default false,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  last_sign_in_at timestamptz
 );
 
 -- Mêmes définitions que Supabase : l'identité vient des claims du JWT.
