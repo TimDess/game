@@ -38,6 +38,11 @@ as $$
   select band in ('15-17', '18-25', '26-40', '41-55', '56-70', '71+')
 $$;
 
+-- Ces fonctions sont appelées par les règles RLS au nom du joueur : droit d'exécution explicite
+-- (le projet n'accorde aucun droit automatiquement).
+grant execute on function public.is_permanent_user() to anon, authenticated, service_role;
+grant execute on function public.is_account_age_band(text) to anon, authenticated, service_role;
+
 -- ─── Profils ──────────────────────────────────────────────────────────────
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,

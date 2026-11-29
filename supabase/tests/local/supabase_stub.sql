@@ -34,9 +34,8 @@ create function auth.role() returns text language sql stable as $$
 $$;
 grant execute on all functions in schema auth to anon, authenticated, service_role;
 
--- Comme sur Supabase (cas le plus permissif) : les rôles de l'API reçoivent par défaut tous
--- les droits sur les nouvelles tables. Seules la RLS et nos GRANT/REVOKE explicites protègent.
+-- Comme un projet Supabase créé avec « Grant API access to new tables automatically » décoché :
+-- aucun droit automatique sur les nouvelles tables et fonctions. Nos migrations doivent donc tout
+-- accorder explicitement, et seules la RLS et ces GRANT protègent les données.
 grant usage on schema public to anon, authenticated, service_role;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+alter default privileges in schema public revoke execute on functions from public;
