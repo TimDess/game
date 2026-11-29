@@ -1,3 +1,4 @@
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { t } from "@/i18n";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -19,6 +20,9 @@ const PAWNS: { avatar: Avatar; left: string; top: string; delay: number }[] = [
   { avatar: { shape: "round", color: "lilac" }, left: "68%", top: "76%", delay: 0.55 },
 ];
 
+
+/** Le jeu sur plusieurs téléphones demande Supabase (ou le mode de test des salons en mémoire). */
+const MULTIPLAYER_AVAILABLE = isSupabaseConfigured || process.env.NEXT_PUBLIC_MULTIPLAYER_TEST === "1";
 
 export default function HomePage() {
   return (
@@ -69,6 +73,19 @@ export default function HomePage() {
           </span>
           <Icon name="arrowRight" />
         </Link>
+        {MULTIPLAYER_AVAILABLE && (
+          <Link href="/salon" className="press mt-2.5 flex items-center gap-3 rounded-[22px] bg-surface p-3.5 shadow-soft">
+            <span aria-hidden className="relative h-[42px] w-[42px] shrink-0">
+              <Token avatar={{ shape: "square", color: "mint" }} size={26} className="absolute top-0 left-0" />
+              <Token avatar={{ shape: "round", color: "peach" }} size={22} className="absolute right-0 bottom-0" />
+            </span>
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="block font-display text-lg font-extrabold">{t.multi.homeCardTitle}</span>
+              <span className="block text-sm text-muted">{t.multi.homeCardHint}</span>
+            </span>
+            <Icon name="arrowRight" />
+          </Link>
+        )}
         <ul className="mt-2.5 grid grid-cols-3 gap-2">
           {GAME_LIST.map((g) => (
             <li key={g.id}>
@@ -86,7 +103,7 @@ export default function HomePage() {
           {t.home.coming}
         </h2>
         <ul className="flex flex-wrap gap-2">
-          {t.home.comingItems.map((label) => (
+          {t.home.comingItems.filter((label) => !MULTIPLAYER_AVAILABLE || !t.home.multiplayerItems.includes(label)).map((label) => (
             <li key={label} className="rounded-full border-2 border-dashed border-edge px-3.5 py-2 text-sm font-semibold text-muted">
               {label}
             </li>
