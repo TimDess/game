@@ -38,7 +38,7 @@ export default function GamesPage() {
                   ))}
                   {game.capabilities.offline && <li className="rounded-full bg-table px-3 py-1 text-xs font-bold">{t.games.offline}</li>}
                 </ul>
-                <LinkButton href="/jouer" size="md" className="mt-4 w-full">
+                <LinkButton href={`/jouer?jeu=${game.id}`} size="md" className="mt-4 w-full">
                   {t.games.playThis(game.meta.name)}
                 </LinkButton>
               </div>

@@ -12,7 +12,8 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { LOCAL_PARTY_LIMITS } from "@/config/app";
 import { randomSeed } from "@/engine/core/rng";
-import type { Player } from "@/engine/core/types";
+import type { GameId, Player } from "@/engine/core/types";
+import { GAMES } from "@/games/registry";
 import { remainingMs as computeRemaining, type AnswerAction } from "@/engine/mechanics/answer/reducer";
 import { performRemainingMs, type PerformAction } from "@/engine/mechanics/perform/reducer";
 import { useMotionPreference } from "@/features/theme/usePreferences";
@@ -51,11 +52,19 @@ export function LocalParty() {
     void loadPublishedContent();
   }, []);
 
-  // Reprise d'une partie en cours (rechargement, téléphone verrouillé).
+  // Reprise d'une partie en cours (rechargement, téléphone verrouillé),
+  // ou nouvelle préparation avec le jeu choisi dans la ludothèque (`/jouer?jeu=<id>`).
   useEffect(() => {
     const saved = loadParty();
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (saved) setStored(saved);
+    const chosen = new URLSearchParams(window.location.search).get("jeu");
+    if (chosen && chosen in GAMES) {
+      const players = saved?.players ?? [];
+      const settings = { ...(saved?.settings ?? DEFAULT_SETTINGS), mode: chosen as GameId, preset: undefined };
+      clearParty();
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setStored({ ...INITIAL, players, settings, setupStep: players.length >= GAMES[chosen as GameId].capabilities.players.min ? 1 : 0 });
+      window.history.replaceState(null, "", window.location.pathname);
+    } else if (saved) setStored(saved);
     setRestored(true);
   }, []);
   useEffect(() => {
@@ -155,6 +164,9 @@ export function LocalParty() {
   if (stored.stage === "setup" || !party) {
     const step = stored.setupStep;
     const canContinue = stored.players.length >= LOCAL_PARTY_LIMITS.minPlayers;
+    // Un jeu choisi peut demander plus de joueurs que le minimum (Blind test DJ : 3).
+    const modeMin = stored.settings.mode === "mix" ? LOCAL_PARTY_LIMITS.minPlayers : GAMES[stored.settings.mode].capabilities.players.min;
+    const canStart = stored.players.length >= modeMin;
     return (
       <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <header className="flex items-center gap-3">
@@ -191,9 +203,12 @@ export function LocalParty() {
               </Button>
             </>
           ) : (
-            <Button className="w-full" disabled={!canContinue} onClick={() => startParty(stored.players, stored.settings)}>
-              {t.setup.start(stored.players.length)}
-            </Button>
+            <>
+              {!canStart && <p className="mb-2 text-center text-sm font-semibold text-muted">{t.setup.minPlayersFor(GAMES[stored.settings.mode as GameId].meta.name, modeMin)}</p>}
+              <Button className="w-full" disabled={!canStart} onClick={() => startParty(stored.players, stored.settings)}>
+                {t.setup.start(stored.players.length)}
+              </Button>
+            </>
           )}
         </div>
       </div>

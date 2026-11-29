@@ -223,6 +223,30 @@ test.describe("Partie locale sur un seul téléphone", () => {
     await expect(page.getByText(/^Morceau 2 sur \d/)).toBeVisible();
   });
 
+  test("ludothèque : « Jouer à Blind test DJ » présélectionne ce jeu, même après un Mix en cours", async ({ page }) => {
+    // Une partie Mix est en cours (réglages enregistrés sur le téléphone).
+    await setup(page, ["Ana", "Bob"], { format: "Standard" });
+    await expect(page.getByText(/^Manche 1 sur 6/).first()).toBeVisible();
+    await page.goto("/jeux");
+    await page.getByRole("link", { name: "Jouer à Blind test DJ" }).click();
+    // Les joueurs sont gardés ; il en faut 3 pour ce jeu, donc on revient d'abord à l'étape des joueurs.
+    await expect(page.getByRole("list", { name: "Joueurs" }).getByText("Bob", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: /Continuer/ }).click();
+    await expect(page.getByText(/Blind test DJ se joue à 3 joueurs minimum/)).toBeVisible();
+    await expect(page.getByRole("button", { name: /C'est parti · 2 joueurs/ })).toBeDisabled();
+    await page.getByRole("button", { name: "Étape précédente" }).click();
+    await addPlayer(page, "Chloé");
+    await page.getByRole("button", { name: /Continuer/ }).click();
+    await expect(page.getByRole("radiogroup", { name: "Mode de jeu" }).getByRole("radio", { name: /Blind test DJ/ })).toHaveAttribute("aria-checked", "true");
+    await page.getByRole("button", { name: /C'est parti · 3 joueurs/ }).click();
+    await expect(page.locator("#round-title")).toHaveText("Blind test DJ");
+    // Et chaque bouton de la ludothèque mène bien à son jeu.
+    await page.goto("/jeux");
+    await page.getByRole("link", { name: "Jouer à Reconnais le son" }).click();
+    await expect(page.getByRole("radiogroup", { name: "Mode de jeu" }).getByRole("radio", { name: /Reconnais le son/ })).toHaveAttribute("aria-checked", "true");
+    await expect(page).toHaveURL(/\/jouer$/);
+  });
+
   test("Info ou intox : l'animateur révèle et coche qui avait vu juste", async ({ page }) => {
     await setup(page, ["Ana", "Bob", "Chloé"], { mode: "Info ou intox", format: "Rapide" });
     await page.getByRole("button", { name: /^C'est parti/ }).click();

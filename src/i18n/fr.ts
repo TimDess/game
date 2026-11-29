@@ -161,6 +161,7 @@ export const fr = {
     previousStep: "Étape précédente",
     progress: "Préparation",
     minPlayers: (n: number) => `Ajoute au moins ${n} joueurs.`,
+    minPlayersFor: (game: string, n: number) => `${game} se joue à ${n} joueurs minimum : reviens à l'étape précédente pour en ajouter, ou choisis un autre jeu.`,
     start: (n: number) => `C'est parti · ${n} joueurs`,
     // Étape 1 : joueurs
     playersTitleStart: "Qui est là ",
