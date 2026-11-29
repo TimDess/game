@@ -115,7 +115,7 @@ function Entry({ prefillCode, onEnter }: { prefillCode: string | null; onEnter: 
     const info = { name: name.trim(), ageBand: (ageBand || undefined) as AgeBandId | undefined };
     const r = mode === "create" ? await api.create(info) : await api.join(normalized!, info);
     setBusy(false);
-    if (!r.ok) return setError(errorMessage(r.error));
+    if (!r.ok) return setError(errorMessage(r.error, r.detail));
     onEnter(r.data.code, r.data.snapshot);
   }
 

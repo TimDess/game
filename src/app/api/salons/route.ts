@@ -1,11 +1,11 @@
 import type { NextRequest } from "next/server";
 import { randomSeed } from "@/engine/core/rng";
 import type { JoinInfo } from "@/multiplayer/room";
-import { fail, getActorId, getRoomStore, isSameOrigin, joinInfoSchema, okJson, readJson } from "@/multiplayer/server";
+import { fail, failUnexpected, getActorId, getRoomStore, isSameOrigin, joinInfoSchema, okJson, readJson } from "@/multiplayer/server";
 import { createRoom } from "@/multiplayer/service";
 
 /** Créer un salon : le joueur authentifié (compte ou invité) en devient l'organisateur. */
-export async function POST(request: NextRequest) {
+async function handle(request: NextRequest) {
   if (!isSameOrigin(request)) return fail("forbidden", 403);
   const store = getRoomStore();
   if (!store) return fail("unavailable", 503);
@@ -19,4 +19,12 @@ export async function POST(request: NextRequest) {
     randomBytes: (n) => crypto.getRandomValues(new Uint8Array(n)),
   });
   return result.ok ? okJson({ code: result.code, snapshot: result.snapshot }) : fail(result.error);
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    return await handle(request);
+  } catch (error) {
+    return failUnexpected(error);
+  }
 }

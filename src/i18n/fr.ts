@@ -652,6 +652,7 @@ export const fr = {
       anonymous_off: "Les connexions invité sont désactivées : impossible de rejoindre sans compte pour l'instant.",
       network: "Connexion impossible. Vérifie ton réseau et réessaie.",
       unknown: "Quelque chose n'a pas marché. Réessaie.",
+      unauthorized: "Ta session a expiré. Recharge la page pour te reconnecter.",
     } as Record<string, string>,
   },
 };

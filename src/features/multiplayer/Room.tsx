@@ -40,7 +40,7 @@ export function Room({ code, initial, onLeave }: Props) {
   const run = async (action: RoomAction) => {
     setError(null);
     const r = await act(action);
-    if (!r.ok) setError(errorMessage(r.error));
+    if (!r.ok) setError(errorMessage(r.error, "detail" in r ? r.detail : undefined));
     return r;
   };
   const leave = async () => {

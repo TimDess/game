@@ -1,9 +1,9 @@
 import type { NextRequest } from "next/server";
 import type { JoinInfo } from "@/multiplayer/room";
-import { fail, getActorId, getRoomStore, isSameOrigin, joinInfoSchema, okJson, parseCode, readJson } from "@/multiplayer/server";
+import { fail, failUnexpected, getActorId, getRoomStore, isSameOrigin, joinInfoSchema, okJson, parseCode, readJson } from "@/multiplayer/server";
 import { actOnRoom } from "@/multiplayer/service";
 
-export async function POST(request: NextRequest, ctx: RouteContext<"/api/salons/[code]/rejoindre">) {
+async function handle(request: NextRequest, ctx: RouteContext<"/api/salons/[code]/rejoindre">) {
   if (!isSameOrigin(request)) return fail("forbidden", 403);
   const code = parseCode((await ctx.params).code);
   if (!code) return fail("invalid_code");
@@ -21,4 +21,12 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/salons/
     return snap.ok ? okJson({ code, snapshot: snap.snapshot }) : fail(snap.error);
   }
   return result.ok ? okJson({ code, snapshot: result.snapshot }) : fail(result.error, result.error === "room_not_found" ? 404 : 400);
+}
+
+export async function POST(request: NextRequest, ctx: RouteContext<"/api/salons/[code]/rejoindre">) {
+  try {
+    return await handle(request, ctx);
+  } catch (error) {
+    return failUnexpected(error);
+  }
 }

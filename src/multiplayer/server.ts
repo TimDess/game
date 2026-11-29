@@ -38,9 +38,31 @@ export async function getActorId(): Promise<string | null> {
   return data.user?.id ?? null;
 }
 
+/**
+ * Requête venue de l'application elle-même (défense contre les requêtes d'un autre site).
+ * Derrière l'hébergeur, l'adresse interne peut différer : on compare l'hôte public demandé.
+ */
 export function isSameOrigin(request: NextRequest): boolean {
   const origin = request.headers.get("origin");
-  return !origin || origin === request.nextUrl.origin;
+  if (!origin) return true;
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? request.nextUrl.host;
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Erreur inattendue (base injoignable, fonction absente…) : journalisée côté serveur.
+ * Sur les aperçus uniquement, un détail technique est renvoyé pour faciliter le diagnostic ;
+ * jamais en production.
+ */
+export function failUnexpected(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error("[salons]", message);
+  const detail = process.env.VERCEL_ENV === "production" ? undefined : message.slice(0, 200);
+  return NextResponse.json({ error: "server_error", detail }, { status: 500, headers: { "cache-control": "no-store" } });
 }
 
 export function fail(error: string, status = 400) {

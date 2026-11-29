@@ -7,10 +7,13 @@ import type { Snapshot } from "@/multiplayer/service";
 /** Transport : temps réel Supabase si les comptes sont configurés, sinon interrogation régulière (tests). */
 export const transport: "realtime" | "polling" = isSupabaseConfigured ? "realtime" : "polling";
 
-export type ApiResult<T> = { ok: true; data: T } | { ok: false; error: string };
+export type ApiResult<T> = { ok: true; data: T } | { ok: false; error: string; detail?: string };
 
-export function errorMessage(code: string): string {
-  return t.multi.errors[code] ?? t.multi.errors.unknown;
+export function errorMessage(code: string, detail?: string): string {
+  const known = t.multi.errors[code];
+  if (known) return known;
+  // Code inconnu : on l'affiche pour pouvoir diagnostiquer (le détail n'existe que sur les aperçus).
+  return `${t.multi.errors.unknown} (${code}${detail ? ` : ${detail}` : ""})`;
 }
 
 /** Une identité est nécessaire pour jouer : la session du compte, sinon un invité anonyme (sans email). */
@@ -27,8 +30,8 @@ export async function ensureIdentity(): Promise<ApiResult<string | null>> {
 async function call<T>(url: string, init?: RequestInit): Promise<ApiResult<T>> {
   try {
     const response = await fetch(url, { cache: "no-store", ...init, headers: { "content-type": "application/json", ...init?.headers } });
-    const body = (await response.json().catch(() => ({}))) as T & { error?: string };
-    return response.ok ? { ok: true, data: body } : { ok: false, error: body.error ?? "unknown" };
+    const body = (await response.json().catch(() => ({}))) as T & { error?: string; detail?: string };
+    return response.ok ? { ok: true, data: body } : { ok: false, error: body.error ?? `http_${response.status}`, detail: body.detail };
   } catch {
     return { ok: false, error: "network" };
   }
