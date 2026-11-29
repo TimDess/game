@@ -18,18 +18,17 @@
 
 ## Supabase (Phase 4)
 
-Deux projets, région UE (Paris) : `grand-bazar-dev` et `grand-bazar-prod`.
+Un seul projet, région UE (Paris), partagé par les aperçus et la production (décision du 29/11/2026 : l'offre gratuite limite à 2 projets actifs par personne et Tim en utilise déjà un pour un autre projet). Précautions : migrations testées en local (`npm run db:test`) puis annoncées à Tim avant application, comptes de test nommés clairement et supprimés après usage. À réévaluer avant la bêta publique (second projet ou offre payante).
 
 | Variable (Vercel → Settings → Environment Variables) | Environnement Vercel | Valeur | Publique ? |
 |---|---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Preview | URL du projet **dev** | oui |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Preview | clé publishable **dev** | oui |
-| `SUPABASE_SECRET_KEY` | Preview | clé secrète **dev** | **non, jamais** |
-| les trois mêmes | Production | valeurs du projet **prod** | idem |
+| `NEXT_PUBLIC_SUPABASE_URL` | Preview et Production | URL du projet | oui |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Preview et Production | clé publishable | oui |
+| `SUPABASE_SECRET_KEY` | Preview et Production | clé secrète | **non, jamais** |
 
 - Sans ces variables, l'application reste entièrement jouable : les comptes affichent « bientôt ».
 - Les variables `NEXT_PUBLIC_` sont intégrées au moment du build : après une modification, il faut **redéployer**.
-- Migrations : `supabase/migrations/*.sql`, appliquées d'abord sur dev, puis sur prod après validation de Tim. Jamais de modification manuelle de la structure de prod.
+- Migrations : `supabase/migrations/*.sql`, testées en local puis appliquées sur le projet après accord de Tim. Jamais de modification manuelle de la structure.
 - Tests des règles RLS en local, sans Docker : `npm run db:test` (Postgres 16 + pgTAP et une imitation minimale de l'environnement Supabase).
 - Dans Supabase → Authentication → URL Configuration : **Site URL** = l'adresse de production, **Redirect URLs** = la production, l'adresse des aperçus Vercel avec un joker (par exemple `https://game-*.vercel.app/**`, à adapter au vrai domaine des aperçus) et `http://localhost:3000/**`. Les liens reçus par email arrivent sur `/auth/confirm`.
 - Emails : le service d'envoi par défaut de Supabase n'écrit qu'aux membres de l'organisation, avec quelques emails par heure. Un service SMTP dédié (Brevo, Resend…) sera nécessaire avant la bêta.
