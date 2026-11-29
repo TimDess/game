@@ -8,18 +8,22 @@ import { DifficultySlider } from "@/components/ui/DifficultySlider";
 import { Icon } from "@/components/ui/Icon";
 import { Segmented } from "@/components/ui/Pill";
 import { TimerRing } from "@/components/ui/TimerRing";
-import { Token } from "@/components/ui/Token";
-import { CATEGORIES, type CategoryId } from "@/content/categories";
+import { Token, tokenColorClass } from "@/components/ui/Token";
 import { rankPlayers } from "@/engine/scoring/ranking";
 import { useNow } from "@/features/local-party/useNow";
+import { GAME_TOKEN_COLOR } from "@/games/colors";
+import { MULTI_GAME_IDS, MULTI_GAMES, type MultiGameId } from "@/games/multi/rules";
+import { getGame } from "@/games/registry";
 import { t } from "@/i18n";
 import { formatRoomCode } from "@/multiplayer/code";
-import { QUESTION_COUNTS, ROOM_LIMITS, ROOM_TIMERS, type RoomAction, type RoomPublicView } from "@/multiplayer/room";
+import { MIX_ROUNDS, ROOM_LENGTHS, ROOM_LIMITS, ROOM_TIMERS, type RoomAction, type RoomPublicView, type RoundPublicView } from "@/multiplayer/room";
 import type { Snapshot } from "@/multiplayer/service";
 import { errorMessage } from "./api";
+import { ChronoAnswer, ChronoReveal, EstimateAnswer, EstimateReveal, InfoAnswer, InfoReveal, PollAnswer, PollReveal, QuizAnswer, QuizReveal } from "./RoundBodies";
 import { useRoom, type ConnectionStatus } from "./useRoom";
 
-const OPTION_TOKENS = ["bg-apricot", "bg-sky", "bg-rose", "bg-butter"] as const;
+type Act = (a: RoomAction) => Promise<{ ok: boolean }>;
+type PlayerView = RoomPublicView["players"][number];
 
 interface Props {
   code: string;
@@ -27,7 +31,7 @@ interface Props {
   onLeave: () => void;
 }
 
-/** Écran d'un salon : salon d'attente, questions, révélations et résultats, tous pilotés par le serveur. */
+/** Écran d'un salon : salon d'attente, manches, entractes et résultats, tous pilotés par le serveur. */
 export function Room({ code, initial, onLeave }: Props) {
   const { snapshot, status, online, offset, act } = useRoom(code, initial);
   const [error, setError] = useState<string | null>(null);
@@ -35,9 +39,9 @@ export function Room({ code, initial, onLeave }: Props) {
   const { view, me } = snapshot;
   const myId = me.me;
   const isHost = view.hostId === myId;
-  const host = view.players.find((p) => p.id === view.hostId);
+  const hostName = view.players.find((p) => p.id === view.hostId)?.name ?? "";
 
-  const run = async (action: RoomAction) => {
+  const run: Act = async (action) => {
     setError(null);
     const r = await act(action);
     if (!r.ok) setError(errorMessage(r.error, "detail" in r ? r.detail : undefined));
@@ -51,11 +55,12 @@ export function Room({ code, initial, onLeave }: Props) {
   return (
     <div className="flex flex-1 flex-col">
       <ConnectionBadge status={status} />
-      {view.status === "lobby" && <Lobby view={view} myId={myId} isHost={isHost} hostName={host?.name ?? ""} online={online} onAct={run} onLeave={leave} />}
-      {view.status === "playing" && view.game && (
-        <Game key={view.game.index} view={view} myChoice={me.game?.myChoice ?? null} myId={myId} isHost={isHost} hostName={host?.name ?? ""} offset={offset} onAct={run} />
+      {view.status === "lobby" && <Lobby view={view} myId={myId} isHost={isHost} hostName={hostName} online={online} onAct={run} onLeave={leave} />}
+      {view.status === "playing" && view.round && (
+        <RoundScreen key={`${view.roundIndex}-${view.round.index}`} view={view} round={view.round} mine={me.mine} myId={myId} isHost={isHost} hostName={hostName} offset={offset} onAct={run} />
       )}
-      {view.status === "finished" && <Results view={view} isHost={isHost} hostName={host?.name ?? ""} onAct={run} onLeave={leave} />}
+      {view.status === "intermission" && <Intermission view={view} isHost={isHost} hostName={hostName} onAct={run} />}
+      {view.status === "finished" && <Results view={view} isHost={isHost} hostName={hostName} onAct={run} onLeave={leave} />}
       {error && (
         <p role="alert" className="mt-3 rounded-[18px] bg-table px-4 py-3 text-sm font-semibold">
           {error}
@@ -75,32 +80,21 @@ function ConnectionBadge({ status }: { status: ConnectionStatus }) {
   );
 }
 
+const card = (checked: boolean) =>
+  `press flex w-full items-center gap-3 rounded-[20px] border-2 bg-table p-2.5 text-left ${checked ? "border-violet" : "border-transparent"}`;
+
 /* ─── Salon d'attente ─────────────────────────────────────────────────── */
-function Lobby({
-  view,
-  myId,
-  isHost,
-  hostName,
-  online,
-  onAct,
-  onLeave,
-}: {
-  view: RoomPublicView;
-  myId: string;
-  isHost: boolean;
-  hostName: string;
-  online: Set<string> | null;
-  onAct: (a: RoomAction) => Promise<unknown>;
-  onLeave: () => void;
-}) {
-  const [qr, setQr] = useState<string>("");
+function Lobby({ view, myId, isHost, hostName, online, onAct, onLeave }: { view: RoomPublicView; myId: string; isHost: boolean; hostName: string; online: Set<string> | null; onAct: Act; onLeave: () => void }) {
+  const [qr, setQr] = useState("");
   const [copied, setCopied] = useState(false);
   const players = view.players.filter((p) => !p.left);
   const link = typeof window === "undefined" ? "" : `${window.location.origin}/salon?code=${view.code}`;
+  const s = view.settings;
+  const minForMode = s.mode === "mix" ? ROOM_LIMITS.minPlayers : MULTI_GAMES[s.mode].minPlayers;
+  const canStart = players.length >= Math.max(ROOM_LIMITS.minPlayers, minForMode);
 
   useEffect(() => {
-    if (!link) return;
-    void QRCode.toString(link, { type: "svg", margin: 1, errorCorrectionLevel: "M" }).then(setQr);
+    if (link) void QRCode.toString(link, { type: "svg", margin: 1, errorCorrectionLevel: "M" }).then(setQr);
   }, [link]);
 
   async function share() {
@@ -120,18 +114,15 @@ function Lobby({
     }
   }
 
+  const lengthHint = s.mode === "mix" ? t.multi.lengthHintMix(MIX_ROUNDS[s.length]) : t.multi.lengthHintGame(MULTI_GAMES[s.mode].count(s.length, false));
+
   return (
     <section className="flex flex-col gap-4" aria-labelledby="lobby-title">
       <h1 id="lobby-title" className="font-display text-[30px] leading-tight font-extrabold tracking-[-0.03em]">
         {t.multi.lobbyTitle}
       </h1>
       <div className="flex items-center gap-4 rounded-[28px] bg-surface p-4 shadow-soft">
-        <div
-          role="img"
-          aria-label={t.multi.qrLabel(formatRoomCode(view.code))}
-          className="size-32 shrink-0 overflow-hidden rounded-[18px] bg-white p-1.5 [&_svg]:size-full"
-          dangerouslySetInnerHTML={{ __html: qr }}
-        />
+        <div role="img" aria-label={t.multi.qrLabel(formatRoomCode(view.code))} className="size-32 shrink-0 overflow-hidden rounded-[18px] bg-white p-1.5 [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: qr }} />
         <div className="min-w-0 flex-1">
           <p className="text-xs font-bold text-muted">{t.multi.codeLabel}</p>
           <p className="font-display text-[32px] leading-none font-black tracking-[0.08em]">{formatRoomCode(view.code)}</p>
@@ -162,12 +153,7 @@ function Lobby({
                   </span>
                 </span>
                 {isHost && p.id !== myId && (
-                  <button
-                    type="button"
-                    onClick={() => void onAct({ type: "transfer_host", to: p.id })}
-                    aria-label={t.multi.makeHost(p.name)}
-                    className="press inline-flex size-11 items-center justify-center rounded-full text-muted"
-                  >
+                  <button type="button" onClick={() => void onAct({ type: "transfer_host", to: p.id })} aria-label={t.multi.makeHost(p.name)} className="press inline-flex size-11 items-center justify-center rounded-full text-muted">
                     <Icon name="star" size={18} />
                   </button>
                 )}
@@ -180,21 +166,48 @@ function Lobby({
       {isHost ? (
         <section className="flex flex-col gap-3 rounded-[24px] bg-surface p-4 shadow-soft" aria-label={t.multi.settings}>
           <h2 className="text-sm font-bold">{t.multi.settings}</h2>
-          <p className="text-xs font-bold text-muted">{t.multi.questions}</p>
+          <div role="radiogroup" aria-label={t.multi.mode} className="flex flex-col gap-2">
+            <button type="button" role="radio" aria-checked={s.mode === "mix"} onClick={() => void onAct({ type: "update_settings", settings: { mode: "mix" } })} className={card(s.mode === "mix")}>
+              <Token avatar={{ shape: "round", color: "lilac" }} size={30} />
+              <span className="min-w-0 leading-tight">
+                <span className="block font-display font-extrabold">{t.multi.modeMix}</span>
+                <span className="block text-xs text-muted">{t.multi.modeMixHint}</span>
+              </span>
+            </button>
+            {MULTI_GAME_IDS.map((id) => {
+              const g = getGame(id);
+              const min = MULTI_GAMES[id].minPlayers;
+              return (
+                <button key={id} type="button" role="radio" aria-checked={s.mode === id} onClick={() => void onAct({ type: "update_settings", settings: { mode: id } })} className={card(s.mode === id)}>
+                  <Token avatar={{ shape: g.meta.shape, color: GAME_TOKEN_COLOR[g.meta.color] }} size={30} />
+                  <span className="min-w-0 leading-tight">
+                    <span className="block font-display font-extrabold">{g.meta.name}</span>
+                    <span className="block text-xs text-muted">{players.length < min ? t.multi.minPlayersGame(min) : g.meta.tagline}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-xs font-bold text-muted">{t.multi.length}</p>
+          <Segmented label={t.multi.length} value={s.length} options={ROOM_LENGTHS.map((l) => ({ value: l, label: t.multi.lengths[l] }))} onChange={(length) => void onAct({ type: "update_settings", settings: { length } })} />
+          <p className="px-1 text-xs text-muted">{lengthHint}</p>
+          <p className="text-xs font-bold text-muted">{t.multi.participation}</p>
           <Segmented
-            label={t.multi.questions}
-            value={String(view.settings.questions)}
-            options={QUESTION_COUNTS.map((n) => ({ value: String(n), label: String(n) }))}
-            onChange={(v) => void onAct({ type: "update_settings", settings: { questions: Number(v) as 5 | 10 | 15 } })}
+            label={t.multi.participation}
+            value={s.participation}
+            options={(["solo", "teams", "coop"] as const).map((v) => ({ value: v, label: t.multi.participations[v] }))}
+            onChange={(participation) => void onAct({ type: "update_settings", settings: { participation } })}
           />
+          {s.participation === "teams" && players.length < 4 && <p className="px-1 text-xs font-semibold">{t.multi.teamsMin}</p>}
+          {s.participation === "coop" && <p className="px-1 text-xs text-muted">{t.multi.coopHint}</p>}
           <p className="text-xs font-bold text-muted">{t.multi.timer}</p>
           <Segmented
             label={t.multi.timer}
-            value={view.settings.timerSeconds === null ? "off" : String(view.settings.timerSeconds)}
-            options={[...ROOM_TIMERS.map((s) => ({ value: String(s), label: t.multi.seconds(s) })), { value: "off", label: t.multi.timerOff }]}
+            value={s.timerSeconds === null ? "off" : String(s.timerSeconds)}
+            options={[...ROOM_TIMERS.map((v) => ({ value: String(v), label: t.multi.seconds(v) })), { value: "off", label: t.multi.timerOff }]}
             onChange={(v) => void onAct({ type: "update_settings", settings: { timerSeconds: v === "off" ? null : (Number(v) as 15 | 20 | 30) } })}
           />
-          <DifficultySlider value={view.settings.difficulty} onChange={(difficulty) => void onAct({ type: "update_settings", settings: { difficulty } })} compact />
+          <DifficultySlider value={s.difficulty} onChange={(difficulty) => void onAct({ type: "update_settings", settings: { difficulty } })} compact />
         </section>
       ) : (
         <p className="rounded-[18px] bg-table px-4 py-3 text-[15px] font-semibold">{t.multi.waitingHost(hostName)}</p>
@@ -203,8 +216,8 @@ function Lobby({
       <div className="mt-auto flex flex-col gap-2 pt-2">
         {isHost && (
           <>
-            {players.length < ROOM_LIMITS.minPlayers && <p className="text-center text-sm font-semibold text-muted">{t.multi.needPlayers}</p>}
-            <Button className="w-full" disabled={players.length < ROOM_LIMITS.minPlayers} onClick={() => void onAct({ type: "start" })}>
+            {!canStart && <p className="text-center text-sm font-semibold text-muted">{players.length < ROOM_LIMITS.minPlayers ? t.multi.needPlayers : t.multi.minPlayersGame(minForMode)}</p>}
+            <Button className="w-full" disabled={!canStart} onClick={() => void onAct({ type: "start" })}>
               {t.multi.start(players.length)}
             </Button>
           </>
@@ -217,32 +230,19 @@ function Lobby({
   );
 }
 
-/* ─── Question et révélation ──────────────────────────────────────────── */
-function Game({
-  view,
-  myChoice,
-  myId,
-  isHost,
-  hostName,
-  offset,
-  onAct,
-}: {
-  view: RoomPublicView;
-  myChoice: number | null;
-  myId: string;
-  isHost: boolean;
-  hostName: string;
-  offset: number;
-  onAct: (a: RoomAction) => Promise<{ ok: boolean }>;
-}) {
-  const game = view.game!;
+/* ─── Manche : question puis révélation ───────────────────────────────── */
+function RoundScreen({ view, round, mine, myId, isHost, hostName, offset, onAct }: { view: RoomPublicView; round: RoundPublicView; mine: unknown; myId: string; isHost: boolean; hostName: string; offset: number; onAct: Act }) {
   const players = view.players.filter((p) => !p.left);
-  const asking = game.phase === "question";
-  const now = useNow(asking && game.deadline !== null);
-  const remaining = game.deadline !== null && now > 0 ? Math.max(0, game.deadline - (now + offset)) : null;
+  const asking = round.phase === "question";
+  const now = useNow(asking && round.deadline !== null);
+  const remaining = round.deadline !== null && now > 0 ? Math.max(0, round.deadline - (now + offset)) : null;
   const closeSent = useRef(false);
-  const [pending, setPending] = useState<number | null>(null);
-  const chosen = myChoice ?? pending;
+  const [pending, setPending] = useState<unknown>(null);
+  const myAnswer = mine ?? pending;
+  const answered = myAnswer !== null && myAnswer !== undefined;
+  const game = getGame(round.gameId);
+  const lastItem = round.index + 1 >= round.total;
+  const lastRound = view.roundIndex + 1 >= view.totalRounds;
 
   // Fin du chrono : n'importe quel téléphone demande la clôture, le serveur vérifie l'heure (une seule fois).
   useEffect(() => {
@@ -252,74 +252,50 @@ function Game({
     }
   }, [asking, remaining, onAct]);
 
-  async function answer(choice: number) {
-    if (chosen !== null) return;
-    setPending(choice);
-    const r = await onAct({ type: "answer", choice });
+  async function submit(value: unknown) {
+    if (answered) return;
+    setPending(value);
+    const r = await onAct({ type: "submit", value });
     if (!r.ok) setPending(null);
   }
 
-  const category = CATEGORIES[game.question.category as CategoryId]?.label ?? CATEGORIES.culture.label;
-  const reveal = game.reveal;
-  const myResult = reveal ? (reveal.choices[myId] === undefined ? null : reveal.choices[myId] === reveal.correctIndex) : null;
-  const last = game.index + 1 >= game.total;
+  const bodyProps = { item: round.item, mine: myAnswer, disabled: !asking || answered, onSubmit: submit };
+  const revealProps = round.reveal ? { item: round.item, reveal: round.reveal, players, myId } : null;
+  const answeredCount = round.answeredIds.filter((id) => round.activeIds.includes(id)).length;
 
   return (
-    <section className="flex flex-1 flex-col" aria-labelledby="multi-question">
+    <section className="flex flex-1 flex-col" aria-label={game.meta.name}>
       <div className="flex items-center justify-between gap-3">
-        <div className="leading-tight">
-          <p className="text-xs font-bold text-muted">{t.multi.questionOf(game.index + 1, game.total)}</p>
-          <p className="text-sm font-bold">{t.multi.answered(game.answeredIds.filter((id) => game.activeIds.includes(id)).length, game.activeIds.length)}</p>
+        <div className="min-w-0 leading-tight">
+          <p className="truncate text-xs font-bold text-muted">
+            {[t.multi.roundOf(view.roundIndex + 1, view.totalRounds), game.meta.name].filter(Boolean).join(" · ")}
+          </p>
+          <p className="text-sm font-bold">
+            {t.multi.itemOf(round.index + 1, round.total)} · {t.multi.answered(answeredCount, round.activeIds.length)}
+          </p>
         </div>
-        {asking && remaining !== null && game.timerSeconds !== null && <TimerRing remainingMs={remaining} totalMs={game.timerSeconds * 1000} size={64} />}
+        {asking && remaining !== null && round.timerSeconds !== null && <TimerRing remainingMs={remaining} totalMs={round.timerSeconds * 1000} size={64} />}
       </div>
 
-      <div className="anim-fade-up mt-3 rounded-[28px] bg-surface p-5 shadow-soft">
-        <span className="inline-flex items-center gap-2 rounded-full bg-table px-3 py-1.5 text-xs font-bold">
-          <span className="size-2 rounded-full bg-violet" />
-          {category}
-        </span>
-        <h1 id="multi-question" className="mt-3 font-display text-[26px] leading-[1.14] font-extrabold tracking-[-0.025em]">
-          {game.question.prompt}
-        </h1>
-      </div>
-
-      <div className="mt-4 flex flex-col gap-2.5" role="group" aria-label={t.quiz.answers}>
-        {game.question.options.map((option, i) => {
-          const isCorrect = reveal?.correctIndex === i;
-          const isMine = chosen === i;
-          let tone = isMine ? "bg-violet text-on-violet" : "bg-surface text-ink";
-          if (reveal) tone = isCorrect ? "bg-sage text-piece-ink" : isMine ? "bg-rose text-piece-ink" : "bg-surface text-ink opacity-45";
-          return (
-            <button
-              key={option}
-              type="button"
-              disabled={!asking || chosen !== null}
-              onClick={() => void answer(i)}
-              aria-pressed={isMine}
-              className={`press flex min-h-[60px] w-full items-center gap-3 rounded-full py-2.5 pr-5 pl-2.5 text-left text-[17px] font-bold shadow-soft transition-[opacity,background-color] duration-300 disabled:cursor-default ${tone}`}
-            >
-              <span aria-hidden className={`${OPTION_TOKENS[i]} inline-flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-extrabold text-piece-ink`}>
-                {"ABCD"[i]}
-              </span>
-              <span className="flex-1">{option}</span>
-              {reveal && isCorrect && <Icon name="check" size={22} strokeWidth={3} />}
-            </button>
-          );
-        })}
+      <div className="mt-3 flex flex-col">
+        {round.gameId === "quiz" && (revealProps ? <QuizReveal {...revealProps} mine={myAnswer} /> : <QuizAnswer {...bodyProps} />)}
+        {round.gameId === "info-intox" && (revealProps ? <InfoReveal {...revealProps} /> : <InfoAnswer {...bodyProps} />)}
+        {round.gameId === "juste-chiffre" && (revealProps ? <EstimateReveal {...revealProps} /> : <EstimateAnswer {...bodyProps} />)}
+        {round.gameId === "la-majorite" && (revealProps ? <PollReveal {...revealProps} /> : <PollAnswer {...bodyProps} />)}
+        {round.gameId === "chronologie" && (revealProps ? <ChronoReveal {...revealProps} mine={myAnswer} /> : <ChronoAnswer {...bodyProps} />)}
       </div>
 
       {asking ? (
         <div className="mt-4 text-center" aria-live="polite">
-          {chosen !== null && (
+          {answered && (
             <p className="font-bold">
               <Icon name="check" size={16} strokeWidth={3} className="mr-1 inline text-violet" />
-              {t.multi.sent} · <span className="text-muted">{t.multi.waitOthers}</span>
+              {t.multi.youAnswered} · <span className="text-muted">{t.multi.waitOthers}</span>
             </p>
           )}
           <ul className="mt-3 flex flex-wrap justify-center gap-1.5" aria-label={t.multi.players(players.length)}>
             {players.map((p) => (
-              <li key={p.id} className={`transition-opacity ${game.answeredIds.includes(p.id) ? "opacity-100" : "opacity-30"}`} title={p.name}>
+              <li key={p.id} className={`transition-opacity ${round.answeredIds.includes(p.id) ? "opacity-100" : "opacity-30"}`} title={p.name}>
                 <Token avatar={p.avatar} size={28} />
               </li>
             ))}
@@ -331,38 +307,14 @@ function Game({
           )}
         </div>
       ) : (
-        reveal && (
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-4" aria-live="polite">
-            <p className="text-lg font-extrabold">{t.multi.yourResult(myResult)}</p>
-            {reveal.explanation && <p className="mt-1 text-[15px] text-muted">{reveal.explanation}</p>}
-            {reveal.sourceUrl && (
-              <a href={reveal.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted underline underline-offset-4">
-                {t.common.sourcePrefix(reveal.sourceLabel)} <Icon name="external" size={14} />
-              </a>
-            )}
-            <h2 className="mt-3 text-sm font-bold">{t.multi.choices}</h2>
-            <ul className="mt-1.5 flex flex-col gap-1.5">
-              {rankPlayers(players, game.scores).map((r) => {
-                const c = reveal.choices[r.player.id];
-                return (
-                  <li key={r.player.id} className="flex items-center gap-2.5 rounded-[18px] bg-surface p-2 pr-3 shadow-soft">
-                    <Token avatar={r.player.avatar} size={28} />
-                    <span className="min-w-0 flex-1 truncate font-bold">{r.player.name}</span>
-                    <span className={`text-sm font-extrabold ${c === reveal.correctIndex ? "text-violet" : "text-muted"}`}>{c === undefined ? t.multi.noAnswer : "ABCD"[c]}</span>
-                    <span className="w-12 text-right font-display font-extrabold tabular-nums">{r.score}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.div>
-        )
+        round.reveal && <RoundScores round={round} players={players} />
       )}
 
       <div className="mt-auto pt-5">
         {!asking &&
           (isHost ? (
             <Button className="w-full" onClick={() => void onAct({ type: "next" })} autoFocus>
-              {last ? t.multi.finish : t.multi.next} <Icon name="arrowRight" />
+              {lastItem ? (lastRound ? t.multi.finish : t.multi.nextRound) : t.multi.next} <Icon name="arrowRight" />
             </Button>
           ) : (
             <p className="text-center text-sm font-semibold text-muted">{t.multi.waitHostNext(hostName)}</p>
@@ -372,36 +324,67 @@ function Game({
   );
 }
 
-/* ─── Résultats ───────────────────────────────────────────────────────── */
-function Results({
-  view,
-  isHost,
-  hostName,
-  onAct,
-  onLeave,
-}: {
-  view: RoomPublicView;
-  isHost: boolean;
-  hostName: string;
-  onAct: (a: RoomAction) => Promise<unknown>;
-  onLeave: () => void;
-}) {
-  const game = view.game!;
-  const ranking = rankPlayers(view.players, game.scores);
-  const top = ranking.filter((r) => r.rank === 1);
+function RoundScores({ round, players }: { round: RoundPublicView; players: PlayerView[] }) {
   return (
-    <section className="flex flex-1 flex-col" aria-labelledby="multi-results">
-      <p className="text-sm font-bold text-muted">{t.multi.resultsSub(game.total)}</p>
-      <h1 id="multi-results" className="anim-fade-up mt-1 font-display text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em]">
-        {t.multi.resultsTitle(top.length === 1 ? top[0].player.name : null)}
-      </h1>
-      <ol className="mt-5 flex flex-col gap-2" aria-label={t.multi.ranking}>
-        {ranking.map((r, i) => (
+    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-4">
+      <h2 className="text-sm font-bold">{t.multi.ranking}</h2>
+      <ul className="mt-1.5 flex flex-col gap-1.5">
+        {rankPlayers(players, round.scores).map((r) => {
+          const gained = round.reveal?.points[r.player.id] ?? 0;
+          return (
+            <li key={r.player.id} className="flex items-center gap-2.5 rounded-[18px] bg-surface p-2 pr-3 shadow-soft">
+              <Token avatar={r.player.avatar} size={28} />
+              <span className="min-w-0 flex-1 truncate font-bold">{r.player.name}</span>
+              {gained > 0 && <span className="text-xs font-extrabold text-violet">{t.multi.gained(gained)}</span>}
+              <span className="w-12 text-right font-display font-extrabold tabular-nums">{r.score}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </motion.div>
+  );
+}
+
+/* ─── Classements de partie (individuel, équipes, tous ensemble) ──────── */
+function Standings({ view }: { view: RoomPublicView }) {
+  const players = view.players.filter((p) => !p.left);
+  if (view.settings.participation === "coop") {
+    const { score, max } = view.collective;
+    const pct = max > 0 ? Math.round((score / max) * 100) : 0;
+    return (
+      <div className="rounded-[24px] bg-surface p-4 shadow-soft">
+        <p className="font-bold">{t.multi.collectiveTitle(score, max)}</p>
+        <div className="mt-3 h-4 overflow-hidden rounded-full bg-table" aria-hidden>
+          <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9 }} className="h-full rounded-full bg-violet" />
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-3">
+      {view.teams.length > 0 && (
+        <ol className="flex flex-col gap-2" aria-label={t.multi.teamsTitle}>
+          {view.teams
+            .slice()
+            .sort((a, b) => (view.teamTotals[b.id] ?? 0) - (view.teamTotals[a.id] ?? 0))
+            .map((team) => (
+              <li key={team.id} className={`flex items-center gap-3 rounded-[22px] p-3 text-piece-ink shadow-piece ${tokenColorClass(GAME_TOKEN_COLOR[team.color])}`}>
+                <span className="min-w-0 flex-1 leading-tight">
+                  <span className="block font-display text-lg font-extrabold">{team.name}</span>
+                  <span className="block truncate text-xs font-semibold">{team.memberIds.map((id) => view.players.find((p) => p.id === id)?.name).join(", ")}</span>
+                </span>
+                <span className="font-display text-2xl font-black tabular-nums">{view.teamTotals[team.id] ?? 0}</span>
+              </li>
+            ))}
+        </ol>
+      )}
+      <ol className="flex flex-col gap-2" aria-label={t.multi.ranking}>
+        {rankPlayers(players, view.totals).map((r, i) => (
           <motion.li
             key={r.player.id}
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 + i * 0.1 }}
+            transition={{ delay: 0.15 + i * 0.08 }}
             className={`flex items-center gap-3 rounded-[20px] p-2.5 pr-3 shadow-soft ${r.rank === 1 ? "bg-butter text-piece-ink" : "bg-surface"}`}
           >
             <span className="w-5 text-center text-sm font-extrabold">{r.rank}</span>
@@ -411,6 +394,55 @@ function Results({
           </motion.li>
         ))}
       </ol>
+    </div>
+  );
+}
+
+function Intermission({ view, isHost, hostName, onAct }: { view: RoomPublicView; isHost: boolean; hostName: string; onAct: Act }) {
+  const last = view.history.at(-1);
+  const game = last ? getGame(last.gameId as MultiGameId).meta.name : "";
+  return (
+    <section className="flex flex-1 flex-col" aria-labelledby="intermission-title">
+      <p className="text-sm font-bold text-muted">{t.multi.roundOf(view.history.length, view.totalRounds)}</p>
+      <h1 id="intermission-title" className="mt-1 font-display text-[28px] leading-tight font-extrabold tracking-[-0.03em]">
+        {t.multi.intermissionTitle(game)}
+      </h1>
+      <div className="mt-4">
+        <Standings view={view} />
+      </div>
+      {view.settings.mode === "mix" && <p className="mt-3 px-1 text-sm text-muted">{t.multi.nextGameIs}</p>}
+      <div className="mt-auto pt-5">
+        {isHost ? (
+          <Button className="w-full" onClick={() => void onAct({ type: "next_round" })} autoFocus>
+            {t.multi.nextRound} <Icon name="arrowRight" />
+          </Button>
+        ) : (
+          <p className="text-center text-sm font-semibold text-muted">{t.multi.waitNextRound(hostName)}</p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Results({ view, isHost, hostName, onAct, onLeave }: { view: RoomPublicView; isHost: boolean; hostName: string; onAct: Act; onLeave: () => void }) {
+  const players = view.players.filter((p) => !p.left);
+  const ranking = rankPlayers(players, view.totals);
+  const top = ranking.filter((r) => r.rank === 1);
+  const bestTeam = Math.max(0, ...Object.values(view.teamTotals));
+  const winningTeams = view.teams.filter((team) => (view.teamTotals[team.id] ?? 0) === bestTeam);
+  let title: string;
+  if (view.settings.participation === "coop") title = t.multi.collectiveTitle(view.collective.score, view.collective.max);
+  else if (view.teams.length > 0) title = t.multi.resultsTeam(winningTeams.length === 1 ? winningTeams[0].name : null);
+  else title = t.multi.resultsTitle(top.length === 1 ? top[0].player.name : null);
+  return (
+    <section className="flex flex-1 flex-col" aria-labelledby="multi-results">
+      <p className="text-sm font-bold text-muted">{t.multi.resultsSubRounds(view.history.length)}</p>
+      <h1 id="multi-results" className="anim-fade-up mt-1 font-display text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em]">
+        {title}
+      </h1>
+      <div className="mt-5">
+        <Standings view={view} />
+      </div>
       <div className="mt-auto flex flex-col gap-2 pt-6">
         {isHost ? (
           <Button className="w-full" onClick={() => void onAct({ type: "rematch" })}>
