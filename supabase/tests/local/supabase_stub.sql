@@ -34,6 +34,25 @@ create function auth.role() returns text language sql stable as $$
 $$;
 grant execute on all functions in schema auth to anon, authenticated, service_role;
 
+-- Autorisation Realtime : même forme que sur Supabase (topic lu dans un réglage de session).
+create schema if not exists realtime;
+grant usage on schema realtime to anon, authenticated, service_role;
+create table realtime.messages (
+  id uuid primary key default gen_random_uuid(),
+  topic text not null,
+  extension text not null,
+  payload jsonb,
+  event text,
+  private boolean default false,
+  inserted_at timestamp not null default now()
+);
+alter table realtime.messages enable row level security;
+grant select, insert on realtime.messages to authenticated;
+create function realtime.topic() returns text language sql stable as $$
+  select nullif(current_setting('realtime.topic', true), '')::text
+$$;
+grant execute on function realtime.topic() to anon, authenticated, service_role;
+
 -- Comme un projet Supabase créé avec « Grant API access to new tables automatically » décoché :
 -- aucun droit automatique sur les nouvelles tables et fonctions. Nos migrations doivent donc tout
 -- accorder explicitement, et seules la RLS et ces GRANT protègent les données.
