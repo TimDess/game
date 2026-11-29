@@ -27,12 +27,16 @@ export function readPreference<T extends string>(key: string, fallback: T, allow
   }
 }
 
-export function writePreference(key: string, value: string): void {
+/** Événement émis à chaque réglage modifié par le joueur (la synchronisation du compte l'écoute). */
+export const PREFERENCE_EVENT = "gb:preference";
+
+export function writePreference(key: string, value: string, options: { silent?: boolean } = {}): void {
   try {
     localStorage.setItem(key, value);
   } catch {
     // Stockage indisponible (navigation privée) : le réglage s'applique pour la session en cours.
   }
+  if (!options.silent && typeof window !== "undefined") window.dispatchEvent(new CustomEvent(PREFERENCE_EVENT));
 }
 
 export function resolveTheme(pref: ThemePreference): "light" | "dark" {

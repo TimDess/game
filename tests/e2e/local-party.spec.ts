@@ -360,6 +360,16 @@ test.describe("Phase 3 : thèmes, générations, tablées, bibliothèque", () =>
   });
 });
 
+test.describe("Comptes", () => {
+  test("sans Supabase configuré, l'app reste jouable et le compte l'annonce honnêtement", async ({ page }) => {
+    await page.goto("/compte");
+    await expect(page.getByRole("heading", { name: "Mon compte" })).toBeVisible();
+    await expect(page.getByText("Les comptes arrivent bientôt")).toBeVisible();
+    await page.goto("/reglages");
+    await expect(page.getByRole("link", { name: /Mon compte/ })).toHaveCount(0);
+  });
+});
+
 test.describe("Préférences", () => {
   test("le thème choisi est conservé sans flash au rechargement", async ({ page }) => {
     await page.goto("/reglages");

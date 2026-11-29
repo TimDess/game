@@ -14,6 +14,13 @@ export interface SavedTable {
 }
 
 const KEY = "gb.savedTables.v1";
+/** Événement émis quand le joueur enregistre ou supprime une tablée (la synchronisation du compte l'écoute). */
+export const SAVED_TABLES_EVENT = "gb:saved-tables";
+export type SavedTablesChange = { type: "save"; table: SavedTable } | { type: "delete"; table: SavedTable };
+
+function emit(change: SavedTablesChange) {
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent<SavedTablesChange>(SAVED_TABLES_EVENT, { detail: change }));
+}
 export const MAX_SAVED_TABLES = 12;
 export const MAX_TABLE_NAME = 32;
 
@@ -67,12 +74,39 @@ export function saveTable(name: string, players: Player[], settings: PartySettin
   const clean = name.replace(/\s+/g, " ").trim().slice(0, MAX_TABLE_NAME);
   if (!clean || players.length === 0) return null;
   const others = loadSavedTables().filter((t) => t.name.toLowerCase() !== clean.toLowerCase());
-  const next = [{ id: `t-${now.toString(36)}`, name: clean, players, settings, savedAt: now }, ...others].slice(0, MAX_SAVED_TABLES);
-  return write(next) ? next : null;
+  const table: SavedTable = { id: `t-${now.toString(36)}`, name: clean, players, settings, savedAt: now };
+  const next = [table, ...others].slice(0, MAX_SAVED_TABLES);
+  if (!write(next)) return null;
+  emit({ type: "save", table });
+  return next;
 }
 
 export function deleteTable(id: string): SavedTable[] {
-  const next = loadSavedTables().filter((t) => t.id !== id);
+  const all = loadSavedTables();
+  const removed = all.find((t) => t.id === id);
+  const next = all.filter((t) => t.id !== id);
   write(next);
+  if (removed) emit({ type: "delete", table: removed });
   return next;
+}
+
+/** Remplace la liste locale sans émettre d'événement (utilisé par la synchronisation du compte). */
+export function replaceSavedTables(tables: SavedTable[]): void {
+  write(tables.slice(0, MAX_SAVED_TABLES));
+}
+
+/**
+ * Fusionne tablées locales et tablées du compte : une tablée par nom (insensible à la casse),
+ * la plus récente l'emporte, 12 au maximum. Fonction pure, testée.
+ */
+export function mergeSavedTables(local: SavedTable[], remote: SavedTable[]): SavedTable[] {
+  const byName = new Map<string, SavedTable>();
+  for (const table of [...remote, ...local]) {
+    const key = table.name.trim().toLowerCase();
+    const current = byName.get(key);
+    if (!current || table.savedAt > current.savedAt) byName.set(key, table);
+  }
+  return Array.from(byName.values())
+    .sort((a, b) => b.savedAt - a.savedAt)
+    .slice(0, MAX_SAVED_TABLES);
 }
