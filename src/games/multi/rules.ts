@@ -1,4 +1,5 @@
-import { allChronoSets, allEstimateItems, allPollItems, allQuizItems, allStatementItems } from "@/content";
+import { allChronoSets, allEstimateItems, allPollItems, allQuizItems, allSongItems, allSoundItems, allStatementItems } from "@/content";
+import { prepareSound, type SoundRoundItem } from "@/games/reconnais-le-son/setup";
 import { selectDeck, youngestPlayer, type DifficultyLevel, type SelectableContent } from "@/content/select";
 import type { Rng } from "@/engine/core/rng";
 import type { Player, PlayerId } from "@/engine/core/types";
@@ -15,7 +16,7 @@ import type { SimultaneousRules } from "@/engine/mechanics/simultaneous";
  * avant et après la révélation.
  */
 
-export const MULTI_GAME_IDS = ["quiz", "info-intox", "juste-chiffre", "la-majorite", "chronologie"] as const;
+export const MULTI_GAME_IDS = ["quiz", "info-intox", "juste-chiffre", "la-majorite", "chronologie", "reconnais-le-son", "blind-test"] as const;
 export type MultiGameId = (typeof MULTI_GAME_IDS)[number];
 export type RoomLength = "quick" | "standard" | "evening";
 
@@ -57,6 +58,12 @@ export interface ChronoItem extends Source {
 export interface MultiGameSpec<I extends { id: string }, S> {
   id: MultiGameId;
   minPlayers: number;
+  /** false : jamais tiré au sort dans le Mix. */
+  inMix?: boolean;
+  /** L'organisateur est le DJ : il ne joue pas et voit la réponse en privé pour lancer le morceau. */
+  djHost?: boolean;
+  /** Ce que seul le DJ voit pendant la question. */
+  djItem?(item: I): unknown;
   rules: SimultaneousRules<I, S>;
   /** Nombre d'éléments : partie consacrée à ce seul jeu, ou manche courte dans un Mix. */
   count(length: RoomLength, mix: boolean): number;
@@ -187,12 +194,63 @@ const chronologie: MultiGameSpec<ChronoItem, number[]> = {
   revealItem: (c) => ({ events: c.events, explanation: c.explanation, sourceUrl: c.sourceUrl, sourceLabel: c.sourceLabel }),
 };
 
+const reconnaisLeSon: MultiGameSpec<SoundRoundItem, number> = {
+  id: "reconnais-le-son",
+  minPlayers: 2,
+  rules: {
+    parse: (item, raw) => (isInt(raw) && raw >= 0 && raw < item.options.length ? raw : null),
+    score: (item, subs) => Object.fromEntries(Object.entries(subs).map(([id, c]) => [id, c === item.answerIndex ? 100 : 0])),
+  },
+  count: (length, mix) => (mix ? 3 : { quick: 5, standard: 8, evening: 12 }[length]),
+  build: (input) => pick(allSoundItems(), input).map((s) => prepareSound(s, input.rng)),
+  // Le nom du fichier est opaque : il ne trahit pas la réponse.
+  publicItem: (s) => ({ file: s.file, options: s.options }),
+  revealItem: (s) => ({ answerIndex: s.answerIndex, credit: s.credit }),
+};
+
+export interface SongItem {
+  id: string;
+  title: string;
+  artist: string;
+  year: number;
+  options: string[];
+  answerIndex: number;
+}
+
+const blindTest: MultiGameSpec<SongItem, number> = {
+  id: "blind-test",
+  minPlayers: 3,
+  inMix: false,
+  djHost: true,
+  rules: {
+    parse: (item, raw) => (isInt(raw) && raw >= 0 && raw < item.options.length ? raw : null),
+    score: (item, subs) => Object.fromEntries(Object.entries(subs).map(([id, c]) => [id, c === item.answerIndex ? 100 : 0])),
+  },
+  count: (length) => ({ quick: 5, standard: 8, evening: 12 }[length]),
+  build: (input) => {
+    const all = allSongItems();
+    return pick(all, input).map((song) => {
+      // Trois autres titres, de préférence de la même décennie, pour un choix à 4.
+      const same = input.rng.shuffle(all.filter((s) => s.id !== song.id && Math.floor(s.year / 10) === Math.floor(song.year / 10)));
+      const others = input.rng.shuffle(all.filter((s) => s.id !== song.id && !same.includes(s)));
+      const decoys = [...same, ...others].slice(0, 3).map((s) => s.title);
+      const options = input.rng.shuffle([song.title, ...decoys]);
+      return { id: song.id, title: song.title, artist: song.artist, year: song.year, options, answerIndex: options.indexOf(song.title) };
+    });
+  },
+  publicItem: (s) => ({ options: s.options }),
+  revealItem: (s) => ({ answerIndex: s.answerIndex, title: s.title, artist: s.artist, year: s.year }),
+  djItem: (s) => ({ title: s.title, artist: s.artist, year: s.year }),
+};
+
 export const MULTI_GAMES = {
   quiz,
   "info-intox": infoIntox,
   "juste-chiffre": justeChiffre,
   "la-majorite": laMajorite,
   chronologie,
+  "reconnais-le-son": reconnaisLeSon,
+  "blind-test": blindTest,
 } as unknown as Record<MultiGameId, MultiGameSpec<{ id: string }, unknown>>;
 
 export const isMultiGameId = (v: unknown): v is MultiGameId => (MULTI_GAME_IDS as readonly unknown[]).includes(v);

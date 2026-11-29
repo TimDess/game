@@ -1,4 +1,6 @@
 import starterChrono from "./packs/starter-chronologie.json";
+import starterSongs from "./packs/starter-blind-test.json";
+import starterSounds from "./packs/starter-sons.json";
 import starterPoll from "./packs/starter-la-majorite.json";
 import starterPerform from "./packs/starter-fais-le-deviner.json";
 import starterImpostor from "./packs/starter-imposteur.json";
@@ -18,6 +20,12 @@ import {
   statementItemSchema,
   chronoPackSchema,
   pollPackSchema,
+  songPackSchema,
+  soundPackSchema,
+  songItemSchema,
+  soundItemSchema,
+  type SongItem,
+  type SoundItem,
   type ChronoSet,
   type PollItem,
   estimatePackSchema,
@@ -47,6 +55,8 @@ export const STARTER_PERFORM_PACK = performPackSchema.parse(starterPerform);
 export const STARTER_IMPOSTOR_PACK = impostorPackSchema.parse(starterImpostor);
 export const STARTER_CHRONO_PACK = chronoPackSchema.parse(starterChrono);
 export const STARTER_POLL_PACK = pollPackSchema.parse(starterPoll);
+export const STARTER_SONG_PACK = songPackSchema.parse(starterSongs);
+export const STARTER_SOUND_PACK = soundPackSchema.parse(starterSounds);
 
 const active = <T extends { review: { status: string } }>(items: T[]) => items.filter((i) => i.review.status !== "archived");
 
@@ -63,6 +73,8 @@ const ITEM_SCHEMAS: Record<string, ZodType> = {
   imposteur: impostorPairSchema,
   chronologie: chronoSetSchema,
   "la-majorite": pollItemSchema,
+  "blind-test": songItemSchema,
+  "reconnais-le-son": soundItemSchema,
 };
 const extra: Record<string, { id: string; review: { status: string } }[]> = {};
 
@@ -95,11 +107,13 @@ export const allPerformCards = (): PerformCard[] => active(withExtra("fais-le-de
 export const allImpostorPairs = (): ImpostorPair[] => active(withExtra("imposteur", STARTER_IMPOSTOR_PACK.items as ImpostorPair[]));
 export const allChronoSets = (): ChronoSet[] => active(withExtra("chronologie", STARTER_CHRONO_PACK.items as ChronoSet[]));
 export const allPollItems = (): PollItem[] => active(withExtra("la-majorite", STARTER_POLL_PACK.items as PollItem[]));
+export const allSongItems = (): SongItem[] => active(withExtra("blind-test", STARTER_SONG_PACK.items as SongItem[]));
+export const allSoundItems = (): SoundItem[] => active(withExtra("reconnais-le-son", STARTER_SOUND_PACK.items as SoundItem[]));
 
 function allContentIds(): string[] {
   return [
     STARTER_QUIZ_PACK, STARTER_STATEMENT_PACK, STARTER_ESTIMATE_PACK, STARTER_REVEAL_PACK,
-    STARTER_PERFORM_PACK, STARTER_IMPOSTOR_PACK, STARTER_CHRONO_PACK, STARTER_POLL_PACK,
+    STARTER_PERFORM_PACK, STARTER_IMPOSTOR_PACK, STARTER_CHRONO_PACK, STARTER_POLL_PACK, STARTER_SONG_PACK, STARTER_SOUND_PACK,
   ].flatMap((p) => p.items.map((i) => i.id)).concat(Object.values(extra).flat().map((i) => i.id));
 }
 
@@ -114,6 +128,8 @@ export function contentCountByCategory(): Record<string, number> {
     ...allImpostorPairs(),
     ...allChronoSets(),
     ...allPollItems(),
+    ...allSongItems(),
+    ...allSoundItems(),
   ];
   const counts: Record<string, number> = {};
   all.forEach((i) => (counts[i.category] = (counts[i.category] ?? 0) + 1));

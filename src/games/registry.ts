@@ -1,4 +1,6 @@
 import type { GameId } from "@/engine/core/types";
+import { blindTestDefinition } from "./blind-test/definition";
+import { reconnaisLeSonDefinition } from "./reconnais-le-son/definition";
 import { chronologieDefinition } from "./chronologie/definition";
 import { laMajoriteDefinition } from "./la-majorite/definition";
 import { faisLeDevinerDefinition } from "./fais-le-deviner/definition";
@@ -22,6 +24,8 @@ export const GAMES: Record<GameId, GameDefinition> = {
   imposteur: imposteurDefinition,
   chronologie: chronologieDefinition,
   "la-majorite": laMajoriteDefinition,
+  "reconnais-le-son": reconnaisLeSonDefinition,
+  "blind-test": blindTestDefinition,
 };
 
 export const GAME_LIST: GameDefinition[] = Object.values(GAMES);

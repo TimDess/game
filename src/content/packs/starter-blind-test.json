@@ -1,0 +1,1608 @@
+{
+ "id": "starter-blind-test",
+ "title": "Pack de démarrage · Blind test DJ",
+ "version": 1,
+ "status": "review",
+ "items": [
+  {
+   "id": "bt-non-je-ne-regrette-rien",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1960s"
+   ],
+   "title": "Non, je ne regrette rien",
+   "artist": "Édith Piaf",
+   "year": 1960,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Non%2C%20je%20ne%20regrette%20rien%20%C3%89dith%20Piaf"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-le-lion-est-mort-ce-soir",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1960s"
+   ],
+   "title": "Le lion est mort ce soir",
+   "artist": "Henri Salvador",
+   "year": 1962,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Le%20lion%20est%20mort%20ce%20soir%20Henri%20Salvador"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-yesterday",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s"
+   ],
+   "title": "Yesterday",
+   "artist": "The Beatles",
+   "year": 1965,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Yesterday%20The%20Beatles"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-i-can-t-get-no-satisfaction",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s"
+   ],
+   "title": "(I Can't Get No) Satisfaction",
+   "artist": "The Rolling Stones",
+   "year": 1965,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=%28I%20Can%27t%20Get%20No%29%20Satisfaction%20The%20Rolling%20Stones"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-la-boheme",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1960s"
+   ],
+   "title": "La Bohème",
+   "artist": "Charles Aznavour",
+   "year": 1965,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=La%20Boh%C3%A8me%20Charles%20Aznavour"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-aline",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1960s"
+   ],
+   "title": "Aline",
+   "artist": "Christophe",
+   "year": 1965,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Aline%20Christophe"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-poupee-de-cire-poupee-de-son",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1960s"
+   ],
+   "title": "Poupée de cire, poupée de son",
+   "artist": "France Gall",
+   "year": 1965,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Poup%C3%A9e%20de%20cire%2C%20poup%C3%A9e%20de%20son%20France%20Gall"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-what-a-wonderful-world",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s"
+   ],
+   "title": "What a Wonderful World",
+   "artist": "Louis Armstrong",
+   "year": 1967,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=What%20a%20Wonderful%20World%20Louis%20Armstrong"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-comme-d-habitude",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1960s"
+   ],
+   "title": "Comme d'habitude",
+   "artist": "Claude François",
+   "year": 1967,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Comme%20d%27habitude%20Claude%20Fran%C3%A7ois"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-les-champs-elysees",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1960s"
+   ],
+   "title": "Les Champs-Élysées",
+   "artist": "Joe Dassin",
+   "year": 1969,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Les%20Champs-%C3%89lys%C3%A9es%20Joe%20Dassin"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-imagine",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "title": "Imagine",
+   "artist": "John Lennon",
+   "year": 1971,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Imagine%20John%20Lennon"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-bohemian-rhapsody",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "title": "Bohemian Rhapsody",
+   "artist": "Queen",
+   "year": 1975,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Bohemian%20Rhapsody%20Queen"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-le-sud",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1970s"
+   ],
+   "title": "Le Sud",
+   "artist": "Nino Ferrer",
+   "year": 1975,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Le%20Sud%20Nino%20Ferrer"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-dancing-queen",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "title": "Dancing Queen",
+   "artist": "ABBA",
+   "year": 1976,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Dancing%20Queen%20ABBA"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-hotel-california",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "title": "Hotel California",
+   "artist": "Eagles",
+   "year": 1977,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Hotel%20California%20Eagles"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-stayin-alive",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "title": "Stayin' Alive",
+   "artist": "Bee Gees",
+   "year": 1977,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Stayin%27%20Alive%20Bee%20Gees"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-ca-plane-pour-moi",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1970s"
+   ],
+   "title": "Ça plane pour moi",
+   "artist": "Plastic Bertrand",
+   "year": 1977,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=%C3%87a%20plane%20pour%20moi%20Plastic%20Bertrand"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-alexandrie-alexandra",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1970s"
+   ],
+   "title": "Alexandrie Alexandra",
+   "artist": "Claude François",
+   "year": 1978,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Alexandrie%20Alexandra%20Claude%20Fran%C3%A7ois"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-i-will-survive",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1970s"
+   ],
+   "title": "I Will Survive",
+   "artist": "Gloria Gaynor",
+   "year": 1978,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=I%20Will%20Survive%20Gloria%20Gaynor"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-la-danse-des-canards",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s"
+   ],
+   "title": "La Danse des canards",
+   "artist": "J.J. Lionel",
+   "year": 1980,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=La%20Danse%20des%20canards%20J.J.%20Lionel"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-les-lacs-du-connemara",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s"
+   ],
+   "title": "Les Lacs du Connemara",
+   "artist": "Michel Sardou",
+   "year": 1981,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Les%20Lacs%20du%20Connemara%20Michel%20Sardou"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-l-aventurier",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s"
+   ],
+   "title": "L'Aventurier",
+   "artist": "Indochine",
+   "year": 1982,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=L%27Aventurier%20Indochine"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-africa",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "title": "Africa",
+   "artist": "Toto",
+   "year": 1982,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Africa%20Toto"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-billie-jean",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "title": "Billie Jean",
+   "artist": "Michael Jackson",
+   "year": 1983,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Billie%20Jean%20Michael%20Jackson"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-sweet-dreams-are-made-of-this",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "title": "Sweet Dreams (Are Made of This)",
+   "artist": "Eurythmics",
+   "year": 1983,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Sweet%20Dreams%20%28Are%20Made%20of%20This%29%20Eurythmics"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-femme-liberee",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s"
+   ],
+   "title": "Femme libérée",
+   "artist": "Cookie Dingler",
+   "year": 1984,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Femme%20lib%C3%A9r%C3%A9e%20Cookie%20Dingler"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-like-a-virgin",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "title": "Like a Virgin",
+   "artist": "Madonna",
+   "year": 1984,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Like%20a%20Virgin%20Madonna"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-take-on-me",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1980s"
+   ],
+   "title": "Take On Me",
+   "artist": "a-ha",
+   "year": 1985,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Take%20On%20Me%20a-ha"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-voyage-voyage",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s"
+   ],
+   "title": "Voyage, voyage",
+   "artist": "Desireless",
+   "year": 1986,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Voyage%2C%20voyage%20Desireless"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-ouragan",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s"
+   ],
+   "title": "Ouragan",
+   "artist": "Stéphanie de Monaco",
+   "year": 1986,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Ouragan%20St%C3%A9phanie%20de%20Monaco"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-les-demons-de-minuit",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1980s"
+   ],
+   "title": "Les Démons de minuit",
+   "artist": "Images",
+   "year": 1986,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Les%20D%C3%A9mons%20de%20minuit%20Images"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-smells-like-teen-spirit",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 12,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "title": "Smells Like Teen Spirit",
+   "artist": "Nirvana",
+   "year": 1991,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Smells%20Like%20Teen%20Spirit%20Nirvana"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-hakuna-matata",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "title": "Hakuna Matata",
+   "artist": "Le Roi lion",
+   "year": 1994,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Hakuna%20Matata%20Le%20Roi%20lion"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-pour-que-tu-m-aimes-encore",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1990s"
+   ],
+   "title": "Pour que tu m'aimes encore",
+   "artist": "Céline Dion",
+   "year": 1995,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Pour%20que%20tu%20m%27aimes%20encore%20C%C3%A9line%20Dion"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-wonderwall",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "title": "Wonderwall",
+   "artist": "Oasis",
+   "year": 1995,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Wonderwall%20Oasis"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-wannabe",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "title": "Wannabe",
+   "artist": "Spice Girls",
+   "year": 1996,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Wannabe%20Spice%20Girls"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-around-the-world",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "title": "Around the World",
+   "artist": "Daft Punk",
+   "year": 1997,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Around%20the%20World%20Daft%20Punk"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-tomber-la-chemise",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "1990s"
+   ],
+   "title": "Tomber la chemise",
+   "artist": "Zebda",
+   "year": 1998,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Tomber%20la%20chemise%20Zebda"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-baby-one-more-time",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "title": "...Baby One More Time",
+   "artist": "Britney Spears",
+   "year": 1998,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=...Baby%20One%20More%20Time%20Britney%20Spears"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-moi-lolita",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2000s"
+   ],
+   "title": "Moi... Lolita",
+   "artist": "Alizée",
+   "year": 2000,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Moi...%20Lolita%20Aliz%C3%A9e"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-les-rois-du-monde",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2000s"
+   ],
+   "title": "Les Rois du monde",
+   "artist": "Roméo et Juliette",
+   "year": 2000,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Les%20Rois%20du%20monde%20Rom%C3%A9o%20et%20Juliette"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-crazy-in-love",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2000s"
+   ],
+   "title": "Crazy in Love",
+   "artist": "Beyoncé",
+   "year": 2003,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Crazy%20in%20Love%20Beyonc%C3%A9"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-seven-nation-army",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2000s"
+   ],
+   "title": "Seven Nation Army",
+   "artist": "The White Stripes",
+   "year": 2003,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Seven%20Nation%20Army%20The%20White%20Stripes"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-hey-ya",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2000s"
+   ],
+   "title": "Hey Ya!",
+   "artist": "OutKast",
+   "year": 2003,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Hey%20Ya%21%20OutKast"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-tout-le-bonheur-du-monde",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2000s"
+   ],
+   "title": "Tout le bonheur du monde",
+   "artist": "Sinsemilia",
+   "year": 2004,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Tout%20le%20bonheur%20du%20monde%20Sinsemilia"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-umbrella",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2000s"
+   ],
+   "title": "Umbrella",
+   "artist": "Rihanna",
+   "year": 2007,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Umbrella%20Rihanna"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-alors-on-danse",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2000s"
+   ],
+   "title": "Alors on danse",
+   "artist": "Stromae",
+   "year": 2009,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Alors%20on%20danse%20Stromae"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-rolling-in-the-deep",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s"
+   ],
+   "title": "Rolling in the Deep",
+   "artist": "Adele",
+   "year": 2010,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Rolling%20in%20the%20Deep%20Adele"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-happy",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s"
+   ],
+   "title": "Happy",
+   "artist": "Pharrell Williams",
+   "year": 2013,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Happy%20Pharrell%20Williams"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-formidable",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2010s"
+   ],
+   "title": "Formidable",
+   "artist": "Stromae",
+   "year": 2013,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Formidable%20Stromae"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-papaoutai",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2010s"
+   ],
+   "title": "Papaoutai",
+   "artist": "Stromae",
+   "year": 2013,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Papaoutai%20Stromae"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-derniere-danse",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2010s"
+   ],
+   "title": "Dernière danse",
+   "artist": "Indila",
+   "year": 2013,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Derni%C3%A8re%20danse%20Indila"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-liberee-delivree",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2010s"
+   ],
+   "title": "Libérée, délivrée",
+   "artist": "La Reine des neiges",
+   "year": 2013,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Lib%C3%A9r%C3%A9e%2C%20d%C3%A9livr%C3%A9e%20La%20Reine%20des%20neiges"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-uptown-funk",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s"
+   ],
+   "title": "Uptown Funk",
+   "artist": "Mark Ronson et Bruno Mars",
+   "year": 2014,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Uptown%20Funk%20Mark%20Ronson%20et%20Bruno%20Mars"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-shape-of-you",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s"
+   ],
+   "title": "Shape of You",
+   "artist": "Ed Sheeran",
+   "year": 2017,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Shape%20of%20You%20Ed%20Sheeran"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-despacito",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s"
+   ],
+   "title": "Despacito",
+   "artist": "Luis Fonsi",
+   "year": 2017,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Despacito%20Luis%20Fonsi"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-djadja",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2010s"
+   ],
+   "title": "Djadja",
+   "artist": "Aya Nakamura",
+   "year": 2018,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Djadja%20Aya%20Nakamura"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-blinding-lights",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2010s"
+   ],
+   "title": "Blinding Lights",
+   "artist": "The Weeknd",
+   "year": 2019,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Blinding%20Lights%20The%20Weeknd"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-levitating",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "title": "Levitating",
+   "artist": "Dua Lipa",
+   "year": 2020,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Levitating%20Dua%20Lipa"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-bad-habits",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "title": "Bad Habits",
+   "artist": "Ed Sheeran",
+   "year": 2021,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Bad%20Habits%20Ed%20Sheeran"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-bruxelles-je-t-aime",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "fr",
+   "decades": [
+    "2020s"
+   ],
+   "title": "Bruxelles je t'aime",
+   "artist": "Angèle",
+   "year": 2021,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Bruxelles%20je%20t%27aime%20Ang%C3%A8le"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-as-it-was",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "title": "As It Was",
+   "artist": "Harry Styles",
+   "year": 2022,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=As%20It%20Was%20Harry%20Styles"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-flowers",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "title": "Flowers",
+   "artist": "Miley Cyrus",
+   "year": 2023,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Flowers%20Miley%20Cyrus"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "bt-tattoo",
+   "game": "blind-test",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "2020s"
+   ],
+   "title": "Tattoo",
+   "artist": "Loreen",
+   "year": 2023,
+   "sources": [
+    {
+     "label": "Wikipédia (recherche)",
+     "url": "https://fr.wikipedia.org/w/index.php?search=Tattoo%20Loreen"
+    }
+   ],
+   "review": {
+    "status": "review"
+   }
+  }
+ ]
+}

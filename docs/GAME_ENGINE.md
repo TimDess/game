@@ -113,3 +113,21 @@ Le téléphone reste au centre. Une question de préférence, sans bonne répons
 - **Salon** (`room.ts`) : lobby, noms uniques, réglages et lancement par l'organisateur, transfert d'organisateur (automatique au joueur arrivé le plus tôt s'il part), départ et retour, revanche sans répéter les questions. L'acteur d'une action est toujours l'identité authentifiée.
 - **Serveur** (`service.ts`) : charge, applique le reducer, écrit en « comparer puis écrire » sur la version (réessai en cas de conflit), diffuse la vue publique sur `room:<CODE>` et la vue privée sur `room:<CODE>:<joueur>`. Stockage Supabase (`supabaseStore.ts`, fonctions SQL `create_room` / `commit_room`) ou en mémoire pour les tests (`MULTIPLAYER_STORE=memory`).
 - **Client** (`src/features/multiplayer`) : instantané via `/api/salons/<code>/etat` (avec l'heure du serveur pour le décalage d'horloge), puis temps réel ; relecture de l'instantané après une coupure ou un message manqué.
+
+## Médias (Phase 6, `src/media`)
+
+- **`MediaProvider`** : d'où vient le son. `local` (fichier libre hébergé dans `public/sons`), `dj` (l'organisateur joue depuis son propre service de musique : l'appli ne diffuse rien et ne stocke que des métadonnées), `youtube-search` (lien « Voir le clip » vers une recherche YouTube, seulement à la révélation, ouvert dans un nouvel onglet). Aucun lecteur tiers n'est intégré ni contourné.
+- **`useSound(src)`** : lecture d'un fichier local au toucher (jamais en lecture automatique), avec état `playing` / `failed` (échec affiché clairement, la manche reste jouable).
+- Les fichiers de sons ont un nom opaque (`sha1("gb-sons-" + id)`, 6 caractères) : le nom du fichier ne trahit pas la réponse.
+
+## Mécanique « animateur » · `host` (`mechanics/host/reducer.ts`)
+
+Un animateur fait deviner, les autres répondent à voix haute, puis l'animateur révèle et coche qui a trouvé (100 points chacun). L'animateur ne marque pas (`host_cannot_score`, score maximum 0 pour la normalisation). Phases : `prompt → reveal → (prompt …) → finished`.
+
+- **Blind test DJ** (3 joueurs minimum, hors Mix) : sur un seul téléphone, le DJ tourne à chaque manche ; il voit le morceau à lancer dans son appli de musique (titre, artiste, année), puis révèle. 5 morceaux en Mix (jamais, en pratique), 8 à la carte.
+- **Reconnais le son** (2 joueurs minimum, dans le Mix) : le téléphone joue un son libre (bouton), 2 à 4 propositions, révélation avec le crédit de l'auteur et de la licence. 4 sons en Mix, 8 à la carte.
+
+En multijoueur (`games/multi/rules.ts`) :
+
+- **Reconnais le son** : chacun touche une proposition sur son téléphone, le son se joue sur chaque téléphone. La vue publique contient le fichier et les propositions, jamais la bonne réponse avant la révélation.
+- **Blind test DJ** (`djHost`) : l'organisateur est le DJ, il ne fait pas partie des joueurs de la manche et reçoit le morceau dans sa seule vue privée (`me.dj`). Les autres choisissent le titre parmi 4 propositions (leurres de la même décennie). Jamais dans le Mix, ni en local ni en multijoueur (`inMix: false`).

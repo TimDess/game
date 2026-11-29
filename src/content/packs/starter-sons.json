@@ -1,0 +1,625 @@
+{
+ "id": "starter-sons",
+ "title": "Pack de démarrage · Reconnais le son",
+ "version": 1,
+ "status": "review",
+ "items": [
+  {
+   "id": "son-chat",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/4c6489.mp3",
+   "options": [
+    "Un chat",
+    "Un chien",
+    "Un lion",
+    "Un mouton"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Heismark",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-coq",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/2f7960.mp3",
+   "options": [
+    "Un coq",
+    "Une poule",
+    "Un canard",
+    "Une mouette"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "alys",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-mouton",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/d09ff2.mp3",
+   "options": [
+    "Un mouton",
+    "Une chèvre",
+    "Une vache",
+    "Un cheval"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "earthcalling",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-cheval",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/fc8c62.mp3",
+   "options": [
+    "Un cheval",
+    "Un âne",
+    "Un éléphant",
+    "Un mouton"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Hü.",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-loup",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/e70c6f.mp3",
+   "options": [
+    "Un loup",
+    "Un chien",
+    "Un hibou",
+    "Un lion"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Auteur inconnu",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-elephant",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/974670.mp3",
+   "options": [
+    "Un éléphant",
+    "Une trompette",
+    "Un lion",
+    "Un cheval"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "தகவலுழவன்",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-lion",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/14260d.mp3",
+   "options": [
+    "Un lion",
+    "Un tigre",
+    "Un ours",
+    "Un loup"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "த*உழவன்",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-mouette",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 3,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/4245c3.mp3",
+   "options": [
+    "Une mouette",
+    "Un pigeon",
+    "Un corbeau",
+    "Un perroquet"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "avphillips",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gull_2.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-sonnette",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/2e6baa.mp3",
+   "options": [
+    "Une sonnette de porte",
+    "Un réveil",
+    "Un téléphone",
+    "Une cloche d'école"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Auteur inconnu",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doorbell-classic-dingdong.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-orage",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "science",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/78abc6.mp3",
+   "options": [
+    "Un orage",
+    "Une cascade",
+    "Un feu de camp",
+    "Une douche"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Caesar",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rain_and_thunder.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-applaudissements",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/47c640.mp3",
+   "options": [
+    "Des applaudissements",
+    "De la pluie",
+    "Du popcorn qui éclate",
+    "Une friteuse"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "thore",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Applause_ii.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-klaxon-train",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 3,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/bca58e.mp3",
+   "options": [
+    "Un klaxon de train",
+    "Une corne de brume",
+    "Un camion de pompiers",
+    "Une sirène d'usine"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "HarveyHenkelmann",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leslie_A200-156.ogg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-horloge",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "daily",
+   "difficulty": 2,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/f8f77b.mp3",
+   "options": [
+    "Une horloge",
+    "Un métronome",
+    "Un robinet qui goutte",
+    "Des pas"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "natalie",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-violon",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/f457ac.mp3",
+   "options": [
+    "Un violon",
+    "Un violoncelle",
+    "Une guitare",
+    "Une flûte"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "VWD",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:00_Jazz_Violin_Solo.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-trompette",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/90ba7f.mp3",
+   "options": [
+    "Une trompette",
+    "Un saxophone",
+    "Une clarinette",
+    "Un trombone"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "ПростоУчастник",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Natural_trumpet_B-flat.ogg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-accordeon",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 2,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/9b7f34.mp3",
+   "options": [
+    "Un accordéon",
+    "Un orgue",
+    "Un harmonica",
+    "Un piano"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Necz0r",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Accordion_registers.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-piano",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/6445c7.mp3",
+   "options": [
+    "Un piano",
+    "Une harpe",
+    "Un xylophone",
+    "Une guitare"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Xavier-Serra",
+    "license": "CC BY 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piano-phrase.wav",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-machine-a-ecrire",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 3,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1970s"
+   ],
+   "file": "/sons/2f652e.mp3",
+   "options": [
+    "Une machine à écrire",
+    "Un clavier d'ordinateur",
+    "Une agrafeuse",
+    "Une caisse enregistreuse"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Work With Sounds / Konrad Gutkowski",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-modem",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "internet",
+   "difficulty": 4,
+   "minAge": 10,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1990s"
+   ],
+   "file": "/sons/e8a1c9.mp3",
+   "options": [
+    "Une connexion internet par modem",
+    "Un fax",
+    "Une radio mal réglée",
+    "Un jeu vidéo d'arcade"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "PDSounds",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dial_up_connection_(short).oga",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-telephone-cadran",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 4,
+   "minAge": 8,
+   "rating": "family",
+   "scope": "international",
+   "decades": [
+    "1960s",
+    "1970s"
+   ],
+   "file": "/sons/41302c.mp3",
+   "options": [
+    "Un téléphone à cadran",
+    "Un appareil photo",
+    "Une boîte à musique",
+    "Un réveil mécanique"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Work With Sounds / Konrad Gutkowski",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:WWS_Dial-operatedtelephone.ogg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-locomotive-vapeur",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "tech",
+   "difficulty": 3,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/892c31.mp3",
+   "options": [
+    "Une locomotive à vapeur",
+    "Une cocotte-minute",
+    "Un bateau",
+    "Une bouilloire"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Alex Alex Lep",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parovoz_sound.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-harpe",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "music",
+   "difficulty": 3,
+   "minAge": 7,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/32d03c.mp3",
+   "options": [
+    "Une harpe",
+    "Un piano",
+    "Un carillon",
+    "Une guitare"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Daniel Musiklexikon",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gliss.ogg"
+   },
+   "review": {
+    "status": "review"
+   }
+  },
+  {
+   "id": "son-chien",
+   "game": "reconnais-le-son",
+   "language": "fr",
+   "category": "animals",
+   "difficulty": 1,
+   "minAge": 6,
+   "rating": "family",
+   "scope": "international",
+   "file": "/sons/68eaad.mp3",
+   "options": [
+    "Un chien",
+    "Un loup",
+    "Un phoque",
+    "Un renard"
+   ],
+   "answerIndex": 0,
+   "credit": {
+    "author": "Neumann C, Agil M, Widdig A, Engelhardt A",
+    "license": "CC BY 2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Personality-of-Wild-Male-Crested-Macaques-(Macaca-nigra)-pone.0069383.s001.oga",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+   },
+   "review": {
+    "status": "review"
+   }
+  }
+ ]
+}

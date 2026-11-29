@@ -24,6 +24,8 @@ export interface GameDefinition {
     shape: AvatarShape;
     family: GameFamily;
     durationMinutes: number;
+    /** false : jamais tiré au sort dans le Mix (le blind test demande un DJ prêt). */
+    inMix?: boolean;
   };
   capabilities: GameCapabilities;
 }

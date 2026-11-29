@@ -167,6 +167,44 @@ export const pollItemSchema = contentBaseSchema
   });
 export type PollItem = z.infer<typeof pollItemSchema>;
 
+/** Son à reconnaître, jeu « Reconnais le son ». Fichier libre de droits, auteur et licence obligatoires. */
+export const soundItemSchema = contentBaseSchema
+  .extend({
+    game: z.literal("reconnais-le-son"),
+    /** Fichier servi par l'application, nom opaque (il ne doit pas trahir la réponse). */
+    file: z.string().regex(/^\/sons\/[a-z0-9]{6}\.mp3$/, "fichier /sons/<6 caractères>.mp3"),
+    options: z.array(z.string().min(1).max(40)).min(2).max(4),
+    answerIndex: z.number().int().min(0),
+    credit: z.object({
+      author: z.string().min(1).max(160),
+      license: z.string().min(2).max(40),
+      licenseUrl: z.url().optional(),
+      sourceUrl: z.url(),
+    }),
+  })
+  .superRefine((item, ctx) => {
+    if (item.answerIndex >= item.options.length) ctx.addIssue({ code: "custom", message: "answerIndex hors des options", path: ["answerIndex"] });
+    if (new Set(item.options).size !== item.options.length) ctx.addIssue({ code: "custom", message: "options en double", path: ["options"] });
+    // Licences acceptées : domaine public, CC0 ou CC BY (jamais NC ni ND ; pas de SA pour rester simple).
+    if (!/^(public domain|cc0|cc by [0-9.]+( [a-z]{2})?)$/i.test(item.credit.license)) {
+      ctx.addIssue({ code: "custom", message: "licence non acceptée (domaine public, CC0 ou CC BY)", path: ["credit", "license"] });
+    }
+  });
+export type SoundItem = z.infer<typeof soundItemSchema>;
+
+/**
+ * Morceau du blind test « DJ » : seulement des métadonnées (titre, artiste, année).
+ * Aucune musique n'est stockée ni diffusée : l'organisateur joue le morceau depuis sa propre application.
+ */
+export const songItemSchema = contentBaseSchema.extend({
+  game: z.literal("blind-test"),
+  title: z.string().min(1).max(60),
+  artist: z.string().min(1).max(60),
+  year: z.number().int().min(1900).max(2030),
+  sources: z.array(z.object({ label: z.string().min(1), url: z.url() })).min(1),
+});
+export type SongItem = z.infer<typeof songItemSchema>;
+
 const packOf = <T extends z.ZodTypeAny>(item: T) =>
   z.object({ id: z.string(), title: z.string(), version: z.number().int().min(1), status: z.enum(["draft", "review", "published"]), items: z.array(item).min(1) });
 
@@ -175,3 +213,5 @@ export const performPackSchema = packOf(performCardSchema);
 export const impostorPackSchema = packOf(impostorPairSchema);
 export const chronoPackSchema = packOf(chronoSetSchema);
 export const pollPackSchema = packOf(pollItemSchema);
+export const soundPackSchema = packOf(soundItemSchema);
+export const songPackSchema = packOf(songItemSchema);

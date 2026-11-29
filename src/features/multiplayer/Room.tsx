@@ -19,7 +19,7 @@ import { formatRoomCode } from "@/multiplayer/code";
 import { MIX_ROUNDS, ROOM_LENGTHS, ROOM_LIMITS, ROOM_TIMERS, type RoomAction, type RoomPublicView, type RoundPublicView } from "@/multiplayer/room";
 import type { Snapshot } from "@/multiplayer/service";
 import { errorMessage } from "./api";
-import { ChronoAnswer, ChronoReveal, EstimateAnswer, EstimateReveal, InfoAnswer, InfoReveal, PollAnswer, PollReveal, QuizAnswer, QuizReveal } from "./RoundBodies";
+import { BlindAnswer, BlindReveal, ChronoAnswer, ChronoReveal, DjPanel, EstimateAnswer, EstimateReveal, InfoAnswer, InfoReveal, PollAnswer, PollReveal, QuizAnswer, QuizReveal, SoundAnswer, SoundReveal } from "./RoundBodies";
 import { useRoom, type ConnectionStatus } from "./useRoom";
 
 type Act = (a: RoomAction) => Promise<{ ok: boolean }>;
@@ -57,7 +57,7 @@ export function Room({ code, initial, onLeave }: Props) {
       <ConnectionBadge status={status} />
       {view.status === "lobby" && <Lobby view={view} myId={myId} isHost={isHost} hostName={hostName} online={online} onAct={run} onLeave={leave} />}
       {view.status === "playing" && view.round && (
-        <RoundScreen key={`${view.roundIndex}-${view.round.index}`} view={view} round={view.round} mine={me.mine} myId={myId} isHost={isHost} hostName={hostName} offset={offset} onAct={run} />
+        <RoundScreen key={`${view.roundIndex}-${view.round.index}`} view={view} round={view.round} mine={me.mine} dj={me.dj} myId={myId} isHost={isHost} hostName={hostName} offset={offset} onAct={run} />
       )}
       {view.status === "intermission" && <Intermission view={view} isHost={isHost} hostName={hostName} onAct={run} />}
       {view.status === "finished" && <Results view={view} isHost={isHost} hostName={hostName} onAct={run} onLeave={leave} />}
@@ -231,7 +231,7 @@ function Lobby({ view, myId, isHost, hostName, online, onAct, onLeave }: { view:
 }
 
 /* ─── Manche : question puis révélation ───────────────────────────────── */
-function RoundScreen({ view, round, mine, myId, isHost, hostName, offset, onAct }: { view: RoomPublicView; round: RoundPublicView; mine: unknown; myId: string; isHost: boolean; hostName: string; offset: number; onAct: Act }) {
+function RoundScreen({ view, round, mine, dj, myId, isHost, hostName, offset, onAct }: { view: RoomPublicView; round: RoundPublicView; mine: unknown; dj: unknown; myId: string; isHost: boolean; hostName: string; offset: number; onAct: Act }) {
   const players = view.players.filter((p) => !p.left);
   const asking = round.phase === "question";
   const now = useNow(asking && round.deadline !== null);
@@ -241,6 +241,8 @@ function RoundScreen({ view, round, mine, myId, isHost, hostName, offset, onAct 
   const myAnswer = mine ?? pending;
   const answered = myAnswer !== null && myAnswer !== undefined;
   const game = getGame(round.gameId);
+  // Blind test : l'organisateur est le DJ, il ne répond pas.
+  const isDj = round.gameId === "blind-test" && isHost;
   const lastItem = round.index + 1 >= round.total;
   const lastRound = view.roundIndex + 1 >= view.totalRounds;
 
@@ -283,10 +285,13 @@ function RoundScreen({ view, round, mine, myId, isHost, hostName, offset, onAct 
         {round.gameId === "juste-chiffre" && (revealProps ? <EstimateReveal {...revealProps} /> : <EstimateAnswer {...bodyProps} />)}
         {round.gameId === "la-majorite" && (revealProps ? <PollReveal {...revealProps} /> : <PollAnswer {...bodyProps} />)}
         {round.gameId === "chronologie" && (revealProps ? <ChronoReveal {...revealProps} mine={myAnswer} /> : <ChronoAnswer {...bodyProps} />)}
+        {round.gameId === "reconnais-le-son" && (revealProps ? <SoundReveal {...revealProps} /> : <SoundAnswer {...bodyProps} />)}
+        {round.gameId === "blind-test" && (revealProps ? <BlindReveal {...revealProps} /> : isDj ? <DjPanel dj={dj} /> : <BlindAnswer {...bodyProps} />)}
       </div>
 
       {asking ? (
         <div className="mt-4 text-center" aria-live="polite">
+          {isDj && <p className="font-semibold text-muted">{t.multi.djWaiting}</p>}
           {answered && (
             <p className="font-bold">
               <Icon name="check" size={16} strokeWidth={3} className="mr-1 inline text-violet" />

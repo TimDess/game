@@ -98,7 +98,7 @@ export type PartyAction =
   | { type: "update_settings"; settings: Partial<Pick<PartySettings, "difficulty" | "timerSeconds" | "categories" | "generation">> }
   | { type: "end_party" };
 
-const CANDIDATES: MixCandidate[] = GAME_LIST.map((g) => ({
+const CANDIDATES: MixCandidate[] = GAME_LIST.filter((g) => g.meta.inMix !== false).map((g) => ({
   id: g.id,
   family: g.meta.family,
   players: g.capabilities.players,

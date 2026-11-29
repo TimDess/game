@@ -103,8 +103,8 @@ export function createRoomState(code: string, hostId: PlayerId, info: JoinInfo, 
 }
 
 /** Jeux possibles pour la tablée présente (certains demandent 3 joueurs). */
-export function playableGames(playerCount: number): MultiGameId[] {
-  return MULTI_GAME_IDS.filter((id) => playerCount >= MULTI_GAMES[id].minPlayers);
+export function playableGames(playerCount: number, mix = false): MultiGameId[] {
+  return MULTI_GAME_IDS.filter((id) => playerCount >= MULTI_GAMES[id].minPlayers && (!mix || MULTI_GAMES[id].inMix !== false));
 }
 
 function rngFor(state: RoomState, roundIndex: number) {
@@ -117,7 +117,7 @@ function planRound(state: RoomState, roundIndex: number, now: number): RoomState
   const rng = rngFor(state, roundIndex);
   const mix = state.settings.mode === "mix";
   const used = new Set(state.usedIds);
-  const candidates = mix ? playableGames(players.length) : [state.settings.mode as MultiGameId];
+  const candidates = mix ? playableGames(players.length, true) : [state.settings.mode as MultiGameId];
   const history = state.history.map((h) => h.gameId);
   const tried = new Set<MultiGameId>();
   while (tried.size < candidates.length) {
@@ -126,9 +126,12 @@ function planRound(state: RoomState, roundIndex: number, now: number): RoomState
     if (!gameId) break;
     tried.add(gameId);
     const spec = MULTI_GAMES[gameId];
-    const items = spec.build({ players, count: spec.count(state.settings.length, mix), rng, difficulty: state.settings.difficulty, usedIds: used });
+    // Blind test : l'organisateur est le DJ, il ne joue pas cette manche.
+    const roundPlayers = spec.djHost ? players.filter((p) => p.id !== state.hostId) : players;
+    if (roundPlayers.length === 0) continue;
+    const items = spec.build({ players: roundPlayers, count: spec.count(state.settings.length, mix), rng, difficulty: state.settings.difficulty, usedIds: used });
     if (items.length === 0) continue;
-    const round: RoomRound = { gameId, state: createSimultaneous(players, items, state.settings.timerSeconds, now) };
+    const round: RoomRound = { gameId, state: createSimultaneous(roundPlayers, items, state.settings.timerSeconds, now) };
     return { ...state, status: "playing", roundIndex, round, usedIds: [...state.usedIds, ...items.map((i) => i.id)] };
   }
   return null;
@@ -345,10 +348,14 @@ export interface RoomPrivateView {
   me: PlayerId;
   /** Ma réponse à l'élément en cours (pour la réafficher après un rechargement). */
   mine: unknown;
+  /** Blind test : ce que seul le DJ (l'organisateur) voit pour lancer le morceau. */
+  dj: unknown;
 }
 
 export function roomPrivateView(state: RoomState, playerId: PlayerId): RoomPrivateView {
   const s = state.round?.state;
   const mine = s && state.status === "playing" ? (s.submissions[s.index]?.[playerId]?.value ?? null) : null;
-  return { me: playerId, mine };
+  const spec = state.round ? MULTI_GAMES[state.round.gameId] : null;
+  const dj = s && spec?.djHost && spec.djItem && playerId === state.hostId && state.status === "playing" ? spec.djItem(s.items[s.index]) : null;
+  return { me: playerId, mine, dj };
 }

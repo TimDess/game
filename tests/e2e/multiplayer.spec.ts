@@ -161,6 +161,29 @@ test.describe("Chacun son téléphone (salons en mémoire)", () => {
     await expect(host.getByRole("heading", { name: "Classement" })).toBeVisible();
   });
 
+  test("blind test DJ : l'organisateur voit le morceau, les autres choisissent le titre", async ({ browser }) => {
+    const host = await phone(browser);
+    const code = await createRoom(host, "DJ Léa");
+    const bob = await phone(browser);
+    await joinRoom(bob, code, "Bob");
+    const jo = await phone(browser);
+    await joinRoom(jo, code, "Jo");
+    await configure(host, /^Blind test DJ/, "Sans chrono");
+    await host.getByRole("button", { name: "Lancer la partie · 3 joueurs" }).click();
+    await expect(host.getByText("Lance maintenant dans ton appli")).toBeVisible({ timeout: 15000 });
+    await expect(host.getByText(/Tu es le DJ/)).toBeVisible();
+    // Les joueurs ne voient pas le titre : seulement 4 propositions.
+    await expect(bob.getByText("Quel est ce morceau ?")).toBeVisible({ timeout: 15000 });
+    await expect(bob.getByText("Lance maintenant dans ton appli")).toHaveCount(0);
+    await expect(bob.getByRole("group", { name: "Réponses" }).getByRole("button")).toHaveCount(4);
+    await expect(bob.getByText(/^1 sur 5 · 0 sur 2 ont répondu/)).toBeVisible();
+    await bob.getByRole("group", { name: "Réponses" }).getByRole("button").nth(0).click();
+    await jo.getByRole("group", { name: "Réponses" }).getByRole("button").nth(1).click();
+    for (const p of [host, bob, jo]) await expect(p.getByRole("link", { name: /Voir le clip/ })).toBeVisible({ timeout: 15000 });
+    await host.getByRole("button", { name: /Question suivante/ }).click();
+    await expect(host.getByText("Lance maintenant dans ton appli")).toBeVisible({ timeout: 15000 });
+  });
+
   test("un code inconnu est signalé clairement", async ({ browser }) => {
     const page = await phone(browser);
     await page.goto("/salon");

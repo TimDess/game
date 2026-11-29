@@ -41,6 +41,10 @@ Les cartes de Fais-le deviner, les paires de l'Imposteur et les questions de La 
 
 **La majorité** (`pollItemSchema`) : une question de préférence sans bonne réponse, 2 à 4 choix courts (36 caractères maximum), jamais clivante ni gênante pour un enfant. Une carte n'est marquée `mimable` que si elle peut être mimée sans difficulté ni contact physique.
 
+**Reconnais le son** (`soundItemSchema`) : un fichier `/sons/<6 caractères>.mp3` (nom opaque), 2 à 4 propositions, et un **crédit obligatoire** : auteur, licence, page source. Seules les licences libres sont acceptées par le schéma : domaine public, CC0 ou CC BY (toutes versions). Les licences « NC », « ND » et « SA » sont refusées (usage commercial futur, modification du fichier). Les sons viennent de Wikimedia Commons ; chaque fichier est coupé (8 s environ), normalisé en volume et converti en mp3 mono (modification autorisée par ces licences, indiquée dans le crédit). Le crédit est affiché à la révélation et dans la bibliothèque.
+
+**Blind test** (`songItemSchema`) : **uniquement des métadonnées** (titre, artiste, année, source). Aucun extrait audio n'est stocké ni diffusé par l'appli : le DJ joue le morceau depuis son propre service de musique. Le lien « Voir le clip » est une recherche YouTube, jamais une vidéo intégrée.
+
 ## Décennies et relecture
 
 - Le champ `decades` indique l'époque d'une référence (par exemple `["1980s"]`). Il sert aux références générationnelles : un contenu sans époque marquée est considéré comme universel.

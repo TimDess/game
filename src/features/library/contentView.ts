@@ -1,5 +1,7 @@
 import { t } from "@/i18n";
 import {
+  allSongItems,
+  allSoundItems,
   allChronoSets,
   allPollItems,
   allEstimateItems,
@@ -10,6 +12,8 @@ import {
   allStatementItems,
 } from "@/content";
 import {
+  songPackSchema,
+  soundPackSchema,
   chronoPackSchema,
   pollPackSchema,
   estimatePackSchema,
@@ -77,6 +81,15 @@ export function allContentViews(): ContentView[] {
       id: i.id, game: "la-majorite" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
       title: i.prompt, answer: t.library.noRightAnswer, details: [t.library.choices(i.options)], status: i.review.status,
     })),
+    ...allSongItems().map((i) => ({
+      id: i.id, game: "blind-test" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
+      title: `${i.title} · ${i.artist}`, answer: String(i.year), details: [], status: i.review.status, ...src(i.sources),
+    })),
+    ...allSoundItems().map((i) => ({
+      id: i.id, game: "reconnais-le-son" as const, category: i.category, difficulty: i.difficulty, minAge: i.minAge, decades: i.decades ?? [],
+      title: i.options.join(" / "), answer: i.options[i.answerIndex], details: [t.sound.credit(i.credit.author, i.credit.license)], status: i.review.status,
+      sourceUrl: i.credit.sourceUrl, sourceLabel: "Wikimedia Commons",
+    })),
   ];
 }
 
@@ -89,6 +102,8 @@ const PACK_SCHEMAS = {
   imposteur: impostorPackSchema,
   chronologie: chronoPackSchema,
   "la-majorite": pollPackSchema,
+  "blind-test": songPackSchema,
+  "reconnais-le-son": soundPackSchema,
 } as const;
 
 export type ImportCheck =

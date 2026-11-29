@@ -10,6 +10,7 @@ import type { Avatar } from "@/engine/core/types";
 import { pollOutcome } from "@/engine/mechanics/poll/reducer";
 import { formatNumber, parseNumber } from "@/features/local-party/EstimateRound";
 import { t } from "@/i18n";
+import { useSound, youtubeSearchUrl } from "@/media";
 
 /*
  * Contenu d'une manche multijoueur, jeu par jeu : la question (ce que chacun peut faire)
@@ -429,6 +430,123 @@ export function ChronoReveal({ item, reveal, myId }: RevealProps) {
       </ol>
       {r.explanation && <p className="mt-2 text-sm text-muted">{r.explanation}</p>}
       <Source url={r.sourceUrl} label={r.sourceLabel} />
+    </>
+  );
+}
+
+/* ─── Reconnais le son ─────────────────────────────────────────────── */
+function SoundButton({ file }: { file: string }) {
+  const { play, playing, failed } = useSound(file);
+  return (
+    <>
+      <button type="button" onClick={play} className={`press flex min-h-28 w-full flex-col items-center justify-center gap-1 rounded-[28px] text-piece-ink shadow-piece ${playing ? "bg-butter" : "bg-sky"}`}>
+        <Icon name="play" size={34} strokeWidth={2.4} />
+        <span className="font-display text-xl font-black">{playing ? t.sound.playing : t.sound.listen}</span>
+      </button>
+      {failed && (
+        <p role="alert" className="mt-2 text-sm font-semibold">
+          {t.sound.failed}
+        </p>
+      )}
+    </>
+  );
+}
+
+export function SoundAnswer({ item, mine, disabled, onSubmit }: AnswerProps) {
+  const s = item as { file: string; options: string[] };
+  return (
+    <>
+      <SoundButton file={s.file} />
+      <div className="mt-4 flex flex-col gap-2.5" role="group" aria-label={t.quiz.answers}>
+        {s.options.map((o, i) => (
+          <OptionButton key={o} index={i} label={o} state={mine === i ? "mine" : "idle"} disabled={disabled} onClick={() => onSubmit(i)} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function SoundReveal({ item, reveal, players, myId }: RevealProps) {
+  const s = item as { file: string; options: string[] };
+  const r = reveal.item as { answerIndex: number; credit: { author: string; license: string; sourceUrl: string } };
+  const mine = reveal.submissions[myId];
+  return (
+    <>
+      <SoundButton file={s.file} />
+      <div className="mt-4 flex flex-col gap-2.5" role="group" aria-label={t.quiz.answers}>
+        {s.options.map((o, i) => (
+          <OptionButton key={o} index={i} label={o} state={i === r.answerIndex ? "correct" : mine === i ? "wrong" : "dim"} disabled>
+            <Who players={players} ids={Object.entries(reveal.submissions).filter(([, v]) => v === i).map(([id]) => id)} />
+          </OptionButton>
+        ))}
+      </div>
+      <p className="mt-4 text-lg font-extrabold">{t.multi.yourResult(mine === undefined ? null : mine === r.answerIndex)}</p>
+      <a href={r.credit.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-1 text-sm text-muted underline underline-offset-4">
+        {t.sound.credit(r.credit.author, r.credit.license)}
+      </a>
+    </>
+  );
+}
+
+/* ─── Blind test « DJ » ────────────────────────────────────────────── */
+export function BlindAnswer({ item, mine, disabled, onSubmit }: AnswerProps) {
+  const s = item as { options: string[] };
+  return (
+    <>
+      <Card>
+        <Title>{t.multi.blindQuestion}</Title>
+        <p className="mt-2 text-sm text-muted">{t.multi.blindHint}</p>
+      </Card>
+      <div className="mt-4 flex flex-col gap-2.5" role="group" aria-label={t.quiz.answers}>
+        {s.options.map((o, i) => (
+          <OptionButton key={o} index={i} label={o} state={mine === i ? "mine" : "idle"} disabled={disabled} onClick={() => onSubmit(i)} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function BlindReveal({ item, reveal, players, myId }: RevealProps) {
+  const s = item as { options: string[] };
+  const r = reveal.item as { answerIndex: number; title: string; artist: string; year: number };
+  const mine = reveal.submissions[myId];
+  return (
+    <>
+      <motion.div initial={{ rotateY: 90, opacity: 0 }} animate={{ rotateY: 0, opacity: 1 }} className="rounded-[28px] bg-rose p-5 text-piece-ink shadow-piece">
+        <p className="text-sm font-bold">{t.blindTest.itWas}</p>
+        <Title>{r.title}</Title>
+        <p className="mt-1 font-semibold">{t.blindTest.byYear(r.artist, r.year)}</p>
+        <a href={youtubeSearchUrl(r.title, r.artist)} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-4 text-sm font-bold text-ink">
+          {t.blindTest.clip} <Icon name="external" size={14} />
+        </a>
+      </motion.div>
+      <div className="mt-4 flex flex-col gap-2" role="group" aria-label={t.quiz.answers}>
+        {s.options.map((o, i) => (
+          <OptionButton key={o} index={i} label={o} state={i === r.answerIndex ? "correct" : mine === i ? "wrong" : "dim"} disabled>
+            <Who players={players} ids={Object.entries(reveal.submissions).filter(([, v]) => v === i).map(([id]) => id)} />
+          </OptionButton>
+        ))}
+      </div>
+      {mine !== undefined && <p className="mt-4 text-lg font-extrabold">{t.multi.yourResult(mine === r.answerIndex)}</p>}
+    </>
+  );
+}
+
+/** Ce que voit l'organisateur-DJ pendant la question : le morceau à lancer depuis son appli. */
+export function DjPanel({ dj }: { dj: unknown }) {
+  const s = dj as { title: string; artist: string; year: number } | null;
+  if (!s) return null;
+  return (
+    <>
+      <div className="rounded-[20px] bg-ink px-4 py-3 text-bg">
+        <p className="text-xs font-bold opacity-80">{t.blindTest.hideScreen}</p>
+      </div>
+      <div className="anim-fade-up mt-3 rounded-[28px] bg-surface p-5 shadow-soft">
+        <p className="text-sm font-bold text-violet">{t.blindTest.playNow}</p>
+        <Title>{s.title}</Title>
+        <p className="mt-1 text-lg font-semibold">{t.blindTest.byYear(s.artist, s.year)}</p>
+      </div>
+      <p className="mt-3 px-1 text-xs text-muted">{t.blindTest.noMusicStored}</p>
     </>
   );
 }

@@ -93,7 +93,7 @@ export const actionSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("update_settings"),
     settings: z.object({
-      mode: z.enum(["mix", "quiz", "info-intox", "juste-chiffre", "la-majorite", "chronologie"]).optional(),
+      mode: z.enum(["mix", "quiz", "info-intox", "juste-chiffre", "la-majorite", "chronologie", "reconnais-le-son", "blind-test"]).optional(),
       length: z.enum(["quick", "standard", "evening"]).optional(),
       difficulty: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]).optional(),
       timerSeconds: z.union([z.literal(15), z.literal(20), z.literal(30), z.null()]).optional(),

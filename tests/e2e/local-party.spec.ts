@@ -191,6 +191,38 @@ test.describe("Partie locale sur un seul téléphone", () => {
     await expect(page.getByText("Question 2 sur")).toBeVisible();
   });
 
+  test("Reconnais le son : on écoute, on révèle, on coche qui a trouvé", async ({ page }) => {
+    await setup(page, ["Ana", "Bob"], { mode: "Reconnais le son", format: "Rapide" });
+    await page.getByRole("button", { name: /^C'est parti/ }).click();
+    await expect(page.getByText(/^Son 1 sur \d/)).toBeVisible();
+    await page.getByRole("button", { name: "Écouter le son" }).click();
+    await page.getByRole("button", { name: "Révéler la réponse" }).click();
+    // Le crédit du son (auteur et licence) s'affiche à la révélation.
+    await expect(page.getByRole("link", { name: /^Son : .+ · (Public domain|CC0|CC BY)/ })).toBeVisible();
+    await page.getByRole("list", { name: "Joueurs ayant reconnu le son" }).getByRole("button", { name: /Bob/ }).click();
+    await page.getByRole("button", { name: "Valider · 1 joueur gagne 100 points" }).click();
+    await expect(page.getByText(/^Son 2 sur \d/)).toBeVisible();
+    await expectNoHorizontalScroll(page);
+  });
+
+  test("Blind test DJ : le DJ voit le morceau à lancer, révèle et coche les autres", async ({ page }) => {
+    await setup(page, ["Ana", "Bob", "Chloé"], { mode: "Blind test DJ", format: "Rapide" });
+    await page.getByRole("button", { name: /^C'est parti/ }).click();
+    await expect(page.getByText("Tu es le DJ de cette manche")).toBeVisible();
+    await page.getByRole("button", { name: "C'est moi, Ana" }).click();
+    await expect(page.getByText("Lance maintenant dans ton appli")).toBeVisible();
+    await expect(page.getByText(/Aucune musique n'est stockée ni diffusée/)).toBeVisible();
+    await page.getByRole("button", { name: "Quelqu'un a trouvé ? Révéler" }).click();
+    await expect(page.getByRole("link", { name: /Voir le clip/ })).toHaveAttribute("href", /^https:\/\/www\.youtube\.com\/results\?search_query=/);
+    // Le DJ (Ana) ne peut pas marquer : seuls Bob et Chloé sont proposés.
+    const finders = page.getByRole("list", { name: "Joueurs ayant trouvé" }).getByRole("button");
+    await expect(finders).toHaveCount(2);
+    await expect(finders.filter({ hasText: "Ana" })).toHaveCount(0);
+    await finders.filter({ hasText: "Chloé" }).click();
+    await page.getByRole("button", { name: "Valider · 1 joueur gagne 100 points" }).click();
+    await expect(page.getByText(/^Morceau 2 sur \d/)).toBeVisible();
+  });
+
   test("Info ou intox : l'animateur révèle et coche qui avait vu juste", async ({ page }) => {
     await setup(page, ["Ana", "Bob", "Chloé"], { mode: "Info ou intox", format: "Rapide" });
     await page.getByRole("button", { name: /^C'est parti/ }).click();

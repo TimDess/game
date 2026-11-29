@@ -10,6 +10,9 @@ import { orderMaxScores, reduceOrder, type OrderAction, type OrderState } from "
 import { pollMaxScores, reducePoll, type PollAction, type PollState } from "@/engine/mechanics/poll/reducer";
 import { reduceReveal, revealMaxScores, type RevealAction, type RevealState } from "@/engine/mechanics/reveal/reducer";
 import { createChronologieRound } from "./chronologie/setup";
+import { createBlindTestRound, type SongRoundItem } from "./blind-test/setup";
+import { createReconnaisLeSonRound, type SoundRoundItem } from "./reconnais-le-son/setup";
+import { hostMaxScores, reduceHost, type HostAction, type HostState } from "@/engine/mechanics/host/reducer";
 import { createLaMajoriteRound } from "./la-majorite/setup";
 import { createFaisLeDevinerRound, PERFORM_VARIANTS } from "./fais-le-deviner/setup";
 import { createImposteurRound } from "./imposteur/setup";
@@ -30,7 +33,9 @@ export type RoundState =
   | { gameId: "fais-le-deviner"; state: PerformState }
   | { gameId: "imposteur"; state: DeduceState }
   | { gameId: "chronologie"; state: OrderState }
-  | { gameId: "la-majorite"; state: PollState };
+  | { gameId: "la-majorite"; state: PollState }
+  | { gameId: "blind-test"; state: HostState<SongRoundItem> }
+  | { gameId: "reconnais-le-son"; state: HostState<SoundRoundItem> };
 
 export type RoundAction =
   | { gameId: "quiz"; action: AnswerAction }
@@ -40,7 +45,9 @@ export type RoundAction =
   | { gameId: "fais-le-deviner"; action: PerformAction }
   | { gameId: "imposteur"; action: DeduceAction }
   | { gameId: "chronologie"; action: OrderAction }
-  | { gameId: "la-majorite"; action: PollAction };
+  | { gameId: "la-majorite"; action: PollAction }
+  | { gameId: "blind-test"; action: HostAction }
+  | { gameId: "reconnais-le-son"; action: HostAction };
 
 export interface RoundContext {
   players: Player[];
@@ -102,6 +109,15 @@ export function createRound(gameId: GameId, ctx: RoundContext): RoundState | nul
       const state = createLaMajoriteRound({ players: ctx.players, questions: ctx.size === "carte" ? 5 : 3, seed: ctx.seed, difficulty: ctx.difficulty, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
       return state ? { gameId, state } : null;
     }
+    case "blind-test": {
+      // Le DJ change à chaque manche de blind test ; il ne marque pas.
+      const state = createBlindTestRound({ players: ctx.players, count: ctx.size === "carte" ? 8 : 5, seed: ctx.seed, difficulty: ctx.difficulty, djIndex: ctx.roundIndex, recentIds: ctx.recentIds, generation: ctx.generation });
+      return state ? { gameId, state } : null;
+    }
+    case "reconnais-le-son": {
+      const state = createReconnaisLeSonRound({ players: ctx.players, count: ctx.size === "carte" ? 8 : 4, seed: ctx.seed, difficulty: ctx.difficulty, recentIds: ctx.recentIds, categories: ctx.categories, generation: ctx.generation });
+      return state ? { gameId, state } : null;
+    }
   }
 }
 
@@ -140,6 +156,14 @@ export function reduceRound(round: RoundState, action: RoundAction, ctx: ActionC
       const r = reducePoll(round.state, action.action as PollAction, ctx);
       return r.ok ? { ok: true, state: { gameId: "la-majorite", state: r.state } } : r;
     }
+    case "blind-test": {
+      const r = reduceHost(round.state, action.action as HostAction, ctx);
+      return r.ok ? { ok: true, state: { gameId: "blind-test", state: r.state } } : r;
+    }
+    case "reconnais-le-son": {
+      const r = reduceHost(round.state, action.action as HostAction, ctx);
+      return r.ok ? { ok: true, state: { gameId: "reconnais-le-son", state: r.state } } : r;
+    }
   }
 }
 
@@ -163,6 +187,8 @@ export function roundRawScores(round: RoundState): Record<PlayerId, number> {
       return deduceScores(round.state);
     case "chronologie":
     case "la-majorite":
+    case "blind-test":
+    case "reconnais-le-son":
       return { ...round.state.scores };
   }
 }
@@ -188,6 +214,10 @@ export function roundMaxScores(round: RoundState): Record<PlayerId, number> {
       return orderMaxScores(round.state);
     case "la-majorite":
       return pollMaxScores(round.state);
+    case "blind-test":
+      return hostMaxScores(round.state);
+    case "reconnais-le-son":
+      return hostMaxScores(round.state);
   }
 }
 
@@ -209,5 +239,8 @@ export function roundContentIds(round: RoundState): string[] {
       return round.state.turns.map((t) => t.set.id);
     case "la-majorite":
       return round.state.questions.map((q) => q.id);
+    case "blind-test":
+    case "reconnais-le-son":
+      return round.state.items.map((i) => i.id);
   }
 }
